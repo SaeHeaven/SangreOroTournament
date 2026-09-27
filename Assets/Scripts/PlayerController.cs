@@ -67,14 +67,22 @@ public class PlayerController : NetworkBehaviour
             rend.material.color = data.characterColor;
         }
     }
-
-    public override void OnNetworkSpawn()
+public override void OnNetworkSpawn()
     {
         rb = GetComponent<Rigidbody>();
-        if (IsOwner)
+
+        // Check if this specific instance is an AI Dummy
+        bool isDummy = TryGetComponent<DummyAI>(out var ai) && ai.enabled;
+
+        if (IsOwner && !isDummy)
         {
-            ManualCameraLook rig = GameObject.FindFirstObjectByType<ManualCameraLook>();
-            if (rig != null) rig.playerTarget = this.transform;
+            TargetingCamera rig = GameObject.FindFirstObjectByType<TargetingCamera>();
+            if (rig != null)
+            {
+                rig.playerTarget = this.transform;
+                Debug.Log($"[PlayerController] Camera assigned to Human Player ({gameObject.name})");
+            }
+
             if (TryGetComponent<PlayerInput>(out PlayerInput input))
             {
                 input.enabled = true;
@@ -86,9 +94,75 @@ public class PlayerController : NetworkBehaviour
             if (TryGetComponent<PlayerInput>(out PlayerInput input))
                 input.enabled = false;
         }
+
         StartCoroutine(InitializePlayer());
     }
 
+  void MovePlayer()
+    {
+        if (TryGetComponent<PlayerCombat>(out PlayerCombat combat))
+        {
+            // 1. IF IN HITSTUN: Allow natural physics knockback to push the player back!
+            if (combat.CurrentState == PlayerCombat.CombatState.Hitstun)
+            {
+                return;
+            }
+
+            // 2. IF ATTACKING: Freeze horizontal WASD movement
+            if (!combat.CanMove)
+            {
+                rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, 0f);
+                return;
+            }
+        }
+
+        if (camTransform == null)
+        {
+            GameObject rig = GameObject.Find("CameraRig");
+            if (rig != null) camTransform = rig.transform;
+            else return;
+        }
+
+        Vector3 forward = camTransform.forward;
+        Vector3 right = camTransform.right;
+        forward.y = 0;
+        right.y = 0;
+        forward.Normalize();
+        right.Normalize();
+
+        Vector3 moveDirection = (forward * moveInput.y + right * moveInput.x).normalized;
+        Vector3 newVelocity = new Vector3(moveDirection.x * currentMoveSpeed, rb.linearVelocity.y, moveDirection.z * currentMoveSpeed);
+        rb.linearVelocity = newVelocity;
+
+        // ROTATION LOGIC: Face Lock-On Target if active, otherwise face Camera Forward
+        TargetingCamera targetCam = TargetingCamera.Instance;
+        if (targetCam != null && targetCam.IsLockedOn && targetCam.LockTarget != null)
+        {
+            Vector3 dirToTarget = (targetCam.LockTarget.position - transform.position);
+            dirToTarget.y = 0f;
+            if (dirToTarget.sqrMagnitude > 0.001f)
+            {
+                Quaternion targetRotation = Quaternion.LookRotation(dirToTarget);
+                transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, currentRotationSpeed * Time.deltaTime);
+            }
+        }
+        else
+        {
+            if (forward.sqrMagnitude > 0.001f)
+            {
+                Quaternion targetRotation = Quaternion.LookRotation(forward);
+                transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, currentRotationSpeed * Time.deltaTime);
+            }
+        }
+
+        // Animator Blend Parameters
+        Animator anim = GetComponentInChildren<Animator>();
+        if (anim != null)
+        {
+            anim.SetFloat("MoveX", moveInput.x, 0.1f, Time.deltaTime);
+            anim.SetFloat("MoveZ", moveInput.y, 0.1f, Time.deltaTime);
+        }
+    }
     private IEnumerator InitializePlayer()
     {
         while (LobbyDataStore.Instance == null || !LobbyDataStore.Instance.IsSpawned)
@@ -147,6 +221,9 @@ public class PlayerController : NetworkBehaviour
     {
         if (!IsOwner || !this.enabled) return;
 
+        // Skip human camera look-up if this object is an AI Dummy
+        if (TryGetComponent<DummyAI>(out var ai) && ai.enabled) return;
+
         if (camTransform == null)
         {
             GameObject rig = GameObject.Find("CameraRig");
@@ -158,38 +235,11 @@ public class PlayerController : NetworkBehaviour
     void FixedUpdate()
     {
         if (!IsOwner || !this.enabled) return;
+
+        // Skip human WASD movement if this object is an AI Dummy
+        if (TryGetComponent<DummyAI>(out var ai) && ai.enabled) return;
+
         MovePlayer();
-    }
-
-   void MovePlayer()
-    {
-        // Stop movement if currently in hitstun or attacking startup
-        if (TryGetComponent<PlayerCombat>(out PlayerCombat combat) && !combat.CanMove)
-        {
-            return;
-        }
-
-        if (camTransform == null)
-        {
-            GameObject rig = GameObject.Find("CameraRig");
-            if (rig != null) camTransform = rig.transform;
-            else return;
-        }
-
-        Vector3 forward = camTransform.forward;
-        Vector3 right = camTransform.right;
-        forward.y = 0;
-        right.y = 0;
-        forward.Normalize();
-        right.Normalize();
-        Vector3 moveDirection = (forward * moveInput.y + right * moveInput.x).normalized;
-        Vector3 newVelocity = new Vector3(moveDirection.x * currentMoveSpeed, rb.linearVelocity.y, moveDirection.z * currentMoveSpeed);
-        rb.linearVelocity = newVelocity;
-        if (moveDirection.magnitude > 0.1f)
-        {
-            Quaternion targetRotation = Quaternion.LookRotation(moveDirection);
-            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, currentRotationSpeed * Time.deltaTime);
-        }
     }
 
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
@@ -238,5 +288,10 @@ public class PlayerController : NetworkBehaviour
     {
         if (OwnerClientId != clientId) return;
         transform.position = spawnPosition;
+    }
+
+    public void SetAIMoveInput(Vector2 input)
+    {
+        moveInput = input;
     }
 }

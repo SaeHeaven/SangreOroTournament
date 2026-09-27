@@ -17,36 +17,75 @@ public class PlayerCombat : NetworkBehaviour
     public struct MoveData
     {
         public string moveName;
+        [Tooltip("Exact state name in Animator window")]
+        public string animStateName;
+
+        [Header("Frame Data (60 FPS Basis)")]
         public int startupFrames;
         public int activeFrames;
         public int recoveryFrames;
+        public int hitstopFrames;
+
+        [Header("Move Characteristics")]
         public int damage;
         public float knockbackForce;
         public float radius;
+        public bool lockMovement;
         public bool canCancelToHeavy;
     }
 
-    [Header("Combat Settings")]
+    [Header("Combat References")]
     public Transform attackPoint;
+    public Animator animator;
 
     [Header("Moveset Matrix (60 FPS Basis)")]
-    public MoveData lightAttack = new MoveData { moveName = "Light Strike", startupFrames = 4, activeFrames = 3, recoveryFrames = 10, damage = 10, knockbackForce = 4f, radius = 1.2f, canCancelToHeavy = true };
-    public MoveData heavyAttack = new MoveData { moveName = "Heavy Slam", startupFrames = 10, activeFrames = 5, recoveryFrames = 22, damage = 25, knockbackForce = 12f, radius = 1.8f, canCancelToHeavy = false };
+    // 8-Frame Total Jab (2 Startup, 2 Active, 4 Recovery, 4 Hitstop)
+    public MoveData lightNeutral = new MoveData { moveName = "Light Neutral", animStateName = "LightPunch", startupFrames = 2, activeFrames = 2, recoveryFrames = 4, hitstopFrames = 4, damage = 8, knockbackForce = 3f, radius = 1.2f, lockMovement = true, canCancelToHeavy = true };
+    public MoveData heavyNeutral = new MoveData { moveName = "Heavy Neutral", animStateName = "HeavyPunch", startupFrames = 10, activeFrames = 5, recoveryFrames = 18, hitstopFrames = 8, damage = 25, knockbackForce = 12f, radius = 1.8f, lockMovement = true, canCancelToHeavy = false };
 
     private CombatState currentState = CombatState.Idle;
     private MoveData currentMove;
     private float stateTimer = 0f;
+    private float hitstopTimer = 0f;
+
+    private bool bufferedLightInput = false;
     private bool bufferedHeavyInput = false;
 
     public CombatState CurrentState => currentState;
-    public bool CanMove => currentState == CombatState.Idle || currentState == CombatState.Recovery;
+    public bool CanMove => currentState == CombatState.Idle || (currentState == CombatState.Recovery && !currentMove.lockMovement);
 
-    void Update()
+    private void Start()
+    {
+        if (animator == null) animator = GetComponentInChildren<Animator>();
+    }
+
+ void Update()
     {
         if (!IsOwner) return;
 
-        // Mouse input processing
-        if (Mouse.current != null)
+        // Hitstop Freeze Engine
+        if (hitstopTimer > 0f)
+        {
+            hitstopTimer -= Time.deltaTime;
+            if (animator != null) animator.speed = 0f;
+
+            if (hitstopTimer <= 0f)
+            {
+                if (animator != null) animator.speed = 1f;
+            }
+            return;
+        }
+        else
+        {
+            if (animator != null && animator.speed == 0f)
+            {
+                animator.speed = 1f;
+            }
+        }
+
+        // ONLY poll mouse input if this object is NOT an AI dummy
+        bool isAI = TryGetComponent<DummyAI>(out var ai) && ai.enabled;
+        if (!isAI && Mouse.current != null)
         {
             if (Mouse.current.leftButton.wasPressedThisFrame)
             {
@@ -58,14 +97,12 @@ public class PlayerCombat : NetworkBehaviour
             }
         }
 
-        // Advance state timing based on 60 FPS frame timing
         if (currentState != CombatState.Idle)
         {
             stateTimer -= Time.deltaTime;
             ProcessCombatStateMachine();
         }
     }
-
     private void ProcessCombatStateMachine()
     {
         float frameTime = 1f / 60f;
@@ -90,17 +127,26 @@ public class PlayerCombat : NetworkBehaviour
                 break;
 
             case CombatState.Recovery:
+                if (bufferedLightInput)
+                {
+                    bufferedLightInput = false;
+                    ExecuteMove(lightNeutral);
+                    return;
+                }
+
                 if (currentMove.canCancelToHeavy && bufferedHeavyInput)
                 {
                     bufferedHeavyInput = false;
-                    ExecuteMove(heavyAttack);
+                    ExecuteMove(heavyNeutral);
                     return;
                 }
 
                 if (stateTimer <= 0f)
                 {
                     currentState = CombatState.Idle;
+                    bufferedLightInput = false;
                     bufferedHeavyInput = false;
+                    ResetToLocomotionClientRpc();
                 }
                 break;
 
@@ -108,7 +154,7 @@ public class PlayerCombat : NetworkBehaviour
                 if (stateTimer <= 0f)
                 {
                     currentState = CombatState.Idle;
-                    Debug.Log("[PlayerCombat] Hitstun ended. Returned to Idle.");
+                    ResetToLocomotionClientRpc();
                 }
                 break;
         }
@@ -118,7 +164,11 @@ public class PlayerCombat : NetworkBehaviour
     {
         if (currentState == CombatState.Idle)
         {
-            ExecuteMove(lightAttack);
+            ExecuteMove(lightNeutral);
+        }
+        else if (currentState == CombatState.Recovery || currentState == CombatState.Startup || currentState == CombatState.Active)
+        {
+            bufferedLightInput = true;
         }
     }
 
@@ -126,7 +176,7 @@ public class PlayerCombat : NetworkBehaviour
     {
         if (currentState == CombatState.Idle)
         {
-            ExecuteMove(heavyAttack);
+            ExecuteMove(heavyNeutral);
         }
         else if (currentState == CombatState.Recovery && currentMove.canCancelToHeavy)
         {
@@ -134,31 +184,31 @@ public class PlayerCombat : NetworkBehaviour
         }
     }
 
+    private void ExecuteMove(MoveData move)
+    {
+        currentMove = move;
+        currentState = CombatState.Startup;
+
+        float frameTime = 1f / 60f;
+        stateTimer = move.startupFrames * frameTime;
+
+        PlayAnimationInstantClientRpc(move.animStateName);
+    }
+
+    [ClientRpc]
+    public void ApplyHitstopClientRpc(float durationInSeconds)
+    {
+        hitstopTimer = durationInSeconds;
+    }
+
     [ClientRpc]
     public void ApplyHitstunClientRpc(float durationInSeconds)
     {
         currentState = CombatState.Hitstun;
         stateTimer = durationInSeconds;
+        bufferedLightInput = false;
         bufferedHeavyInput = false;
-
-        Debug.Log($"[PlayerCombat] Hitstun applied for {durationInSeconds}s!");
-
-        if (TryGetComponent<Renderer>(out Renderer rend))
-        {
-            rend.material.color = Color.magenta;
-            Invoke(nameof(ResetVisualColor), durationInSeconds);
-        }
-    }
-
-    private void ExecuteMove(MoveData move)
-    {
-        currentMove = move;
-        currentState = CombatState.Startup;
-        float frameTime = 1f / 60f;
-        stateTimer = move.startupFrames * frameTime;
-
-        Debug.Log($"[PlayerCombat] Executing move: {move.moveName} (State: Startup)");
-        TriggerMoveVisualClientRpc(move.moveName);
+        if (animator != null) animator.Play("Locomotion", 0, 0f);
     }
 
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
@@ -167,36 +217,37 @@ public class PlayerCombat : NetworkBehaviour
         Vector3 strikePosition = attackPoint != null ? attackPoint.position : transform.position + transform.forward;
         Collider[] hitEnemies = Physics.OverlapSphere(strikePosition, currentMove.radius);
 
+        float hitstopSeconds = currentMove.hitstopFrames / 60f;
+
         foreach (Collider enemy in hitEnemies)
         {
             if (enemy.TryGetComponent<Health>(out Health hp) && hp.NetworkObjectId != NetworkObjectId)
             {
                 Vector3 direction = (enemy.transform.position - transform.position).normalized;
                 direction.y = 0.4f;
-                hp.TakeDamage(currentMove.damage, direction, currentMove.knockbackForce, OwnerClientId);
+
+                ApplyHitstopClientRpc(hitstopSeconds);
+                hp.TakeDamage(currentMove.damage, direction, currentMove.knockbackForce, OwnerClientId, hitstopSeconds);
+                break;
             }
         }
     }
 
     [ClientRpc]
-    private void TriggerMoveVisualClientRpc(string moveName)
+    private void PlayAnimationInstantClientRpc(string animStateName)
     {
-        if (currentState == CombatState.Hitstun) return;
-
-        if (TryGetComponent<Renderer>(out Renderer rend))
+        if (animator != null && !string.IsNullOrEmpty(animStateName))
         {
-            rend.material.color = moveName.Contains("Heavy") ? Color.red : Color.yellow;
-            Invoke(nameof(ResetVisualColor), 0.15f);
+            animator.Play(animStateName, 0, 0f);
         }
     }
 
-    private void ResetVisualColor()
+    [ClientRpc]
+    private void ResetToLocomotionClientRpc()
     {
-        if (currentState == CombatState.Hitstun) return;
-
-        if (TryGetComponent<Renderer>(out Renderer rend))
+        if (animator != null && currentState == CombatState.Idle)
         {
-            rend.material.color = Color.white;
+            animator.Play("Locomotion", 0, 0f);
         }
     }
 

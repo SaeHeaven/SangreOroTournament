@@ -9,7 +9,7 @@ public class Health : NetworkBehaviour
 
     private float lastHitTime;
     private const float KILL_CREDIT_TIME = 5f;
-    private int maxHP;
+    private int maxHP = 100;
 
     public void InitializeHealth(int amount)
     {
@@ -20,7 +20,7 @@ public class Health : NetworkBehaviour
         isDead.Value = false;
     }
 
-    public void TakeDamage(int amount, Vector3 knockbackDir, float force, ulong attackerId)
+    public void TakeDamage(int amount, Vector3 knockbackDir, float force, ulong attackerId, float hitstopDuration = 0.066f)
     {
         if (!IsServer) return;
 
@@ -33,9 +33,9 @@ public class Health : NetworkBehaviour
             rb.AddForce(knockbackDir * force, ForceMode.Impulse);
         }
 
-        // Apply 0.35 seconds of hitstun to target
         if (TryGetComponent<PlayerCombat>(out PlayerCombat combat))
         {
+            combat.ApplyHitstopClientRpc(hitstopDuration);
             combat.ApplyHitstunClientRpc(0.35f);
         }
 
@@ -58,7 +58,7 @@ public class Health : NetworkBehaviour
 
     public void Die()
     {
-        if (!IsServer) return;
+        if (!IsServer || isDead.Value) return;
 
         if (lastHitterId.Value != 999 && LobbyDataStore.Instance != null)
         {
@@ -68,8 +68,6 @@ public class Health : NetworkBehaviour
 
         isDead.Value = true;
         SetPlayerVisibleClientRpc(false);
-        currentHealth.Value = maxHP;
-        lastHitterId.Value = 999;
 
         if (MatchManager.Instance != null)
         {
@@ -91,16 +89,18 @@ public class Health : NetworkBehaviour
     [ClientRpc]
     private void SetPlayerVisibleClientRpc(bool visible)
     {
-        MeshRenderer meshRenderer = GetComponent<MeshRenderer>();
-        if (meshRenderer != null)
-            meshRenderer.enabled = visible;
-
+        // Toggle mesh renderers strictly on child objects (character model), ignoring root object
         foreach (var renderer in GetComponentsInChildren<Renderer>())
-            renderer.enabled = visible;
+        {
+            if (renderer.transform != transform)
+            {
+                renderer.enabled = visible;
+            }
+        }
 
-        Collider collider = GetComponent<Collider>();
-        if (collider != null)
-            collider.enabled = visible;
+        Collider col = GetComponent<Collider>();
+        if (col != null)
+            col.enabled = visible;
 
         if (TryGetComponent<Rigidbody>(out Rigidbody rb))
         {
