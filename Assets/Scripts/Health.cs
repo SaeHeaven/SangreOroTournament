@@ -20,30 +20,44 @@ public class Health : NetworkBehaviour
         isDead.Value = false;
     }
 
-    public void TakeDamage(int amount, Vector3 knockbackDir, float force, ulong attackerId, float hitstopDuration = 0.066f)
-    {
-        if (!IsServer) return;
+public void TakeDamage(int amount, Vector3 knockbackDir, float force, ulong attackerId, float hitstopDuration = 0.066f)
+{
+    if (!IsServer) return;
 
+    // --- DIAMOND STANCE MASK SHATTER CHECK ---
+    if (TryGetComponent<PlayerCombat>(out PlayerCombat combat) && combat.CheckIsArmored())
+    {
+        // Absorb hit with 50% reduced damage and trigger Mask Shatter
+        int reducedDamage = Mathf.RoundToInt(amount * 0.5f);
+        currentHealth.Value -= reducedDamage;
         lastHitterId.Value = attackerId;
         lastHitTime = Time.time;
-        currentHealth.Value -= amount;
 
-        if (TryGetComponent<Rigidbody>(out Rigidbody rb))
-        {
-            rb.AddForce(knockbackDir * force, ForceMode.Impulse);
-        }
-
-        if (TryGetComponent<PlayerCombat>(out PlayerCombat combat))
-        {
-            combat.ApplyHitstopClientRpc(hitstopDuration);
-            combat.ApplyHitstunClientRpc(0.35f);
-        }
-
-        if (currentHealth.Value <= 0)
-        {
-            Die();
-        }
+        combat.TriggerMaskShatter(attackerId);
+        return; // Prevents hitstun so Sò can counter-attack immediately!
     }
+
+    // Standard Damage Application
+    lastHitterId.Value = attackerId;
+    lastHitTime = Time.time;
+    currentHealth.Value -= amount;
+
+    if (TryGetComponent<Rigidbody>(out Rigidbody rb))
+    {
+        rb.AddForce(knockbackDir * force, ForceMode.Impulse);
+    }
+
+    if (combat != null)
+    {
+        combat.ApplyHitstopClientRpc(hitstopDuration);
+        combat.ApplyHitstunClientRpc(0.35f);
+    }
+
+    if (currentHealth.Value <= 0)
+    {
+        Die();
+    }
+}
 
     void Update()
     {
