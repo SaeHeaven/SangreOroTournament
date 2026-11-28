@@ -1,0 +1,35 @@
+fileFormatVersion: 2
+guid: 3ff9d4cc9d4b2544eb2793bbc5f70136
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - whiffLightSFX: {instanceID: 0}
+  - whiffMediumSFX: {instanceID: 0}
+  - whiffHeavySFX: {instanceID: 0}
+  - grabWhiffSFX: {instanceID: 0}
+  - impactLightSFX: {instanceID: 0}
+  - impactMediumSFX: {instanceID: 0}
+  - impactHeavySFX: {instanceID: 0}
+  - groundSpikeSFX: {instanceID: 0}
+  - groundBounceSFX: {instanceID: 0}
+  - grabConnectSFX: {instanceID: 0}
+  - blockImpactLightSFX: {instanceID: 0}
+  - blockImpactMediumSFX: {instanceID: 0}
+  - blockImpactHeavySFX: {instanceID: 0}
+  - guardBreakSFX: {instanceID: 0}
+  - diamondStanceActivateSFX: {instanceID: 0}
+  - diamondStanceHitSFX: {instanceID: 0}
+  - dashSFX: {instanceID: 0}
+  - techRollSFX: {instanceID: 0}
+  - jumpLaunchSFX: {instanceID: 0}
+  - airJumpSFX: {instanceID: 0}
+  - sfxSource: {instanceID: 0}
+  - fallingLoopSource: {instanceID: 0}
+  - altitudeAmbienceSource: {instanceID: 0}
+  - guardStressSource: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

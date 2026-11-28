@@ -1,0 +1,19 @@
+public enum BodyPartType
+{
+    Head,
+    Torso,
+    LeftShoulder,
+    RightShoulder,
+    LeftArm,
+    RightArm,
+    LeftForearm,
+    RightForearm,
+    LeftHand,
+    RightHand,
+    LeftThigh,
+    RightThigh,
+    LeftShin,
+    RightShin,
+    LeftFoot,
+    RightFoot
+}

@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 193c5cf2e9b0c224e9e3a80b22e0035f, type: 3}
+  m_Name: MoveTierConfig
+  m_EditorClassIdentifier: Assembly-CSharp::MoveTierConfig
+  lightTier:
+    baseDamage: 8
+    baseKnockbackForce: 2.5
+    knockbackScaling: 0.05
+  mediumTier:
+    baseDamage: 16
+    baseKnockbackForce: 5
+    knockbackScaling: 0.12
+  heavyTier:
+    baseDamage: 24
+    baseKnockbackForce: 8
+    knockbackScaling: 0.05
+  specialTier:
+    baseDamage: 32
+    baseKnockbackForce: 16
+    knockbackScaling: 0.1

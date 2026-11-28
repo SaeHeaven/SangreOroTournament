@@ -1,6 +1,10 @@
 using Unity.Netcode;
 using UnityEngine;
 
+/// <summary>
+/// Handles stage blast zones and boundary triggers.
+/// Triggers player death upon entry and manages server-side respawning.
+/// </summary>
 public class KillZone : MonoBehaviour
 {
     private void OnTriggerEnter(Collider other)
@@ -9,27 +13,31 @@ public class KillZone : MonoBehaviour
 
         if (other.TryGetComponent<Health>(out var health))
         {
-            // This triggers the scoring, the hiding, and the MatchManager check!
-            health.Die(); 
+            // Triggers scoring, hides mesh, and reports round status to MatchManager
+            health.Die();
         }
     }
 
-    void RespawnPlayer(NetworkObject playerNetObj)
+    /// <summary>
+    /// Repositions player to a valid spawn point, clears rigidbodies, and resets accumulated damage to 0%.
+    /// </summary>
+    public void RespawnPlayer(NetworkObject playerNetObj)
     {
-        // Ask the manager for a point
-        Vector3 spawnPos = SpawnManager.Instance.GetNextSpawnPoint();
-        
+        if (!NetworkManager.Singleton.IsServer || playerNetObj == null) return;
+
+        Vector3 spawnPos = SpawnManager.Instance != null ? SpawnManager.Instance.GetNextSpawnPoint() : Vector3.zero;
         playerNetObj.transform.position = spawnPos;
-        
+
         if (playerNetObj.TryGetComponent<Rigidbody>(out Rigidbody rb))
         {
             rb.linearVelocity = Vector3.zero;
-            rb.angularVelocity = Vector3.zero; // Stops them from spinning wildly
+            rb.angularVelocity = Vector3.zero;
         }
 
         if (playerNetObj.TryGetComponent<Health>(out Health health))
         {
-            health.currentHealth.Value = 100;
+            // Resets accumulated damage percentage back to 0%
+            health.InitializeHealth(0);
         }
     }
 }

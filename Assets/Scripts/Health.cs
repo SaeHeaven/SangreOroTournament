@@ -3,63 +3,148 @@ using UnityEngine;
 
 public class Health : NetworkBehaviour
 {
-    public NetworkVariable<int> currentHealth = new NetworkVariable<int>(100);
+    [Header("Smash-Style Damage Network State")]
+    public NetworkVariable<int> accumulatedDamagePercent = new NetworkVariable<int>(0);
     public NetworkVariable<ulong> lastHitterId = new NetworkVariable<ulong>(999);
     public NetworkVariable<bool> isDead = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
     private float lastHitTime;
-    private const float KILL_CREDIT_TIME = 5f;
-    private int maxHP = 100;
+    private const float KILL_CREDIT_TIME = 7f;
 
-    public void InitializeHealth(int amount)
+    public int AccumulatedDamage => accumulatedDamagePercent.Value;
+
+    public void InitializeHealth(int startingPercent = 0)
     {
         if (!IsServer) return;
-        maxHP = amount;
-        currentHealth.Value = amount;
+        accumulatedDamagePercent.Value = startingPercent;
         lastHitterId.Value = 999;
         isDead.Value = false;
     }
 
-public void TakeDamage(int amount, Vector3 knockbackDir, float force, ulong attackerId, float hitstopDuration = 0.066f)
+public void TakeDamage(
+    int amount, 
+    Vector3 knockbackDir, 
+    float force, 
+    ulong attackerNetObjId, 
+    int hitstopFrames = 4, 
+    int hitstunFrames = 21, 
+    BodyPartType struckBodyPart = BodyPartType.Torso,
+    BodyPartType attackingLimb = BodyPartType.RightHand,
+    Vector3 attackerPosition = default,
+    bool isUnblockable = false)
 {
-    if (!IsServer) return;
+    if (!IsServer || isDead.Value) return;
 
-    // --- DIAMOND STANCE MASK SHATTER CHECK ---
-    if (TryGetComponent<PlayerCombat>(out PlayerCombat combat) && combat.CheckIsArmored())
+    PlayerCombat combat = GetComponent<PlayerCombat>();
+
+    // 1. Invulnerability Check
+    if (combat != null && combat.IsInvulnerable) return;
+
+    // Track last hitter client ID for scoring
+    if (NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(attackerNetObjId, out var attackerObj))
     {
-        // Absorb hit with 50% reduced damage and trigger Mask Shatter
+        ulong attackerClientId = attackerObj.OwnerClientId;
+        if (attackerClientId != OwnerClientId)
+        {
+            lastHitterId.Value = attackerClientId;
+            lastHitTime = Time.time;
+        }
+    }
+
+    // 2. Diamond Stance Armor Check
+    if (combat != null && combat.CheckIsArmored() && !isUnblockable)
+    {
         int reducedDamage = Mathf.RoundToInt(amount * 0.5f);
-        currentHealth.Value -= reducedDamage;
-        lastHitterId.Value = attackerId;
-        lastHitTime = Time.time;
-
-        combat.TriggerMaskShatter(attackerId);
-        return; // Prevents hitstun so Sò can counter-attack immediately!
+        accumulatedDamagePercent.Value += reducedDamage;
+        combat.TriggerMaskShatter(attackerNetObjId);
+        return;
     }
 
-    // Standard Damage Application
-    lastHitterId.Value = attackerId;
-    lastHitTime = Time.time;
-    currentHealth.Value -= amount;
-
-    if (TryGetComponent<Rigidbody>(out Rigidbody rb))
+    // 3. Fallback position resolution
+    if (attackerPosition == default)
     {
-        rb.AddForce(knockbackDir * force, ForceMode.Impulse);
+        attackerPosition = transform.position - knockbackDir;
     }
 
-    if (combat != null)
-    {
-        combat.ApplyHitstopClientRpc(hitstopDuration);
-        combat.ApplyHitstunClientRpc(0.35f);
-    }
+    PlayerController controller = GetComponent<PlayerController>();
+    bool wasCrouching = controller != null && controller.IsCrouching;
 
-    if (currentHealth.Value <= 0)
+    // Block & Parry Checking Pipeline
+    bool isParry = false;
+    bool isBlocked = !isUnblockable && combat != null && combat.CheckIsBlocking(attackingLimb, attackerPosition, out isParry);
+
+    if (isBlocked && combat != null)
     {
-        Die();
+        if (isParry)
+        {
+            // PERFECT PARRY: Dizzy & hitstop the ATTACKER directly via NetworkObjectId
+            if (NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(attackerNetObjId, out var attackerNetObj))
+            {
+                if (attackerNetObj.TryGetComponent<PlayerCombat>(out var attackerCombat))
+                {
+                    attackerCombat.TriggerGuardBreakClientRpc(120); // 120 frames dizzy on attacker
+                    attackerCombat.TriggerLocalHitstopClientRpc(14);
+                }
+            }
+
+            // Trigger Defender Visuals (Local hitstop, JJBA palette flip, Camera zoom, SFX)
+            combat.TriggerParrySuccessClientRpc();
+            return;
+        }
+
+        // STANDARD BLOCKING
+        float guardDamage = (amount * 0.8f) + (force * 1.5f);
+        bool isShattered = combat.ReduceGuardHealth(guardDamage);
+
+        if (isShattered)
+        {
+            accumulatedDamagePercent.Value += amount;
+            combat.TriggerGuardBreakClientRpc(90);
+        }
+        else
+        {
+            int finalDamage = Mathf.RoundToInt(amount * combat.blockDamageMultiplier);
+            float finalForce = force * combat.blockKnockbackMultiplier;
+            int finalHitstun = Mathf.RoundToInt(hitstunFrames * combat.blockHitstunMultiplier);
+            accumulatedDamagePercent.Value += finalDamage;
+
+            Vector3 horizontalDir = new Vector3(knockbackDir.x, 0f, knockbackDir.z);
+            if (horizontalDir.sqrMagnitude < 0.001f)
+            {
+                horizontalDir = (transform.position - attackerPosition);
+                horizontalDir.y = 0f;
+                if (horizontalDir.sqrMagnitude < 0.001f) horizontalDir = -transform.forward;
+            }
+            horizontalDir.Normalize();
+            Vector3 pureHorizontalPushback = horizontalDir * finalForce;
+
+            combat.ApplyHitstopAndKnockbackClientRpc(
+                hitstopFrames, 
+                pureHorizontalPushback, 
+                finalHitstun, 
+                (int)struckBodyPart, 
+                isDowned: false, 
+                isBlocked: true
+            );
+        }
+    }
+    else
+    {
+        // Unblocked Hit
+        accumulatedDamagePercent.Value += amount;
+        bool isUpwardLaunch = knockbackDir.y > 0.5f;
+
+        if (wasCrouching && combat != null && !isUpwardLaunch)
+        {
+            combat.ApplyHitstopAndKnockbackClientRpc(hitstopFrames, knockbackDir * force, hitstunFrames, (int)struckBodyPart, isDowned: true);
+        }
+        else if (combat != null)
+        {
+            combat.ApplyHitstopAndKnockbackClientRpc(hitstopFrames, knockbackDir * force, hitstunFrames, (int)struckBodyPart, isDowned: false);
+        }
     }
 }
-
-    void Update()
+    private void Update()
     {
         if (IsServer && lastHitterId.Value != 999)
         {
@@ -93,17 +178,15 @@ public void TakeDamage(int amount, Vector3 knockbackDir, float force, ulong atta
     {
         if (!IsServer) return;
 
-        currentHealth.Value = maxHP;
+        accumulatedDamagePercent.Value = 0;
         lastHitterId.Value = 999;
         isDead.Value = false;
-
         SetPlayerVisibleClientRpc(true);
     }
 
     [ClientRpc]
     private void SetPlayerVisibleClientRpc(bool visible)
     {
-        // Toggle mesh renderers strictly on child objects (character model), ignoring root object
         foreach (var renderer in GetComponentsInChildren<Renderer>())
         {
             if (renderer.transform != transform)

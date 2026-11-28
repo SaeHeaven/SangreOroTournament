@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7820360335872990444}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: ToeTrack_Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41,7 +41,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2165695619694680732}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: mixamorig:RightToe_End
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -72,7 +72,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4958131876462018541}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: mixamorig:RightLeg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -93,8 +93,80 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3342987334264297162}
+  - {fileID: 6674312930745199225}
+  - {fileID: 2874235834332626468}
   m_Father: {fileID: 2462649150261764352}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &351612597671072259
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4529173631545960709}
+  - component: {fileID: 5787534782006691560}
+  - component: {fileID: 6310698567876541723}
+  m_Layer: 9
+  m_Name: LForearm_Hurtbox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4529173631545960709
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 351612597671072259}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1639602815144280781}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &5787534782006691560
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 351612597671072259}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 1.5
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.5, z: 0}
+--- !u!114 &6310698567876541723
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 351612597671072259}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c145cc31be8ea3e41b2f6e77b12d3469, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HurtboxLimb
+  bodyPart: 6
+  damageMultiplier: 0.5
 --- !u!1 &370692209141764169
 GameObject:
   m_ObjectHideFlags: 0
@@ -104,7 +176,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1088900168683123917}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_Foot_IK_Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -138,7 +210,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4739830664152331196}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_UpLeg_FK_Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -170,7 +242,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5652692083255306961}
-  m_Layer: 7
+  - component: {fileID: 3375575475207947465}
+  - component: {fileID: 7664407913583423519}
+  m_Layer: 9
   m_Name: mixamorig:LeftUpLeg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -193,6 +267,112 @@ Transform:
   - {fileID: 4155020210065270149}
   m_Father: {fileID: 2538456773938374267}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &3375575475207947465
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 462116543989561320}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.8
+  m_Height: 3
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.7, z: -0.1}
+--- !u!114 &7664407913583423519
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 462116543989561320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c145cc31be8ea3e41b2f6e77b12d3469, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HurtboxLimb
+  bodyPart: 10
+  damageMultiplier: 0.85
+--- !u!1 &502430420763819035
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1555567140475176135}
+  - component: {fileID: 8729183914779945498}
+  - component: {fileID: 7202954571724821618}
+  m_Layer: 10
+  m_Name: RForearm_Hitbox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1555567140475176135
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 502430420763819035}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3823774452548304185}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &8729183914779945498
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 502430420763819035}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 1.5
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.5, z: 0}
+--- !u!114 &7202954571724821618
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 502430420763819035}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0156ca6c526e7814286147eadec2306e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitboxLimb
+  bodyPart: 7
 --- !u!1 &570391449338323783
 GameObject:
   m_ObjectHideFlags: 0
@@ -203,7 +383,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2649116571714983597}
   - component: {fileID: 961459909985131308}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: ChainL.005
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -391,7 +571,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6702205793634916334}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: ForeArm_IK_Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -422,7 +602,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4751217861618228294}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_Hand_FK_Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -453,7 +633,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2948669707010445115}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_Foot_IK_Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -487,7 +667,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4176505165719258574}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_Hand_FK_Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -518,7 +698,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9140904439248960360}
-  m_Layer: 7
+  - component: {fileID: 221141103044436462}
+  - component: {fileID: 7208566503727179253}
+  m_Layer: 9
   m_Name: mixamorig:Spine1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -541,6 +723,43 @@ Transform:
   - {fileID: 3671375794901993829}
   m_Father: {fileID: 177385159268069347}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &221141103044436462
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1293942004037673581}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 1
+  m_Height: 3
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &7208566503727179253
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1293942004037673581}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c145cc31be8ea3e41b2f6e77b12d3469, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HurtboxLimb
+  bodyPart: 1
+  damageMultiplier: 1
 --- !u!1 &1497044155921849567
 GameObject:
   m_ObjectHideFlags: 0
@@ -550,7 +769,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1735100020840671273}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_ForeArm_FK_Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -582,7 +801,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2538456773938374267}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: mixamorig:Hips
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -607,6 +826,135 @@ Transform:
   - {fileID: 177385159268069347}
   m_Father: {fileID: 7586691217383898841}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1614090319790655814
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6023628236962119596}
+  - component: {fileID: 4699661879509895170}
+  m_Layer: 8
+  m_Name: AltitudeSFX
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6023628236962119596
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1614090319790655814}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5233816760185226147}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &4699661879509895170
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1614090319790655814}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 818af92f07d91c749b2d42b512b00e1c, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 0
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.506
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1781847720870587489
 GameObject:
   m_ObjectHideFlags: 0
@@ -616,7 +964,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5706134375339420852}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_Leg_FK_Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -648,7 +996,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5057162103684979617}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: ToeTrack_Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -680,7 +1028,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 809858424153976276}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: FootHeelMid_Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -712,7 +1060,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6917428466213374444}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: UpLeg_IK_Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -744,7 +1092,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1437813902250451463}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: ToeEnd_Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -778,7 +1126,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8158095962192125337}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_LegPole_IK_Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -809,7 +1157,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3823774452548304185}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: mixamorig:RightForeArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -830,6 +1178,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3677906679545152900}
+  - {fileID: 448741785842879045}
+  - {fileID: 1555567140475176135}
   m_Father: {fileID: 3306978752393076667}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2211921116239607037
@@ -842,7 +1192,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1583439842343513671}
   - component: {fileID: 5879592092987945875}
-  m_Layer: 7
+  - component: {fileID: 5947220642406896317}
+  m_Layer: 8
   m_Name: SoShaded
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -898,6 +1249,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &5947220642406896317
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2211921116239607037}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d649004de6f921e469903ad359ee65dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FootstepRelay
 --- !u!1 &2226578670023366400
 GameObject:
   m_ObjectHideFlags: 0
@@ -907,7 +1270,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2427250391084275275}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_UpLeg_FK_Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -939,7 +1302,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5804443351019672066}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_Shoulder_Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -971,7 +1334,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5506179853714107700}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_FootRoll_Cursor_Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1002,7 +1365,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8609174148562528577}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: ForeArm_IK_Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1033,7 +1396,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4925167911072294873}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_Master
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1054,6 +1417,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5890885493269335346}
+  - {fileID: 6502905278156650009}
   m_Father: {fileID: 7586691217383898841}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2618503560751009825
@@ -1065,7 +1429,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5346873482310419910}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_Spine2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1101,7 +1465,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8537655587166981223}
-  m_Layer: 7
+  - component: {fileID: 5063764837657584749}
+  - component: {fileID: 6907480929390449922}
+  m_Layer: 10
   m_Name: mixamorig:Head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1124,6 +1490,41 @@ Transform:
   - {fileID: 6660060839611550533}
   m_Father: {fileID: 7830510011098066085}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!135 &5063764837657584749
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2622689384774670807}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 1
+  m_Center: {x: 0, y: 0.5, z: 0}
+--- !u!114 &6907480929390449922
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2622689384774670807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c145cc31be8ea3e41b2f6e77b12d3469, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HurtboxLimb
+  bodyPart: 0
+  damageMultiplier: 1.5
 --- !u!1 &2678596807414613308
 GameObject:
   m_ObjectHideFlags: 0
@@ -1133,7 +1534,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6386538237497075823}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_Spine1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1165,7 +1566,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1583443438652785406}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_Arm_FK_Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1197,7 +1598,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6311554390848569033}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_Toe_FK_Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1228,7 +1629,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5693803183051189269}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: mixamorig:LeftHand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1247,7 +1648,9 @@ Transform:
   m_LocalPosition: {x: 0.00000017881393, y: 0.9211253, z: -0.00000014901161}
   m_LocalScale: {x: 1, y: 0.9999998, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 5438089576409736246}
+  - {fileID: 2832259636403033383}
   m_Father: {fileID: 1639602815144280781}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2835267502471829136
@@ -1259,7 +1662,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8531721350925465057}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: GroundCheckPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1290,7 +1693,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2080073343693282882}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: AttackPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1321,7 +1724,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7034192434657943313}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: FootHeelIn_Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1353,7 +1756,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6135198286829279844}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Toe01_IK_Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1385,7 +1788,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8579480348364296801}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: UpLeg_IK_Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1417,7 +1820,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7725430336497104820}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: mixamorig:LeftFoot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1438,6 +1841,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5098069251207531152}
+  - {fileID: 2132670833484955321}
+  - {fileID: 5208324377627447786}
   m_Father: {fileID: 4155020210065270149}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3012666259072240313
@@ -1450,7 +1855,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6413014792861491874}
   - component: {fileID: 3163850598445014254}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: ChainL.002
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1629,6 +2034,73 @@ SkinnedMeshRenderer:
     m_Center: {x: 1.1934423, y: 6.6384254, z: -1.0465946}
     m_Extent: {x: 1.0706768, y: 0.97548676, z: 1.1387153}
   m_DirtyAABB: 0
+--- !u!1 &3077547362986313933
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2832259636403033383}
+  - component: {fileID: 6425533592809180996}
+  - component: {fileID: 2401140029471050228}
+  m_Layer: 10
+  m_Name: LH_Hitbox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2832259636403033383
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3077547362986313933}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5693803183051189269}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!135 &6425533592809180996
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3077547362986313933}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.5
+  m_Center: {x: -0.01, y: 0.4, z: 0}
+--- !u!114 &2401140029471050228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3077547362986313933}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0156ca6c526e7814286147eadec2306e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitboxLimb
+  bodyPart: 8
 --- !u!1 &3106116722536432206
 GameObject:
   m_ObjectHideFlags: 0
@@ -1638,7 +2110,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3607655013689733941}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_Hand_IK_Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1669,7 +2141,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4155020210065270149}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: mixamorig:LeftLeg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1690,6 +2162,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7725430336497104820}
+  - {fileID: 6147234559669264222}
+  - {fileID: 130201446160388942}
   m_Father: {fileID: 5652692083255306961}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3148181966906378494
@@ -1701,7 +2175,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7376667119476181609}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_Neck
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1733,7 +2207,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3658871566754389170}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_FootRoll_Cursor_Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1755,6 +2229,73 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2948669707010445115}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &3227562220937912884
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9144605644359720943}
+  - component: {fileID: 5496406526884150816}
+  - component: {fileID: 146955317042035427}
+  m_Layer: 10
+  m_Name: RH_Hitbox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9144605644359720943
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3227562220937912884}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3677906679545152900}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!135 &5496406526884150816
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3227562220937912884}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.5
+  m_Center: {x: -0.01, y: 0.4, z: 0}
+--- !u!114 &146955317042035427
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3227562220937912884}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0156ca6c526e7814286147eadec2306e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitboxLimb
+  bodyPart: 9
 --- !u!1 &3246627856131855892
 GameObject:
   m_ObjectHideFlags: 0
@@ -1764,7 +2305,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1167192371259390451}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_Foot_01_Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1788,6 +2329,141 @@ Transform:
   - {fileID: 4232605359541524883}
   m_Father: {fileID: 1437813902250451463}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &3361934112941428400
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5438089576409736246}
+  - component: {fileID: 1139192188777904133}
+  - component: {fileID: 5770211154766758864}
+  m_Layer: 9
+  m_Name: LH_Hurtbox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5438089576409736246
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3361934112941428400}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5693803183051189269}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!135 &1139192188777904133
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3361934112941428400}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.5
+  m_Center: {x: -0.01, y: 0.4, z: 0}
+--- !u!114 &5770211154766758864
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3361934112941428400}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c145cc31be8ea3e41b2f6e77b12d3469, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HurtboxLimb
+  bodyPart: 8
+  damageMultiplier: 0.5
+--- !u!1 &3419875518666309809
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1000931056728738738}
+  - component: {fileID: 3480026533712109036}
+  - component: {fileID: 4313387220647224256}
+  m_Layer: 10
+  m_Name: RF_Hitbox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1000931056728738738
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3419875518666309809}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3342987334264297162}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!135 &3480026533712109036
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3419875518666309809}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.8
+  m_Center: {x: 0, y: 0.4, z: 0}
+--- !u!114 &4313387220647224256
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3419875518666309809}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0156ca6c526e7814286147eadec2306e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitboxLimb
+  bodyPart: 15
 --- !u!1 &3573386020824281759
 GameObject:
   m_ObjectHideFlags: 0
@@ -1797,7 +2473,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2798747502839141688}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_Hips_Free
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1833,7 +2509,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3378984030519841148}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_Leg_FK_Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1856,6 +2532,74 @@ Transform:
   - {fileID: 5739736166231306779}
   m_Father: {fileID: 2427250391084275275}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &3800680107890560999
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7978320537089083544}
+  - component: {fileID: 3741698414072356843}
+  - component: {fileID: 7053923177790056572}
+  m_Layer: 9
+  m_Name: RH_Hurtbox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7978320537089083544
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3800680107890560999}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3677906679545152900}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!135 &3741698414072356843
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3800680107890560999}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.5
+  m_Center: {x: -0.01, y: 0.4, z: 0}
+--- !u!114 &7053923177790056572
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3800680107890560999}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c145cc31be8ea3e41b2f6e77b12d3469, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HurtboxLimb
+  bodyPart: 9
+  damageMultiplier: 0.5
 --- !u!1 &3872865305470162113
 GameObject:
   m_ObjectHideFlags: 0
@@ -1865,7 +2609,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5890885493269335346}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_Hips
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1898,7 +2642,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4537440458694409663}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: mixamorig:LeftToe_End
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1930,7 +2674,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4935946809819256749}
   - component: {fileID: 6819703056427099181}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: ChainL.003
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2118,7 +2862,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7032305822660471414}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_Shoulder_Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2141,6 +2885,75 @@ Transform:
   - {fileID: 4792705206279398787}
   m_Father: {fileID: 5346873482310419910}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4117488780565200111
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2874235834332626468}
+  - component: {fileID: 4087725978343396452}
+  - component: {fileID: 3391022153856851458}
+  m_Layer: 10
+  m_Name: RS_Hitbox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2874235834332626468
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4117488780565200111}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4958131876462018541}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &4087725978343396452
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4117488780565200111}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.8
+  m_Height: 3
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.7, z: -0.1}
+--- !u!114 &3391022153856851458
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4117488780565200111}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0156ca6c526e7814286147eadec2306e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitboxLimb
+  bodyPart: 13
 --- !u!1 &4146487967933697989
 GameObject:
   m_ObjectHideFlags: 0
@@ -2150,7 +2963,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6023859796988475039}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Foot_IK_Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2183,7 +2996,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 644827179228324744}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_Spine
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2218,6 +3031,7 @@ GameObject:
   - component: {fileID: 4750593993702417585}
   - component: {fileID: 110545124680039264}
   - component: {fileID: 1490820438297380399}
+  - component: {fileID: 3372975926973270627}
   - component: {fileID: 8931843841380843239}
   - component: {fileID: 8895740099324137884}
   - component: {fileID: 2379091153938796497}
@@ -2225,7 +3039,13 @@ GameObject:
   - component: {fileID: 7964931611182210036}
   - component: {fileID: 2299082911138489787}
   - component: {fileID: 6995448521818481610}
-  m_Layer: 7
+  - component: {fileID: 1333161432572482548}
+  - component: {fileID: 1106508893507528694}
+  - component: {fileID: 4758399043402800256}
+  - component: {fileID: 6903872917508412145}
+  - component: {fileID: 5077310508742843607}
+  - component: {fileID: 4191263904932081466}
+  m_Layer: 8
   m_Name: PlayerPrefab
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -2248,6 +3068,10 @@ Transform:
   - {fileID: 1583439842343513671}
   - {fileID: 2080073343693282882}
   - {fileID: 3024451576262504384}
+  - {fileID: 8485808127654100898}
+  - {fileID: 8310459213547313927}
+  - {fileID: 6023628236962119596}
+  - {fileID: 6928789147705203499}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4750593993702417585
@@ -2262,7 +3086,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 4131646214
+  GlobalObjectIdHash: 3206992025
   InScenePlacedSourceGlobalObjectIdHash: 0
   DeferredDespawnTick: 0
   Ownership: 1
@@ -2377,7 +3201,19 @@ MonoBehaviour:
     m_ActionId: 036af28a-cb9b-4c10-8477-5f9d9e5a7320
     m_ActionName: 'Player/Jump[/Keyboard/space]'
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1504191240873889918}
+        m_TargetAssemblyTypeName: PlayerController, Assembly-CSharp
+        m_MethodName: OnCrouch
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: e3128618-f9a3-4ee9-8d05-46e599860c1c
     m_ActionName: 'Player/Crouch[/Keyboard/c]'
   - m_PersistentCalls:
@@ -2476,6 +3312,22 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 9c5e9955-8b53-440a-8c37-8ca7f86284b3
     m_ActionName: 'Player/Ability[/Keyboard/f]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8931843841380843239}
+        m_TargetAssemblyTypeName: PlayerCombat, Assembly-CSharp
+        m_MethodName: OnBlock
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 2b8843a8-eeab-4a0b-85aa-6dc92ab78263
+    m_ActionName: 'Player/Block[/Keyboard/r]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
@@ -2494,11 +3346,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   ShowTopMostFoldoutHeaderGroup: 1
-  currentHealth:
+  accumulatedDamagePercent:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
-    m_InternalValue: 200
+    m_InternalValue: 0
   lastHitterId:
     UpdateTraits:
       MinSecondsBetweenUpdates: 0
@@ -2509,6 +3361,103 @@ MonoBehaviour:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
     m_InternalValue: 0
+--- !u!82 &3372975926973270627
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4216618207374466893}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!114 &8931843841380843239
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2522,45 +3471,113 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCombat
   ShowTopMostFoldoutHeaderGroup: 1
+  grabTimelineDirector: {fileID: 1106508893507528694}
+  grabCameraSocket: {fileID: 6502905278156650009}
+  animTechRollLeft: Downed_TechRoll_Left
+  animTechRollRight: Downed_TechRoll_Right
+  animTechRollBack: Downed_TechRoll_Back
+  techRollTotalFrames: 30
+  techRollActiveMoveFrames: 15
+  techRollSpeed: 15
+  animParryStartup: Block_Parry
+  animBlockLoop: Block_Loop
+  parryWindowFrames: 10
+  parryCounterStunFrames: 30
+  maxGuardHealth: 100
+  currentGuardHealth: 100
+  guardRegenRate: 12
+  guardRegenDelay: 2.5
+  animGuardBreak: GuardBreak_Dizzy
+  guardBreakStunFrames: 90
+  verticalLaunchThreshold: 150
+  maxJuggleUpwardForce: 7.5
+  verticalExponentialPower: 1.85
+  combatAudioSource: {fileID: 3372975926973270627}
+  heavyWooshSFX: {fileID: 8300000, guid: e47f26f4068fefc4abd8b740d91e35cd, type: 3}
+  heavyImpactSFX: {fileID: 8300000, guid: c80c095bb8dcc2e4f8d8d9c05cb5f432, type: 3}
+  parrySuccessSFX: {fileID: 8300000, guid: d71861b45d4aa1c43b80e1a95e9f92e0, type: 3}
   attackPoint: {fileID: 2080073343693282882}
   animator: {fileID: 5879592092987945875}
+  blockDamageMultiplier: 0.5
+  blockHitstunMultiplier: 0.5
+  blockKnockbackMultiplier: 0.333
+  animDownedFromCrouch: Downed_FromCrouch
+  downedEntryFrames: 18
+  animDownedLoop: Downed_Loop
+  maxDownedDuration: 5
+  animDownedGetUp: Downed_GetUp
+  downedGetUpFrames: 24
+  animLaunchedStart: LaunchedStart
+  launchedStartFrames: 24
+  animLaunchedLoop: LaunchedLoop
+  animLaunchedDowned: LaunchedDowned
+  launchedDownedFrames: 18
+  animatorLaunchVelocityParam: LaunchVelocityY
+  launchBlendMaxUpVelocity: 20
+  launchBlendMaxDownVelocity: -30
+  enableBounce: 1
+  bounceOnDownSpikes: 1
+  bounceOnUpLaunchers: 0
+  bounceMinHeight: 3
+  bounceAmplification: 1
+  maxBouncesPerHit: 1
+  bounceLiftHeight: 0.15
+  groundedDownHitDownedThreshold: 8
+  groundedDownHitBounceThreshold: 15
+  groundedDownHitBounceHeight: 2
+  groundedDownHitBounceExcessScaling: 0.08
+  animDownedFromGroundedHit: Downed_FromCrouch
+  enableScaledHitstop: 1
+  hitstopForceScaling: 0.4
+  hitstopDamageScaling: 0.03
+  maxTotalHitstopFrames: 18
+  lightMoveHitstopThreshold: 4
+  maxLightMoveBonusFrames: 1
+  referenceHeavyDamage: 25
+  enableHitstopVibration: 1
+  visualModelTransform: {fileID: 1583439842343513671}
+  vibrationMagnitude: 0.04
+  killZoneFallbackBuffer: 2.5
+  predictionSphereRadius: 0.45
+  maxPredictionTimeSeconds: 2.5
+  trajectoryPredictionSteps: 12
+  bigKnockbackThreshold: 10
+  ghostTrailColor: {r: 0, g: 0.8, b: 1, a: 0.49019608}
+  ghostTrailDuration: 0.5
+  hitAnimationMappings:
+  - bodyPart: 0
+    animStateName: Hit_Head
+  - bodyPart: 1
+    animStateName: Hit_Torso
+  - bodyPart: 2
+    animStateName: Hit_LeftArm
+  - bodyPart: 4
+    animStateName: Hit_LeftArm
+  - bodyPart: 6
+    animStateName: Hit_LeftArm
+  - bodyPart: 8
+    animStateName: Hit_LeftArm
+  - bodyPart: 3
+    animStateName: Hit_RightArm
+  - bodyPart: 5
+    animStateName: Hit_RightArm
+  - bodyPart: 7
+    animStateName: Hit_RightArm
+  - bodyPart: 9
+    animStateName: Hit_RightArm
+  - bodyPart: 10
+    animStateName: Hit_LeftLeg
+  - bodyPart: 12
+    animStateName: Hit_LeftLeg
+  - bodyPart: 14
+    animStateName: Hit_LeftLeg
+  - bodyPart: 11
+    animStateName: Hit_RightLeg
+  - bodyPart: 13
+    animStateName: Hit_RightLeg
+  - bodyPart: 15
+    animStateName: Hit_RightLeg
   debugLogs: 1
-  lightNeutral:
-    moveName: Jab
-    animStateName: LightPunch
-    startupFrames: 4
-    activeFrames: 2
-    recoveryFrames: 7
-    hitstopFrames: 7
-    damage: 8
-    knockbackForce: 2
-    radius: 1.2
-    lockMovement: 1
-    canCancelToHeavy: 1
-    hasForwardDash: 0
-    forwardDashImpulse: 0
-    carriesMomentum: 0
-    slideDecayRate: 0
-    hasBackwardDash: 0
-    backwardDashImpulse: 0
-  heavyNeutral:
-    moveName: Cross
-    animStateName: HeavyPunch
-    startupFrames: 6
-    activeFrames: 4
-    recoveryFrames: 10
-    hitstopFrames: 10
-    damage: 25
-    knockbackForce: 12
-    radius: 1.8
-    lockMovement: 1
-    canCancelToHeavy: 0
-    hasForwardDash: 0
-    forwardDashImpulse: 0
-    carriesMomentum: 0
-    slideDecayRate: 0
-    hasBackwardDash: 0
-    backwardDashImpulse: 0
   doodleMaskMesh: {fileID: 6279876744903725567}
   shatteredMaskContainer: {fileID: 6660060839611550533}
   maskPieceRigidbodies:
@@ -2572,345 +3589,1124 @@ MonoBehaviour:
   DiamondStanceData:
     moveName: Diamond Stance
     animStateName: DiamondStance
+    attackTier: 0
     startupFrames: 3
     activeFrames: 18
     recoveryFrames: 12
     hitstopFrames: 0
+    primaryActiveLimb: 1
+    useSecondaryLimb: 1
+    secondaryActiveLimb: 0
+    hitboxThicknessMultiplier: 0
+    enableLollipopping: 0
+    lollipoppingRadius: 0
+    enableLollipoppingDash: 0
+    lollipoppingDashDistance: 0
+    lollipoppingMaxAngle: 0
+    enableVerticalLollipopping: 0
+    lollipoppingVerticalRange: 0
+    lollipoppingVerticalSnap: 0
     damage: 0
-    knockbackForce: 0
-    radius: 0
+    baseKnockbackForce: 0
+    knockbackScaling: 0
+    isUnblockable: 0
+    isGrab: 0
+    victimGrabAnimName: 
+    attackerGrabAnimName: 
+    grabDamageFrame: 0
+    grabReleaseFrame: 0
+    grabTotalFrames: 0
+    knockbackDirection: 0
+    fixedKnockback: 0
     lockMovement: 1
     canCancelToHeavy: 0
-    hasForwardDash: 0
-    forwardDashImpulse: 0
     carriesMomentum: 0
     slideDecayRate: 0
+    hasForwardDash: 0
+    forwardDashImpulse: 0
     hasBackwardDash: 0
     backwardDashImpulse: 0
   Ability_Forward:
     moveName: Chain-Wrapped Clinch
     animStateName: Ability_Forward
+    attackTier: 0
     startupFrames: 10
     activeFrames: 4
     recoveryFrames: 18
     hitstopFrames: 8
+    primaryActiveLimb: 9
+    useSecondaryLimb: 1
+    secondaryActiveLimb: 8
+    hitboxThicknessMultiplier: 1.5
+    enableLollipopping: 1
+    lollipoppingRadius: 2.5
+    enableLollipoppingDash: 1
+    lollipoppingDashDistance: 0.8
+    lollipoppingMaxAngle: 0
+    enableVerticalLollipopping: 0
+    lollipoppingVerticalRange: 0
+    lollipoppingVerticalSnap: 0
     damage: 22
-    knockbackForce: 5
-    radius: 1.3
+    baseKnockbackForce: 0
+    knockbackScaling: 0
+    isUnblockable: 1
+    isGrab: 1
+    victimGrabAnimName: Victim_Grabbed
+    attackerGrabAnimName: Ability_Forward_Success
+    grabDamageFrame: 30
+    grabReleaseFrame: 52
+    grabTotalFrames: 52
+    knockbackDirection: 0
+    fixedKnockback: 0
     lockMovement: 1
     canCancelToHeavy: 0
-    hasForwardDash: 0
-    forwardDashImpulse: 0
     carriesMomentum: 0
     slideDecayRate: 0
+    hasForwardDash: 0
+    forwardDashImpulse: 0
     hasBackwardDash: 0
     backwardDashImpulse: 0
   Ability_Back:
     moveName: Teep of the Provider
     animStateName: Ability_Back
+    attackTier: 2
     startupFrames: 12
     activeFrames: 4
     recoveryFrames: 16
     hitstopFrames: 10
-    damage: 25
-    knockbackForce: 22
-    radius: 1.8
+    primaryActiveLimb: 14
+    useSecondaryLimb: 0
+    secondaryActiveLimb: 0
+    hitboxThicknessMultiplier: 1
+    enableLollipopping: 0
+    lollipoppingRadius: 0
+    enableLollipoppingDash: 0
+    lollipoppingDashDistance: 0
+    lollipoppingMaxAngle: 0
+    enableVerticalLollipopping: 0
+    lollipoppingVerticalRange: 0
+    lollipoppingVerticalSnap: 0
+    damage: 32
+    baseKnockbackForce: 5
+    knockbackScaling: 0
+    isUnblockable: 1
+    isGrab: 0
+    victimGrabAnimName: 
+    attackerGrabAnimName: 
+    grabDamageFrame: 0
+    grabReleaseFrame: 0
+    grabTotalFrames: 0
+    knockbackDirection: 0
+    fixedKnockback: 1
     lockMovement: 1
     canCancelToHeavy: 0
-    hasForwardDash: 0
-    forwardDashImpulse: 0
     carriesMomentum: 0
     slideDecayRate: 0
+    hasForwardDash: 0
+    forwardDashImpulse: 0
     hasBackwardDash: 0
     backwardDashImpulse: 0
   Ability_Air:
     moveName: Chain-Weighted Drop
     animStateName: Ability_Air
+    attackTier: 2
     startupFrames: 8
     activeFrames: 12
     recoveryFrames: 14
     hitstopFrames: 8
-    damage: 20
-    knockbackForce: 12
-    radius: 1.6
+    primaryActiveLimb: 15
+    useSecondaryLimb: 1
+    secondaryActiveLimb: 15
+    hitboxThicknessMultiplier: 1.5
+    enableLollipopping: 0
+    lollipoppingRadius: 0
+    enableLollipoppingDash: 0
+    lollipoppingDashDistance: 0
+    lollipoppingMaxAngle: 0
+    enableVerticalLollipopping: 0
+    lollipoppingVerticalRange: 0
+    lollipoppingVerticalSnap: 0
+    damage: 0
+    baseKnockbackForce: 0
+    knockbackScaling: 0
+    isUnblockable: 0
+    isGrab: 0
+    victimGrabAnimName: 
+    attackerGrabAnimName: 
+    grabDamageFrame: 0
+    grabReleaseFrame: 0
+    grabTotalFrames: 0
+    knockbackDirection: 8
+    fixedKnockback: 0
     lockMovement: 1
     canCancelToHeavy: 0
-    hasForwardDash: 0
-    forwardDashImpulse: 0
     carriesMomentum: 1
     slideDecayRate: 8
+    hasForwardDash: 0
+    forwardDashImpulse: 0
     hasBackwardDash: 0
     backwardDashImpulse: 0
   LP_LeadJab:
     moveName: Lead Jab
     animStateName: LP_LeadJab
+    attackTier: 0
     startupFrames: 4
     activeFrames: 2
     recoveryFrames: 7
     hitstopFrames: 7
-    damage: 8
-    knockbackForce: 2
-    radius: 1.2
+    primaryActiveLimb: 8
+    useSecondaryLimb: 0
+    secondaryActiveLimb: 0
+    hitboxThicknessMultiplier: 1
+    enableLollipopping: 1
+    lollipoppingRadius: 2
+    enableLollipoppingDash: 0
+    lollipoppingDashDistance: 0
+    lollipoppingMaxAngle: 0
+    enableVerticalLollipopping: 0
+    lollipoppingVerticalRange: 0
+    lollipoppingVerticalSnap: 0
+    damage: 0
+    baseKnockbackForce: 0
+    knockbackScaling: 0
+    isUnblockable: 0
+    isGrab: 0
+    victimGrabAnimName: 
+    attackerGrabAnimName: 
+    grabDamageFrame: 0
+    grabReleaseFrame: 0
+    grabTotalFrames: 0
+    knockbackDirection: 0
+    fixedKnockback: 0
     lockMovement: 1
     canCancelToHeavy: 1
-    hasForwardDash: 0
-    forwardDashImpulse: 0
     carriesMomentum: 0
     slideDecayRate: 0
+    hasForwardDash: 0
+    forwardDashImpulse: 0
     hasBackwardDash: 0
     backwardDashImpulse: 0
   HP_OverheadElbow:
     moveName: Overhead Elbow
     animStateName: HP_OverheadElbow
+    attackTier: 2
     startupFrames: 10
     activeFrames: 3
     recoveryFrames: 15
     hitstopFrames: 8
-    damage: 24
-    knockbackForce: 10
-    radius: 1.5
+    primaryActiveLimb: 6
+    useSecondaryLimb: 0
+    secondaryActiveLimb: 0
+    hitboxThicknessMultiplier: 2
+    enableLollipopping: 1
+    lollipoppingRadius: 2.2
+    enableLollipoppingDash: 0
+    lollipoppingDashDistance: 0
+    lollipoppingMaxAngle: 0
+    enableVerticalLollipopping: 0
+    lollipoppingVerticalRange: 0
+    lollipoppingVerticalSnap: 0
+    damage: 0
+    baseKnockbackForce: 0
+    knockbackScaling: 0
+    isUnblockable: 0
+    isGrab: 0
+    victimGrabAnimName: 
+    attackerGrabAnimName: 
+    grabDamageFrame: 0
+    grabReleaseFrame: 0
+    grabTotalFrames: 0
+    knockbackDirection: 4
+    fixedKnockback: 0
     lockMovement: 1
     canCancelToHeavy: 0
-    hasForwardDash: 0
-    forwardDashImpulse: 0
     carriesMomentum: 0
     slideDecayRate: 0
+    hasForwardDash: 0
+    forwardDashImpulse: 0
     hasBackwardDash: 0
     backwardDashImpulse: 0
   LK_LowTeep:
     moveName: Lead Low Teep
     animStateName: LK_LowTeep
+    attackTier: 0
     startupFrames: 4
     activeFrames: 3
     recoveryFrames: 8
     hitstopFrames: 4
-    damage: 7
-    knockbackForce: 1.5
-    radius: 1.3
+    primaryActiveLimb: 14
+    useSecondaryLimb: 0
+    secondaryActiveLimb: 0
+    hitboxThicknessMultiplier: 1
+    enableLollipopping: 1
+    lollipoppingRadius: 2
+    enableLollipoppingDash: 0
+    lollipoppingDashDistance: 0
+    lollipoppingMaxAngle: 0
+    enableVerticalLollipopping: 0
+    lollipoppingVerticalRange: 0
+    lollipoppingVerticalSnap: 0
+    damage: 0
+    baseKnockbackForce: 0
+    knockbackScaling: 0
+    isUnblockable: 0
+    isGrab: 0
+    victimGrabAnimName: 
+    attackerGrabAnimName: 
+    grabDamageFrame: 0
+    grabReleaseFrame: 0
+    grabTotalFrames: 0
+    knockbackDirection: 0
+    fixedKnockback: 1
     lockMovement: 0
     canCancelToHeavy: 1
-    hasForwardDash: 0
-    forwardDashImpulse: 0
     carriesMomentum: 0
     slideDecayRate: 0
+    hasForwardDash: 0
+    forwardDashImpulse: 0
     hasBackwardDash: 0
     backwardDashImpulse: 0
   HK_SwitchRoundhouse:
     moveName: Switch High Roundhouse
     animStateName: HK_SwitchRoundhouse
+    attackTier: 2
     startupFrames: 12
     activeFrames: 4
     recoveryFrames: 24
     hitstopFrames: 10
-    damage: 28
-    knockbackForce: 14
-    radius: 1.8
+    primaryActiveLimb: 14
+    useSecondaryLimb: 0
+    secondaryActiveLimb: 0
+    hitboxThicknessMultiplier: 1
+    enableLollipopping: 0
+    lollipoppingRadius: 0
+    enableLollipoppingDash: 0
+    lollipoppingDashDistance: 0
+    lollipoppingMaxAngle: 0
+    enableVerticalLollipopping: 0
+    lollipoppingVerticalRange: 0
+    lollipoppingVerticalSnap: 0
+    damage: 0
+    baseKnockbackForce: 0
+    knockbackScaling: 0
+    isUnblockable: 0
+    isGrab: 0
+    victimGrabAnimName: 
+    attackerGrabAnimName: 
+    grabDamageFrame: 0
+    grabReleaseFrame: 0
+    grabTotalFrames: 0
+    knockbackDirection: 6
+    fixedKnockback: 0
     lockMovement: 1
     canCancelToHeavy: 0
-    hasForwardDash: 0
-    forwardDashImpulse: 0
     carriesMomentum: 0
     slideDecayRate: 0
+    hasForwardDash: 0
+    forwardDashImpulse: 0
     hasBackwardDash: 0
     backwardDashImpulse: 0
   Forward_LP:
     moveName: Stepping Jab
     animStateName: Forward_LP
+    attackTier: 0
     startupFrames: 4
     activeFrames: 3
     recoveryFrames: 9
     hitstopFrames: 4
-    damage: 10
-    knockbackForce: 3
-    radius: 1.3
+    primaryActiveLimb: 8
+    useSecondaryLimb: 0
+    secondaryActiveLimb: 0
+    hitboxThicknessMultiplier: 1
+    enableLollipopping: 1
+    lollipoppingRadius: 2.5
+    enableLollipoppingDash: 0
+    lollipoppingDashDistance: 0
+    lollipoppingMaxAngle: 0
+    enableVerticalLollipopping: 0
+    lollipoppingVerticalRange: 0
+    lollipoppingVerticalSnap: 0
+    damage: 0
+    baseKnockbackForce: 0
+    knockbackScaling: 0
+    isUnblockable: 0
+    isGrab: 0
+    victimGrabAnimName: 
+    attackerGrabAnimName: 
+    grabDamageFrame: 0
+    grabReleaseFrame: 0
+    grabTotalFrames: 0
+    knockbackDirection: 0
+    fixedKnockback: 1
     lockMovement: 1
     canCancelToHeavy: 1
-    hasForwardDash: 1
-    forwardDashImpulse: 20
     carriesMomentum: 0
     slideDecayRate: 10
+    hasForwardDash: 1
+    forwardDashImpulse: 20
     hasBackwardDash: 0
     backwardDashImpulse: 0
   Forward_HP:
     moveName: Driving Chain Cross
     animStateName: Forward_HP
+    attackTier: 2
     startupFrames: 12
     activeFrames: 4
     recoveryFrames: 18
     hitstopFrames: 8
-    damage: 28
-    knockbackForce: 15
-    radius: 1.6
+    primaryActiveLimb: 9
+    useSecondaryLimb: 0
+    secondaryActiveLimb: 0
+    hitboxThicknessMultiplier: 1
+    enableLollipopping: 1
+    lollipoppingRadius: 3
+    enableLollipoppingDash: 1
+    lollipoppingDashDistance: 1
+    lollipoppingMaxAngle: 30
+    enableVerticalLollipopping: 0
+    lollipoppingVerticalRange: 0
+    lollipoppingVerticalSnap: 0
+    damage: 0
+    baseKnockbackForce: 0
+    knockbackScaling: 0
+    isUnblockable: 0
+    isGrab: 0
+    victimGrabAnimName: 
+    attackerGrabAnimName: 
+    grabDamageFrame: 0
+    grabReleaseFrame: 0
+    grabTotalFrames: 0
+    knockbackDirection: 0
+    fixedKnockback: 0
     lockMovement: 1
     canCancelToHeavy: 0
-    hasForwardDash: 1
-    forwardDashImpulse: 30
     carriesMomentum: 0
     slideDecayRate: 8
+    hasForwardDash: 1
+    forwardDashImpulse: 30
     hasBackwardDash: 0
     backwardDashImpulse: 0
   Forward_LK:
     moveName: Calf-Slicing Low Kick
     animStateName: Forward_LK
+    attackTier: 0
     startupFrames: 5
     activeFrames: 3
     recoveryFrames: 14
     hitstopFrames: 4
-    damage: 11
-    knockbackForce: 2.5
-    radius: 1.4
+    primaryActiveLimb: 14
+    useSecondaryLimb: 0
+    secondaryActiveLimb: 0
+    hitboxThicknessMultiplier: 1
+    enableLollipopping: 0
+    lollipoppingRadius: 0
+    enableLollipoppingDash: 0
+    lollipoppingDashDistance: 0
+    lollipoppingMaxAngle: 0
+    enableVerticalLollipopping: 0
+    lollipoppingVerticalRange: 0
+    lollipoppingVerticalSnap: 0
+    damage: 0
+    baseKnockbackForce: 0
+    knockbackScaling: 0
+    isUnblockable: 0
+    isGrab: 0
+    victimGrabAnimName: 
+    attackerGrabAnimName: 
+    grabDamageFrame: 0
+    grabReleaseFrame: 0
+    grabTotalFrames: 0
+    knockbackDirection: 0
+    fixedKnockback: 0
     lockMovement: 1
     canCancelToHeavy: 1
-    hasForwardDash: 1
-    forwardDashImpulse: 20
     carriesMomentum: 0
     slideDecayRate: 12
+    hasForwardDash: 1
+    forwardDashImpulse: 20
     hasBackwardDash: 1
     backwardDashImpulse: 10
   Forward_HK:
     moveName: Flying Tiger High Knee
     animStateName: Forward_HK
+    attackTier: 1
     startupFrames: 10
     activeFrames: 4
     recoveryFrames: 20
     hitstopFrames: 10
-    damage: 30
-    knockbackForce: 18
-    radius: 1.7
+    primaryActiveLimb: 13
+    useSecondaryLimb: 1
+    secondaryActiveLimb: 15
+    hitboxThicknessMultiplier: 1
+    enableLollipopping: 1
+    lollipoppingRadius: 3.2
+    enableLollipoppingDash: 1
+    lollipoppingDashDistance: 1.2
+    lollipoppingMaxAngle: 0
+    enableVerticalLollipopping: 0
+    lollipoppingVerticalRange: 0
+    lollipoppingVerticalSnap: 0
+    damage: 0
+    baseKnockbackForce: 0
+    knockbackScaling: 0
+    isUnblockable: 0
+    isGrab: 0
+    victimGrabAnimName: 
+    attackerGrabAnimName: 
+    grabDamageFrame: 0
+    grabReleaseFrame: 0
+    grabTotalFrames: 0
+    knockbackDirection: 0
+    fixedKnockback: 0
     lockMovement: 1
     canCancelToHeavy: 0
-    hasForwardDash: 1
-    forwardDashImpulse: 40
     carriesMomentum: 0
     slideDecayRate: 4
+    hasForwardDash: 1
+    forwardDashImpulse: 40
     hasBackwardDash: 0
     backwardDashImpulse: 0
   Backward_LP:
     moveName: Lean-Back Counter Jab
     animStateName: Backward_LP
+    attackTier: 0
     startupFrames: 4
     activeFrames: 3
     recoveryFrames: 8
     hitstopFrames: 4
-    damage: 9
-    knockbackForce: 2.5
-    radius: 1.2
+    primaryActiveLimb: 8
+    useSecondaryLimb: 0
+    secondaryActiveLimb: 0
+    hitboxThicknessMultiplier: 1
+    enableLollipopping: 0
+    lollipoppingRadius: 0
+    enableLollipoppingDash: 0
+    lollipoppingDashDistance: 0
+    lollipoppingMaxAngle: 0
+    enableVerticalLollipopping: 0
+    lollipoppingVerticalRange: 0
+    lollipoppingVerticalSnap: 0
+    damage: 0
+    baseKnockbackForce: 0
+    knockbackScaling: 0
+    isUnblockable: 0
+    isGrab: 0
+    victimGrabAnimName: 
+    attackerGrabAnimName: 
+    grabDamageFrame: 0
+    grabReleaseFrame: 0
+    grabTotalFrames: 0
+    knockbackDirection: 0
+    fixedKnockback: 0
     lockMovement: 1
     canCancelToHeavy: 1
-    hasForwardDash: 0
-    forwardDashImpulse: 0
     carriesMomentum: 1
     slideDecayRate: 4
+    hasForwardDash: 0
+    forwardDashImpulse: 0
     hasBackwardDash: 1
     backwardDashImpulse: 20
   Backward_HP:
     moveName: Spinning Back-Elbow
     animStateName: Backward_HP
+    attackTier: 1
     startupFrames: 11
     activeFrames: 4
     recoveryFrames: 20
     hitstopFrames: 8
-    damage: 26
-    knockbackForce: 14
-    radius: 1.5
+    primaryActiveLimb: 7
+    useSecondaryLimb: 1
+    secondaryActiveLimb: 6
+    hitboxThicknessMultiplier: 2
+    enableLollipopping: 0
+    lollipoppingRadius: 0
+    enableLollipoppingDash: 0
+    lollipoppingDashDistance: 0
+    lollipoppingMaxAngle: 0
+    enableVerticalLollipopping: 0
+    lollipoppingVerticalRange: 0
+    lollipoppingVerticalSnap: 0
+    damage: 0
+    baseKnockbackForce: 0
+    knockbackScaling: 0
+    isUnblockable: 0
+    isGrab: 0
+    victimGrabAnimName: 
+    attackerGrabAnimName: 
+    grabDamageFrame: 0
+    grabReleaseFrame: 0
+    grabTotalFrames: 0
+    knockbackDirection: 5
+    fixedKnockback: 0
     lockMovement: 1
     canCancelToHeavy: 0
-    hasForwardDash: 0
-    forwardDashImpulse: 0
     carriesMomentum: 0
     slideDecayRate: 10
+    hasForwardDash: 0
+    forwardDashImpulse: 0
     hasBackwardDash: 0
     backwardDashImpulse: 0
   Backward_LK:
     moveName: Hopping Shin Check
     animStateName: Backward_LK
+    attackTier: 0
     startupFrames: 5
     activeFrames: 3
     recoveryFrames: 12
     hitstopFrames: 4
-    damage: 8
-    knockbackForce: 2
-    radius: 1.3
+    primaryActiveLimb: 14
+    useSecondaryLimb: 0
+    secondaryActiveLimb: 0
+    hitboxThicknessMultiplier: 1
+    enableLollipopping: 0
+    lollipoppingRadius: 0
+    enableLollipoppingDash: 0
+    lollipoppingDashDistance: 0
+    lollipoppingMaxAngle: 0
+    enableVerticalLollipopping: 0
+    lollipoppingVerticalRange: 0
+    lollipoppingVerticalSnap: 0
+    damage: 0
+    baseKnockbackForce: 0
+    knockbackScaling: 0
+    isUnblockable: 0
+    isGrab: 0
+    victimGrabAnimName: 
+    attackerGrabAnimName: 
+    grabDamageFrame: 0
+    grabReleaseFrame: 0
+    grabTotalFrames: 0
+    knockbackDirection: 0
+    fixedKnockback: 0
     lockMovement: 1
     canCancelToHeavy: 1
-    hasForwardDash: 0
-    forwardDashImpulse: 0
     carriesMomentum: 1
     slideDecayRate: 4
+    hasForwardDash: 0
+    forwardDashImpulse: 0
     hasBackwardDash: 1
     backwardDashImpulse: 30
+  Backward_HK:
+    moveName: Axe Kick Counter
+    animStateName: Backward_HK
+    attackTier: 2
+    startupFrames: 11
+    activeFrames: 4
+    recoveryFrames: 21
+    hitstopFrames: 8
+    primaryActiveLimb: 14
+    useSecondaryLimb: 1
+    secondaryActiveLimb: 12
+    hitboxThicknessMultiplier: 1.25
+    enableLollipopping: 0
+    lollipoppingRadius: 0
+    enableLollipoppingDash: 0
+    lollipoppingDashDistance: 0
+    lollipoppingMaxAngle: 0
+    enableVerticalLollipopping: 0
+    lollipoppingVerticalRange: 0
+    lollipoppingVerticalSnap: 0
+    damage: 0
+    baseKnockbackForce: 0
+    knockbackScaling: 0
+    isUnblockable: 0
+    isGrab: 0
+    victimGrabAnimName: 
+    attackerGrabAnimName: 
+    grabDamageFrame: 0
+    grabReleaseFrame: 0
+    grabTotalFrames: 0
+    knockbackDirection: 4
+    fixedKnockback: 0
+    lockMovement: 1
+    canCancelToHeavy: 0
+    carriesMomentum: 0
+    slideDecayRate: 10
+    hasForwardDash: 0
+    forwardDashImpulse: 0
+    hasBackwardDash: 1
+    backwardDashImpulse: 7
+  Air_LP:
+    moveName: Air Jab
+    animStateName: Air_LP
+    attackTier: 0
+    startupFrames: 3
+    activeFrames: 2
+    recoveryFrames: 7
+    hitstopFrames: 4
+    primaryActiveLimb: 8
+    useSecondaryLimb: 0
+    secondaryActiveLimb: 0
+    hitboxThicknessMultiplier: 1
+    enableLollipopping: 0
+    lollipoppingRadius: 0
+    enableLollipoppingDash: 0
+    lollipoppingDashDistance: 0
+    lollipoppingMaxAngle: 0
+    enableVerticalLollipopping: 0
+    lollipoppingVerticalRange: 0
+    lollipoppingVerticalSnap: 0
+    damage: 0
+    baseKnockbackForce: 0
+    knockbackScaling: 0
+    isUnblockable: 0
+    isGrab: 0
+    victimGrabAnimName: 
+    attackerGrabAnimName: 
+    grabDamageFrame: 0
+    grabReleaseFrame: 0
+    grabTotalFrames: 0
+    knockbackDirection: 0
+    fixedKnockback: 0
+    lockMovement: 0
+    canCancelToHeavy: 1
+    carriesMomentum: 1
+    slideDecayRate: 0
+    hasForwardDash: 0
+    forwardDashImpulse: 0
+    hasBackwardDash: 0
+    backwardDashImpulse: 0
+  Air_HP:
+    moveName: Double-Handed Chain Sledgehammer
+    animStateName: Air_HP
+    attackTier: 2
+    startupFrames: 12
+    activeFrames: 4
+    recoveryFrames: 12
+    hitstopFrames: 8
+    primaryActiveLimb: 9
+    useSecondaryLimb: 1
+    secondaryActiveLimb: 8
+    hitboxThicknessMultiplier: 2
+    enableLollipopping: 1
+    lollipoppingRadius: 3
+    enableLollipoppingDash: 1
+    lollipoppingDashDistance: 3
+    lollipoppingMaxAngle: 45
+    enableVerticalLollipopping: 1
+    lollipoppingVerticalRange: 3
+    lollipoppingVerticalSnap: 1
+    damage: 0
+    baseKnockbackForce: 0
+    knockbackScaling: 0
+    isUnblockable: 0
+    isGrab: 0
+    victimGrabAnimName: 
+    attackerGrabAnimName: 
+    grabDamageFrame: 0
+    grabReleaseFrame: 0
+    grabTotalFrames: 0
+    knockbackDirection: 4
+    fixedKnockback: 0
+    lockMovement: 0
+    canCancelToHeavy: 0
+    carriesMomentum: 1
+    slideDecayRate: 0
+    hasForwardDash: 0
+    forwardDashImpulse: 0
+    hasBackwardDash: 0
+    backwardDashImpulse: 0
+  Air_LK:
+    moveName: Flying Front Kick
+    animStateName: Air_LK
+    attackTier: 0
+    startupFrames: 4
+    activeFrames: 3
+    recoveryFrames: 8
+    hitstopFrames: 4
+    primaryActiveLimb: 14
+    useSecondaryLimb: 0
+    secondaryActiveLimb: 0
+    hitboxThicknessMultiplier: 1
+    enableLollipopping: 0
+    lollipoppingRadius: 0
+    enableLollipoppingDash: 0
+    lollipoppingDashDistance: 0
+    lollipoppingMaxAngle: 0
+    enableVerticalLollipopping: 0
+    lollipoppingVerticalRange: 0
+    lollipoppingVerticalSnap: 0
+    damage: 0
+    baseKnockbackForce: 0
+    knockbackScaling: 0
+    isUnblockable: 0
+    isGrab: 0
+    victimGrabAnimName: 
+    attackerGrabAnimName: 
+    grabDamageFrame: 0
+    grabReleaseFrame: 0
+    grabTotalFrames: 0
+    knockbackDirection: 0
+    fixedKnockback: 0
+    lockMovement: 0
+    canCancelToHeavy: 1
+    carriesMomentum: 1
+    slideDecayRate: 0
+    hasForwardDash: 0
+    forwardDashImpulse: 0
+    hasBackwardDash: 0
+    backwardDashImpulse: 0
+  Air_HK:
+    moveName: 360 Aerial Knee Press & Roundhouse
+    animStateName: Air_HK
+    attackTier: 2
+    startupFrames: 10
+    activeFrames: 5
+    recoveryFrames: 18
+    hitstopFrames: 8
+    primaryActiveLimb: 15
+    useSecondaryLimb: 1
+    secondaryActiveLimb: 13
+    hitboxThicknessMultiplier: 1.25
+    enableLollipopping: 0
+    lollipoppingRadius: 0
+    enableLollipoppingDash: 0
+    lollipoppingDashDistance: 0
+    lollipoppingMaxAngle: 0
+    enableVerticalLollipopping: 0
+    lollipoppingVerticalRange: 0
+    lollipoppingVerticalSnap: 0
+    damage: 26
+    baseKnockbackForce: 5
+    knockbackScaling: 0.05
+    isUnblockable: 0
+    isGrab: 0
+    victimGrabAnimName: 
+    attackerGrabAnimName: 
+    grabDamageFrame: 0
+    grabReleaseFrame: 0
+    grabTotalFrames: 0
+    knockbackDirection: 0
+    fixedKnockback: 0
+    lockMovement: 0
+    canCancelToHeavy: 0
+    carriesMomentum: 1
+    slideDecayRate: 0
+    hasForwardDash: 0
+    forwardDashImpulse: 0
+    hasBackwardDash: 0
+    backwardDashImpulse: 0
+  Crouch_LP:
+    moveName: Crouched Body Punch
+    animStateName: Crouch_LP
+    attackTier: 0
+    startupFrames: 3
+    activeFrames: 2
+    recoveryFrames: 6
+    hitstopFrames: 3
+    primaryActiveLimb: 8
+    useSecondaryLimb: 1
+    secondaryActiveLimb: 6
+    hitboxThicknessMultiplier: 2
+    enableLollipopping: 0
+    lollipoppingRadius: 0
+    enableLollipoppingDash: 0
+    lollipoppingDashDistance: 0
+    lollipoppingMaxAngle: 0
+    enableVerticalLollipopping: 0
+    lollipoppingVerticalRange: 0
+    lollipoppingVerticalSnap: 0
+    damage: 0
+    baseKnockbackForce: 0
+    knockbackScaling: 0
+    isUnblockable: 0
+    isGrab: 0
+    victimGrabAnimName: 
+    attackerGrabAnimName: 
+    grabDamageFrame: 0
+    grabReleaseFrame: 0
+    grabTotalFrames: 0
+    knockbackDirection: 6
+    fixedKnockback: 0
+    lockMovement: 1
+    canCancelToHeavy: 1
+    carriesMomentum: 0
+    slideDecayRate: 0
+    hasForwardDash: 0
+    forwardDashImpulse: 0
+    hasBackwardDash: 0
+    backwardDashImpulse: 0
+  Crouch_HP:
+    moveName: Rising Thai Uppercut
+    animStateName: Crouch_HP
+    attackTier: 2
+    startupFrames: 7
+    activeFrames: 4
+    recoveryFrames: 18
+    hitstopFrames: 8
+    primaryActiveLimb: 8
+    useSecondaryLimb: 1
+    secondaryActiveLimb: 6
+    hitboxThicknessMultiplier: 2
+    enableLollipopping: 0
+    lollipoppingRadius: 0
+    enableLollipoppingDash: 0
+    lollipoppingDashDistance: 0
+    lollipoppingMaxAngle: 0
+    enableVerticalLollipopping: 0
+    lollipoppingVerticalRange: 0
+    lollipoppingVerticalSnap: 0
+    damage: 0
+    baseKnockbackForce: 0
+    knockbackScaling: 0
+    isUnblockable: 0
+    isGrab: 0
+    victimGrabAnimName: 
+    attackerGrabAnimName: 
+    grabDamageFrame: 0
+    grabReleaseFrame: 0
+    grabTotalFrames: 0
+    knockbackDirection: 3
+    fixedKnockback: 0
+    lockMovement: 1
+    canCancelToHeavy: 0
+    carriesMomentum: 0
+    slideDecayRate: 0
+    hasForwardDash: 0
+    forwardDashImpulse: 0
+    hasBackwardDash: 0
+    backwardDashImpulse: 0
+  Crouch_LK:
+    moveName: Shin Sweeper
+    animStateName: Crouch_LK
+    attackTier: 0
+    startupFrames: 4
+    activeFrames: 3
+    recoveryFrames: 8
+    hitstopFrames: 4
+    primaryActiveLimb: 14
+    useSecondaryLimb: 0
+    secondaryActiveLimb: 0
+    hitboxThicknessMultiplier: 1
+    enableLollipopping: 0
+    lollipoppingRadius: 0
+    enableLollipoppingDash: 0
+    lollipoppingDashDistance: 0
+    lollipoppingMaxAngle: 0
+    enableVerticalLollipopping: 0
+    lollipoppingVerticalRange: 0
+    lollipoppingVerticalSnap: 0
+    damage: 0
+    baseKnockbackForce: 0
+    knockbackScaling: 0
+    isUnblockable: 0
+    isGrab: 0
+    victimGrabAnimName: 
+    attackerGrabAnimName: 
+    grabDamageFrame: 0
+    grabReleaseFrame: 0
+    grabTotalFrames: 0
+    knockbackDirection: 0
+    fixedKnockback: 0
+    lockMovement: 1
+    canCancelToHeavy: 1
+    carriesMomentum: 0
+    slideDecayRate: 0
+    hasForwardDash: 0
+    forwardDashImpulse: 0
+    hasBackwardDash: 0
+    backwardDashImpulse: 0
+  Crouch_HK:
+    moveName: Sweeping Low Leg Kick
+    animStateName: Crouch_HK
+    attackTier: 1
+    startupFrames: 8
+    activeFrames: 4
+    recoveryFrames: 20
+    hitstopFrames: 8
+    primaryActiveLimb: 13
+    useSecondaryLimb: 1
+    secondaryActiveLimb: 15
+    hitboxThicknessMultiplier: 1.25
+    enableLollipopping: 0
+    lollipoppingRadius: 0
+    enableLollipoppingDash: 0
+    lollipoppingDashDistance: 0
+    lollipoppingMaxAngle: 0
+    enableVerticalLollipopping: 0
+    lollipoppingVerticalRange: 0
+    lollipoppingVerticalSnap: 0
+    damage: 0
+    baseKnockbackForce: 0
+    knockbackScaling: 0
+    isUnblockable: 0
+    isGrab: 0
+    victimGrabAnimName: 
+    attackerGrabAnimName: 
+    grabDamageFrame: 0
+    grabReleaseFrame: 0
+    grabTotalFrames: 0
+    knockbackDirection: 0
+    fixedKnockback: 0
+    lockMovement: 1
+    canCancelToHeavy: 0
+    carriesMomentum: 0
+    slideDecayRate: 0
+    hasForwardDash: 0
+    forwardDashImpulse: 0
+    hasBackwardDash: 0
+    backwardDashImpulse: 0
   Sprint_LP:
     moveName: Drive-By Chain Slash
     animStateName: Sprint_LP
+    attackTier: 1
     startupFrames: 6
     activeFrames: 3
     recoveryFrames: 12
     hitstopFrames: 4
-    damage: 12
-    knockbackForce: 6
-    radius: 1.5
+    primaryActiveLimb: 8
+    useSecondaryLimb: 1
+    secondaryActiveLimb: 6
+    hitboxThicknessMultiplier: 1.25
+    enableLollipopping: 0
+    lollipoppingRadius: 0
+    enableLollipoppingDash: 0
+    lollipoppingDashDistance: 0
+    lollipoppingMaxAngle: 0
+    enableVerticalLollipopping: 0
+    lollipoppingVerticalRange: 0
+    lollipoppingVerticalSnap: 0
+    damage: 0
+    baseKnockbackForce: 0
+    knockbackScaling: 0
+    isUnblockable: 0
+    isGrab: 0
+    victimGrabAnimName: 
+    attackerGrabAnimName: 
+    grabDamageFrame: 0
+    grabReleaseFrame: 0
+    grabTotalFrames: 0
+    knockbackDirection: 0
+    fixedKnockback: 0
     lockMovement: 0
     canCancelToHeavy: 1
-    hasForwardDash: 0
-    forwardDashImpulse: 0
     carriesMomentum: 0
     slideDecayRate: 0
+    hasForwardDash: 0
+    forwardDashImpulse: 0
     hasBackwardDash: 0
     backwardDashImpulse: 0
   Sprint_HP:
     moveName: Tiger Charge Clothesline
     animStateName: Sprint_HP
+    attackTier: 2
     startupFrames: 14
     activeFrames: 4
     recoveryFrames: 22
     hitstopFrames: 10
-    damage: 30
-    knockbackForce: 18
-    radius: 2
+    primaryActiveLimb: 7
+    useSecondaryLimb: 1
+    secondaryActiveLimb: 9
+    hitboxThicknessMultiplier: 1
+    enableLollipopping: 1
+    lollipoppingRadius: 3.5
+    enableLollipoppingDash: 1
+    lollipoppingDashDistance: 1.5
+    lollipoppingMaxAngle: 0
+    enableVerticalLollipopping: 0
+    lollipoppingVerticalRange: 0
+    lollipoppingVerticalSnap: 0
+    damage: 0
+    baseKnockbackForce: 0
+    knockbackScaling: 0
+    isUnblockable: 0
+    isGrab: 0
+    victimGrabAnimName: 
+    attackerGrabAnimName: 
+    grabDamageFrame: 0
+    grabReleaseFrame: 0
+    grabTotalFrames: 0
+    knockbackDirection: 0
+    fixedKnockback: 0
     lockMovement: 0
     canCancelToHeavy: 0
-    hasForwardDash: 0
-    forwardDashImpulse: 0
     carriesMomentum: 1
     slideDecayRate: 3
+    hasForwardDash: 0
+    forwardDashImpulse: 0
     hasBackwardDash: 0
     backwardDashImpulse: 0
   Sprint_LK:
     moveName: Sliding Shin Trip
     animStateName: Sprint_LK
+    attackTier: 0
     startupFrames: 8
     activeFrames: 5
     recoveryFrames: 16
     hitstopFrames: 6
-    damage: 14
-    knockbackForce: 4
-    radius: 1.4
+    primaryActiveLimb: 14
+    useSecondaryLimb: 0
+    secondaryActiveLimb: 0
+    hitboxThicknessMultiplier: 1
+    enableLollipopping: 0
+    lollipoppingRadius: 0
+    enableLollipoppingDash: 0
+    lollipoppingDashDistance: 0
+    lollipoppingMaxAngle: 0
+    enableVerticalLollipopping: 0
+    lollipoppingVerticalRange: 0
+    lollipoppingVerticalSnap: 0
+    damage: 0
+    baseKnockbackForce: 0
+    knockbackScaling: 0
+    isUnblockable: 0
+    isGrab: 0
+    victimGrabAnimName: 
+    attackerGrabAnimName: 
+    grabDamageFrame: 0
+    grabReleaseFrame: 0
+    grabTotalFrames: 0
+    knockbackDirection: 0
+    fixedKnockback: 0
     lockMovement: 1
     canCancelToHeavy: 1
-    hasForwardDash: 0
-    forwardDashImpulse: 0
     carriesMomentum: 1
     slideDecayRate: 4
+    hasForwardDash: 0
+    forwardDashImpulse: 0
     hasBackwardDash: 0
     backwardDashImpulse: 0
   Sprint_HK:
     moveName: 360 Tornado Kick
     animStateName: Sprint_HK
+    attackTier: 2
     startupFrames: 12
     activeFrames: 6
     recoveryFrames: 20
     hitstopFrames: 8
-    damage: 26
-    knockbackForce: 12
-    radius: 2.2
+    primaryActiveLimb: 15
+    useSecondaryLimb: 1
+    secondaryActiveLimb: 13
+    hitboxThicknessMultiplier: 1.25
+    enableLollipopping: 0
+    lollipoppingRadius: 0
+    enableLollipoppingDash: 0
+    lollipoppingDashDistance: 0
+    lollipoppingMaxAngle: 0
+    enableVerticalLollipopping: 0
+    lollipoppingVerticalRange: 0
+    lollipoppingVerticalSnap: 0
+    damage: 0
+    baseKnockbackForce: 0
+    knockbackScaling: 0
+    isUnblockable: 0
+    isGrab: 0
+    victimGrabAnimName: 
+    attackerGrabAnimName: 
+    grabDamageFrame: 0
+    grabReleaseFrame: 0
+    grabTotalFrames: 0
+    knockbackDirection: 0
+    fixedKnockback: 0
     lockMovement: 1
     canCancelToHeavy: 0
-    hasForwardDash: 1
-    forwardDashImpulse: 10
     carriesMomentum: 1
     slideDecayRate: 2
+    hasForwardDash: 1
+    forwardDashImpulse: 10
     hasBackwardDash: 0
     backwardDashImpulse: 0
+  moveTierConfig: {fileID: 11400000, guid: 42cab0adeca7e584da053a562417a349, type: 2}
 --- !u!136 &8895740099324137884
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -3001,10 +4797,6 @@ MonoBehaviour:
   allClassData:
   - {fileID: 11400000, guid: 1c94366c4e6bb2b46a8a6fbe4a02c829, type: 2}
   - {fileID: 11400000, guid: b86152e040300114f8bbae5db5446aee, type: 2}
-  totalWalkAnimationFrames: 24
-  strideStartFrame: 1
-  strideEndFrame: 12
-  strictFrameLock: 0
   forwardStride:
     totalFrames: 24
     startFrame: 1
@@ -3020,9 +4812,14 @@ MonoBehaviour:
     startFrame: 1
     endFrame: 24
     offWindowSpeedFactor: 1
+  verticalTimeScale: 2
+  enableApexHang: 1
+  apexVelocityThreshold: 3
+  apexMinGravityScale: 0.35
+  apexAirControlBoost: 1.25
   jumpForce: 8
   doubleJumpForce: 8
-  maxJumps: 1
+  maxJumps: 2
   airControlFactor: 0.75
   fastFallGravityMultiplier: 2.5
   groundCheckPoint: {fileID: 8531721350925465057}
@@ -3031,6 +4828,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   fastFallSpeed: -20
+  grabTimelineDirector: {fileID: 1106508893507528694}
   sprintSpeedMultiplier: 1.5
   sprintTurnSpeed: 7
 --- !u!54 &7964931611182210036
@@ -3090,9 +4888,618 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DummyAI
   ShowTopMostFoldoutHeaderGroup: 1
-  mode: 1
-  attackRange: 1.6
-  decisionCooldown: 0.4
+  mode: 0
+  useCustomPersonality: 0
+  personality:
+    aggression: 0
+    blockChance: 0
+    comboChance: 0
+    punishChance: 0
+    antiAirChance: 0
+    techRollChance: 0
+    specialChance: 0
+    edgeKillChance: 0
+    jumpInChance: 0
+    reactionTime: 0
+    decisionInterval: 0
+    blockHoldTime: 0
+  cycleOrder: 0
+  attackInterval: 1.2
+  trainingInterval: 1
+  debugLogs: 0
+  drawDebugGizmos: 1
+--- !u!114 &1333161432572482548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4216618207374466893}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48bef3da13c93c141bcb6c48b4c734fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PushboxSeparator
+  ShowTopMostFoldoutHeaderGroup: 1
+  shapeType: 1
+  centerOffset: {x: 0, y: 0, z: 0}
+  boxSize: {x: 0.8, y: 2, z: 0.8}
+  capsuleRadius: 0.7
+  capsuleHeight: 2.5
+  pushboxLayer:
+    serializedVersion: 2
+    m_Bits: 256
+  pushStrength: 3
+--- !u!320 &1106508893507528694
+PlayableDirector:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4216618207374466893}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_PlayableAsset: {fileID: 11400000, guid: 473cd60f75c60e04aa35d4af067ad9c7, type: 2}
+  m_InitialState: 0
+  m_WrapMode: 2
+  m_DirectorUpdateMode: 1
+  m_InitialTime: 0
+  m_SceneBindings:
+  - key: {fileID: 3794986632030426443, guid: 473cd60f75c60e04aa35d4af067ad9c7, type: 2}
+    value: {fileID: 8686181257222919720}
+  - key: {fileID: -5611376428855335217, guid: 473cd60f75c60e04aa35d4af067ad9c7, type: 2}
+    value: {fileID: 3372975926973270627}
+  m_ExposedReferences:
+    m_References: []
+--- !u!82 &4758399043402800256
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4216618207374466893}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: d91929ff0a48cae44bc3fc297ac3d57b, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.525
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!82 &6903872917508412145
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4216618207374466893}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 818af92f07d91c749b2d42b512b00e1c, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 0
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.525
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!82 &5077310508742843607
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4216618207374466893}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 01af1cb0e46191b448cb29eccff963b1, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 0
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &4191263904932081466
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4216618207374466893}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ff9d4cc9d4b2544eb2793bbc5f70136, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAudio
+  ShowTopMostFoldoutHeaderGroup: 1
+  whiffLightSFX: {fileID: 8300000, guid: d77b6710519361a4a840b81cb3bb3289, type: 3}
+  whiffMediumSFX: {fileID: 8300000, guid: e47f26f4068fefc4abd8b740d91e35cd, type: 3}
+  whiffHeavySFX: {fileID: 8300000, guid: 2be88ccb4f4c69a49aa235636587f207, type: 3}
+  grabWhiffSFX: {fileID: 8300000, guid: e47f26f4068fefc4abd8b740d91e35cd, type: 3}
+  impactLightSFX: {fileID: 8300000, guid: 8fd765924bd4654438196274a7bb0a60, type: 3}
+  impactMediumSFX: {fileID: 8300000, guid: ed5c080bb9af06845825170f15820f87, type: 3}
+  impactHeavySFX: {fileID: 8300000, guid: c80c095bb8dcc2e4f8d8d9c05cb5f432, type: 3}
+  groundSpikeSFX: {fileID: 8300000, guid: 22d3253dd84140b4c81f0433c56f154a, type: 3}
+  groundBounceSFX: {fileID: 8300000, guid: 132691fa0374aea4aa6461ddb4d985e4, type: 3}
+  grabConnectSFX: {fileID: 8300000, guid: 09781b63f93a08c4587462c3bf71bd2f, type: 3}
+  blockImpactLightSFX: {fileID: 8300000, guid: ccdab8b70d250a4419701b215979b607, type: 3}
+  blockImpactMediumSFX: {fileID: 8300000, guid: d0aef41ac95125e4496a9d4132949db0, type: 3}
+  blockImpactHeavySFX: {fileID: 8300000, guid: ab5b666b1abf9d946b2ffe8857ba8436, type: 3}
+  guardBreakSFX: {fileID: 8300000, guid: 177fb777d9d6cc740b477c88d6a6ce7a, type: 3}
+  diamondStanceActivateSFX: {fileID: 8300000, guid: 8573b28c5e780e34db7fe9a92c46e48b, type: 3}
+  diamondStanceHitSFX: {fileID: 8300000, guid: 6589110941e6d2c43811b3b7f185d371, type: 3}
+  dashSFX: {fileID: 8300000, guid: f090a79b0b41edf459e7fe63c1a25093, type: 3}
+  techRollSFX: {fileID: 8300000, guid: aedb6bced4d5dfd4ba9a964affb64ed3, type: 3}
+  jumpLaunchSFX: {fileID: 8300000, guid: 829eb2a194b87434db1084d9c18815df, type: 3}
+  airJumpSFX: {fileID: 8300000, guid: b3d183ba9785a334887e9c277419327a, type: 3}
+  footstepForward:
+  - {fileID: 8300000, guid: b9e5642cdaaae954badb4d2209bedb19, type: 3}
+  footstepSide:
+  - {fileID: 8300000, guid: b7613cdd2e35d1443b4c77c5b229d930, type: 3}
+  footstepBackward:
+  - {fileID: 8300000, guid: d7e20c4f284be2545920fc54063eb50f, type: 3}
+  footstepSprint:
+  - {fileID: 8300000, guid: 7c3684aa9380ff64a8d5461775b49e19, type: 3}
+  sfxSource: {fileID: 3372975926973270627}
+  fallingLoopSource: {fileID: 5534513244472900130}
+  altitudeAmbienceSource: {fileID: 4699661879509895170}
+  guardStressSource: {fileID: 7486217389790398840}
+  maxFallSpeed: 30
+  stageCeilingY: 25
+  ambienceStartHeight: 10
+  footstepSource: {fileID: 9108771603662512330}
+  footstepFadeOutTime: 0.08
+  minInputHoldForFootstep: 0.08
+--- !u!1 &4231665406579687693
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 856005915397855620}
+  - component: {fileID: 3821945404543900957}
+  - component: {fileID: 1045872748364281812}
+  - component: {fileID: 1324849328212654394}
+  m_Layer: 8
+  m_Name: PreviewCamera
+  m_TagString: MainCamera
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &856005915397855620
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4231665406579687693}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6502905278156650009}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!20 &3821945404543900957
+Camera:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4231665406579687693}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_ClearFlags: 1
+  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_projectionMatrixMode: 1
+  m_GateFitMode: 2
+  m_FOVAxisMode: 0
+  m_Iso: 200
+  m_ShutterSpeed: 0.005
+  m_Aperture: 16
+  m_FocusDistance: 10
+  m_FocalLength: 50
+  m_BladeCount: 5
+  m_Curvature: {x: 2, y: 11}
+  m_BarrelClipping: 0.25
+  m_Anamorphism: 0
+  m_SensorSize: {x: 36, y: 24}
+  m_LensShift: {x: 0, y: 0}
+  m_NormalizedViewPortRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  near clip plane: 0.3
+  far clip plane: 1000
+  field of view: 60
+  orthographic: 0
+  orthographic size: 5
+  m_Depth: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingPath: -1
+  m_TargetTexture: {fileID: 0}
+  m_TargetDisplay: 0
+  m_TargetEye: 3
+  m_HDR: 1
+  m_AllowMSAA: 1
+  m_AllowDynamicResolution: 0
+  m_ForceIntoRT: 0
+  m_OcclusionCulling: 1
+  m_StereoConvergence: 10
+  m_StereoSeparation: 0.022
+--- !u!81 &1045872748364281812
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4231665406579687693}
+  m_Enabled: 1
+--- !u!114 &1324849328212654394
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4231665406579687693}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
+  m_RenderShadows: 1
+  m_RequiresDepthTextureOption: 2
+  m_RequiresOpaqueTextureOption: 2
+  m_CameraType: 0
+  m_Cameras: []
+  m_RendererIndex: -1
+  m_VolumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  m_VolumeTrigger: {fileID: 0}
+  m_VolumeFrameworkUpdateModeOption: 2
+  m_RenderPostProcessing: 0
+  m_Antialiasing: 0
+  m_AntialiasingQuality: 2
+  m_StopNaN: 0
+  m_Dithering: 0
+  m_ClearDepth: 1
+  m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  m_RequiresDepthTexture: 0
+  m_RequiresColorTexture: 0
+  m_TaaSettings:
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
+--- !u!1 &4315530356160114222
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6674312930745199225}
+  - component: {fileID: 7948605667793209319}
+  - component: {fileID: 7161565347760402965}
+  m_Layer: 9
+  m_Name: RS_Hurtbox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6674312930745199225
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4315530356160114222}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4958131876462018541}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &7948605667793209319
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4315530356160114222}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.8
+  m_Height: 3
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.7, z: -0.1}
+--- !u!114 &7161565347760402965
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4315530356160114222}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c145cc31be8ea3e41b2f6e77b12d3469, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HurtboxLimb
+  bodyPart: 13
+  damageMultiplier: 0.5
 --- !u!1 &4489324495797859842
 GameObject:
   m_ObjectHideFlags: 0
@@ -3102,7 +5509,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5813013297381261919}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Hips_Free_Helper
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3124,6 +5531,76 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2798747502839141688}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4630400148326179870
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 448741785842879045}
+  - component: {fileID: 8974090332038035396}
+  - component: {fileID: 1721480502350490155}
+  m_Layer: 9
+  m_Name: RForearm_Hurtbox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &448741785842879045
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4630400148326179870}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3823774452548304185}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &8974090332038035396
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4630400148326179870}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 1.5
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.5, z: 0}
+--- !u!114 &1721480502350490155
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4630400148326179870}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c145cc31be8ea3e41b2f6e77b12d3469, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HurtboxLimb
+  bodyPart: 7
+  damageMultiplier: 0.5
 --- !u!1 &4641228563799701941
 GameObject:
   m_ObjectHideFlags: 0
@@ -3133,7 +5610,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8876789257502123634}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_ForeArm_FK_Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3166,7 +5643,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2684388321420048867}
   - component: {fileID: 3985874821622812010}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Legs
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3355,7 +5832,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4850989345939554013}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Toe01_IK_Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3387,7 +5864,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1639602815144280781}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: mixamorig:LeftForeArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3408,6 +5885,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5693803183051189269}
+  - {fileID: 4529173631545960709}
+  - {fileID: 3859934274244902579}
   m_Father: {fileID: 209139804206722143}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5341187340267216093
@@ -3419,7 +5898,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4232605359541524883}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Foot_IK_target_Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3450,7 +5929,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2462649150261764352}
-  m_Layer: 7
+  - component: {fileID: 1052016173233635664}
+  - component: {fileID: 865105136753197565}
+  m_Layer: 9
   m_Name: mixamorig:RightUpLeg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3473,6 +5954,43 @@ Transform:
   - {fileID: 4958131876462018541}
   m_Father: {fileID: 2538456773938374267}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &1052016173233635664
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5391492078774600434}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.8
+  m_Height: 3
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.7, z: -0.1}
+--- !u!114 &865105136753197565
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5391492078774600434}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c145cc31be8ea3e41b2f6e77b12d3469, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HurtboxLimb
+  bodyPart: 11
+  damageMultiplier: 0.85
 --- !u!1 &5587786998374292314
 GameObject:
   m_ObjectHideFlags: 0
@@ -3482,7 +6000,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4071661024993362215}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Toe02_Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3504,6 +6022,135 @@ Transform:
   m_Children: []
   m_Father: {fileID: 6135198286829279844}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &5603822398583352098
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8485808127654100898}
+  - component: {fileID: 7486217389790398840}
+  m_Layer: 8
+  m_Name: GuardStressSFX
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8485808127654100898
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5603822398583352098}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5233816760185226147}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &7486217389790398840
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5603822398583352098}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 01af1cb0e46191b448cb29eccff963b1, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 0
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &5728587494206472928
 GameObject:
   m_ObjectHideFlags: 0
@@ -3513,7 +6160,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 177385159268069347}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: mixamorig:Spine
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3545,7 +6192,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2017588016819264850}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Leg_IK_Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3576,7 +6223,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8183901311358108354}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: ToeEnd_01_Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3607,7 +6254,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8619002878169839614}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: FootHeelMid_Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3639,7 +6286,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7638668330540907447}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: FootHeelOut_Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3672,7 +6319,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7124287121737897614}
   - component: {fileID: 7977570341492953305}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: ChainL.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3860,7 +6507,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7311118703799055935}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Foot_FK_Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3892,7 +6539,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 242718566057017088}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Foot_Snap_Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3923,7 +6570,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2481383389919353813}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: mixamorig:RightToeBase
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3946,6 +6593,74 @@ Transform:
   - {fileID: 2165695619694680732}
   m_Father: {fileID: 3342987334264297162}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &6148045922650485503
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8987329374182889311}
+  - component: {fileID: 3239560474767241536}
+  - component: {fileID: 6608747071821616919}
+  m_Layer: 9
+  m_Name: RF_Hurtbox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8987329374182889311
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6148045922650485503}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3342987334264297162}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!135 &3239560474767241536
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6148045922650485503}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.8
+  m_Center: {x: 0, y: 0.4, z: 0}
+--- !u!114 &6608747071821616919
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6148045922650485503}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c145cc31be8ea3e41b2f6e77b12d3469, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HurtboxLimb
+  bodyPart: 15
+  damageMultiplier: 0.5
 --- !u!1 &6228002859717334816
 GameObject:
   m_ObjectHideFlags: 0
@@ -3955,7 +6670,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4765198589604573042}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Toe02_Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3977,6 +6692,75 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4850989345939554013}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &6331507954582860930
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3859934274244902579}
+  - component: {fileID: 8279953542313020147}
+  - component: {fileID: 5480788405874629574}
+  m_Layer: 10
+  m_Name: LForearm_Hitbox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3859934274244902579
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6331507954582860930}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1639602815144280781}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &8279953542313020147
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6331507954582860930}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 1.5
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.5, z: 0}
+--- !u!114 &5480788405874629574
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6331507954582860930}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0156ca6c526e7814286147eadec2306e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitboxLimb
+  bodyPart: 6
 --- !u!1 &6485812708832523955
 GameObject:
   m_ObjectHideFlags: 0
@@ -3986,7 +6770,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5739736166231306779}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_Foot_FK_Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4019,7 +6803,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7675215723688866489}
   - component: {fileID: 2357758441081165561}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: ChainL.004
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4207,7 +6991,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5758286543505049091}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_Foot_01_Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4231,6 +7015,76 @@ Transform:
   - {fileID: 8221172201921762173}
   m_Father: {fileID: 5486151076114925837}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &6612142988304188174
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6147234559669264222}
+  - component: {fileID: 8015732730666588735}
+  - component: {fileID: 1749994403474471616}
+  m_Layer: 9
+  m_Name: LS_Hurtbox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6147234559669264222
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6612142988304188174}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4155020210065270149}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &8015732730666588735
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6612142988304188174}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 3
+  m_Direction: 1
+  m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &1749994403474471616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6612142988304188174}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c145cc31be8ea3e41b2f6e77b12d3469, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HurtboxLimb
+  bodyPart: 12
+  damageMultiplier: 0.5
 --- !u!1 &6745429353541077353
 GameObject:
   m_ObjectHideFlags: 0
@@ -4240,7 +7094,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 471196349030254039}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: ToeEnd_01_Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4271,7 +7125,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5053586963354087638}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Foot_FK_Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4303,7 +7157,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5504575415168964173}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Leg_IK_Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4334,7 +7188,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3306978752393076667}
-  m_Layer: 7
+  - component: {fileID: 3546483926684662008}
+  - component: {fileID: 6266404148662678691}
+  m_Layer: 9
   m_Name: mixamorig:RightArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4357,6 +7213,43 @@ Transform:
   - {fileID: 3823774452548304185}
   m_Father: {fileID: 4637096943754668859}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &3546483926684662008
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6913501636877664286}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 2
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.5, z: 0}
+--- !u!114 &6266404148662678691
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6913501636877664286}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c145cc31be8ea3e41b2f6e77b12d3469, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HurtboxLimb
+  bodyPart: 5
+  damageMultiplier: 0.85
 --- !u!1 &7032680342205947899
 GameObject:
   m_ObjectHideFlags: 0
@@ -4366,7 +7259,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3342987334264297162}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: mixamorig:RightFoot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4387,6 +7280,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2481383389919353813}
+  - {fileID: 8987329374182889311}
+  - {fileID: 1000931056728738738}
   m_Father: {fileID: 4958131876462018541}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7047532850970978232
@@ -4398,7 +7293,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5817972727050923428}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Foot_Snap_Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4429,7 +7324,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2400803188490717812}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: mixamorig:LeftShoulder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4461,7 +7356,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1334296314929680242}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_Hand_IK_Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4492,7 +7387,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2611919144301256717}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_Arm_FK_Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4524,7 +7419,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1025728425802158441}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_Toe_IK_Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4546,6 +7441,135 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1437813902250451463}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7291350750586660907
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6928789147705203499}
+  - component: {fileID: 9108771603662512330}
+  m_Layer: 8
+  m_Name: FootstepsSource
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6928789147705203499
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7291350750586660907}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5233816760185226147}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &9108771603662512330
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7291350750586660907}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &7292888355514764517
 GameObject:
   m_ObjectHideFlags: 0
@@ -4555,7 +7579,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5532498547203355014}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: FootHeelOut_Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4587,7 +7611,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2900995917568729583}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_ArmPole_IK_Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4621,7 +7645,7 @@ GameObject:
   - component: {fileID: 3075802846312297833}
   - component: {fileID: 1484478198163100018}
   - component: {fileID: 1134824154597861165}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Capsule
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4732,7 +7756,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5847186878993208510}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Foot_01_Pole_Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4764,7 +7788,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5399417579502770127}
   - component: {fileID: 7263559350565620528}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Torso
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4943,6 +7967,61 @@ SkinnedMeshRenderer:
     m_Center: {x: 0.27946824, y: 6.030406, z: 0.0062743425}
     m_Extent: {x: 1.5754235, y: 1.9882193, z: 1.8851695}
   m_DirtyAABB: 0
+--- !u!1 &7563677535049540048
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6502905278156650009}
+  - component: {fileID: 8686181257222919720}
+  m_Layer: 8
+  m_Name: GrabCameraSocket
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6502905278156650009
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7563677535049540048}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.085670725, y: -0.49947676, z: -0.04971909, w: 0.86064595}
+  m_LocalPosition: {x: 6.0269356, y: 5.234287, z: 0.025650917}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 856005915397855620}
+  m_Father: {fileID: 4925167911072294873}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &8686181257222919720
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7563677535049540048}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 0}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &7575283120306920810
 GameObject:
   m_ObjectHideFlags: 0
@@ -4952,7 +8031,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1573310762908470284}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: FootHeelIn_Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4984,7 +8063,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4637096943754668859}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: mixamorig:RightShoulder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5016,7 +8095,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 209139804206722143}
-  m_Layer: 7
+  - component: {fileID: 6787773622102729788}
+  - component: {fileID: 1544510198274537976}
+  m_Layer: 9
   m_Name: mixamorig:LeftArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5039,6 +8120,43 @@ Transform:
   - {fileID: 1639602815144280781}
   m_Father: {fileID: 2400803188490717812}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &6787773622102729788
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7805040274578373372}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 2
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.5, z: 0}
+--- !u!114 &1544510198274537976
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7805040274578373372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c145cc31be8ea3e41b2f6e77b12d3469, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HurtboxLimb
+  bodyPart: 4
+  damageMultiplier: 0.85
 --- !u!1 &7854460431628000953
 GameObject:
   m_ObjectHideFlags: 0
@@ -5049,7 +8167,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3763746185642458171}
   - component: {fileID: 4384334450992676711}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Short
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5238,7 +8356,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9168900684398144708}
   - component: {fileID: 5803106245940711395}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5426,7 +8544,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7586691217383898841}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Armature
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5468,7 +8586,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7934295730792123865}
   - component: {fileID: 2234168817484516196}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: LArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5656,7 +8774,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5330166561510738990}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_Head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5687,7 +8805,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5791298435303295070}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_Foot_FK_Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5719,7 +8837,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 310480336734164547}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Foot_IK_Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5743,6 +8861,135 @@ Transform:
   - {fileID: 7820360335872990444}
   m_Father: {fileID: 1088900168683123917}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8420444531788687927
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8310459213547313927}
+  - component: {fileID: 5534513244472900130}
+  m_Layer: 8
+  m_Name: FallingSFX
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8310459213547313927
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8420444531788687927}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5233816760185226147}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &5534513244472900130
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8420444531788687927}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: d91929ff0a48cae44bc3fc297ac3d57b, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 0
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.506
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &8469320343401855783
 GameObject:
   m_ObjectHideFlags: 0
@@ -5752,7 +8999,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7830510011098066085}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: mixamorig:Neck
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5775,6 +9022,74 @@ Transform:
   - {fileID: 8537655587166981223}
   m_Father: {fileID: 3671375794901993829}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8591334772691863896
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2132670833484955321}
+  - component: {fileID: 1952226302193582283}
+  - component: {fileID: 126454325838271039}
+  m_Layer: 9
+  m_Name: LF_Hurtbox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2132670833484955321
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8591334772691863896}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7725430336497104820}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!135 &1952226302193582283
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8591334772691863896}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.8
+  m_Center: {x: 0, y: 0.4, z: 0}
+--- !u!114 &126454325838271039
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8591334772691863896}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c145cc31be8ea3e41b2f6e77b12d3469, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HurtboxLimb
+  bodyPart: 14
+  damageMultiplier: 0.5
 --- !u!1 &8594572770018773415
 GameObject:
   m_ObjectHideFlags: 0
@@ -5784,7 +9099,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5098069251207531152}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: mixamorig:LeftToeBase
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5816,7 +9131,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6366519928824117192}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_LegPole_IK_Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5847,7 +9162,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4792705206279398787}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Arm_IK_Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5879,7 +9194,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3677906679545152900}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: mixamorig:RightHand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5898,7 +9213,9 @@ Transform:
   m_LocalPosition: {x: 0.000000029802322, y: 0.92094016, z: 0.0000006556511}
   m_LocalScale: {x: 0.99999994, y: 0.9999999, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 7978320537089083544}
+  - {fileID: 9144605644359720943}
   m_Father: {fileID: 3823774452548304185}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8862651351453932486
@@ -5910,7 +9227,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8221172201921762173}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Foot_IK_target_Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5941,7 +9258,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1042973937266389351}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_Toe_FK_Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5963,6 +9280,75 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7311118703799055935}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8899084597141464152
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 130201446160388942}
+  - component: {fileID: 1767964649252029528}
+  - component: {fileID: 7374166220053356595}
+  m_Layer: 10
+  m_Name: LS_Hitbox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &130201446160388942
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8899084597141464152}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4155020210065270149}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &1767964649252029528
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8899084597141464152}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 3
+  m_Direction: 1
+  m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &7374166220053356595
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8899084597141464152}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0156ca6c526e7814286147eadec2306e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitboxLimb
+  bodyPart: 12
 --- !u!1 &8911892408258264722
 GameObject:
   m_ObjectHideFlags: 0
@@ -5972,7 +9358,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9142502471934824603}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Foot_01_Pole_Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6003,7 +9389,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5486151076114925837}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: ToeEnd_Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6037,7 +9423,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1300544243234373975}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_Toe_IK_Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6068,7 +9454,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3361667228042706587}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Ctrl_ArmPole_IK_Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6100,7 +9486,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1414993935408572273}
   - component: {fileID: 4370023138973200806}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: RArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6288,7 +9674,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5088002405637557671}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Arm_IK_Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6311,6 +9697,73 @@ Transform:
   - {fileID: 8609174148562528577}
   m_Father: {fileID: 5804443351019672066}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &9207215220620150687
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5208324377627447786}
+  - component: {fileID: 2471284313258266185}
+  - component: {fileID: 4171511635861956794}
+  m_Layer: 10
+  m_Name: LF_Hitbox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5208324377627447786
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9207215220620150687}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7725430336497104820}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!135 &2471284313258266185
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9207215220620150687}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.8
+  m_Center: {x: 0, y: 0.4, z: 0}
+--- !u!114 &4171511635861956794
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9207215220620150687}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0156ca6c526e7814286147eadec2306e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitboxLimb
+  bodyPart: 14
 --- !u!1 &9220635738842175159
 GameObject:
   m_ObjectHideFlags: 0
@@ -6320,7 +9773,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3671375794901993829}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: mixamorig:Spine2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
