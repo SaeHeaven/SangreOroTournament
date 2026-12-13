@@ -112,6 +112,373 @@ public enum BodyPartType
     RightFoot
 }
 
+// === FILE: Assets\Scripts\BootLoadingScreen.cs ===
+using System.Collections;
+using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
+
+public class BootLoadingScreen : MonoBehaviour
+{
+    [Header("Boot Behavior")]
+    [Tooltip("Only run the initial black boot screen once when launching the game (skips if returning to MainMenu later).")]
+    public bool onlyOnFirstLaunch = true;
+    [Tooltip("Extra frames to absorb Unity's initial shader/UI initialization stutter while the screen is pure black.")]
+    [Range(1, 10)]
+    public int warmupFrames = 3;
+
+    [Header("Non-Diegetic Overlay References (Screen Space - Overlay)")]
+    [Tooltip("Root CanvasGroup for the full-screen pitch-black backdrop (must start active in the scene).")]
+    public CanvasGroup blackBackdropGroup;
+    [Tooltip("Child CanvasGroup holding your game logo, loading text, and spinner icon.")]
+    public CanvasGroup loadingContentGroup;
+    [Tooltip("Optional: Your MainMenu UI CanvasGroup so buttons cannot be clicked while the screen is black.")]
+    public CanvasGroup mainMenuCanvasGroup;
+
+    [Header("Optional Loading Text & Spinner")]
+    public TextMeshProUGUI loadingText;
+    public string loadingBaseWord = "LOADING";
+    public float dotStepInterval = 0.38f;
+    public RectTransform spinnerIcon;
+    public float spinnerDegreesPerSecond = -200f;
+
+    [Header("Timing (Seconds)")]
+    [Tooltip("Brief pause on pure black before fading in the loading graphic.")]
+    public float initialBlackHold = 0.15f;
+    [Tooltip("How long the loading logo/text takes to fade in over the black screen.")]
+    public float loadingFadeInDuration = 0.45f;
+    [Tooltip("Minimum total time the loading screen stays visible so everything finishes loading cleanly.")]
+    public float minimumLoadingDuration = 2.0f;
+    [Tooltip("How long the loading logo/text takes to fade out before revealing the menu.")]
+    public float loadingFadeOutDuration = 0.35f;
+    [Tooltip("How long the black curtain takes to fade out and reveal the Main Menu.")]
+    public float menuRevealDuration = 0.75f;
+
+    [Header("Main Menu Music")]
+    [Tooltip("Assign your Main Menu AudioSource here (uncheck 'Play On Awake' on the AudioSource).")]
+    public AudioSource menuMusicSource;
+    [Range(0f, 1f)]
+    public float targetMusicVolume = 0.8f;
+    [Tooltip("Smoothly ramps music volume in as the menu reveals so there is no audio pop or stutter.")]
+    public float musicFadeInDuration = 0.65f;
+
+    private static bool _hasBootedThisSession;
+    private bool _animateLoadingElements;
+    private float _dotTimer;
+    private int _dotCount = 1;
+
+    private void Awake()
+    {
+        // If returning to MainMenu after already booting the game, bypass the cold-boot curtain
+        if (onlyOnFirstLaunch && _hasBootedThisSession)
+        {
+            if (mainMenuCanvasGroup != null)
+            {
+                mainMenuCanvasGroup.alpha = 1f;
+                mainMenuCanvasGroup.interactable = true;
+                mainMenuCanvasGroup.blocksRaycasts = true;
+            }
+
+            if (menuMusicSource != null && !menuMusicSource.isPlaying)
+            {
+                menuMusicSource.volume = targetMusicVolume;
+                menuMusicSource.Play();
+            }
+
+            gameObject.SetActive(false);
+            return;
+        }
+
+        // Prevent music from starting early during Frame 1 lag even if Play On Awake was left checked
+        if (menuMusicSource != null)
+        {
+            menuMusicSource.Stop();
+            menuMusicSource.volume = 0f;
+        }
+
+        // Lock Main Menu interaction while covered by the black boot screen
+        if (mainMenuCanvasGroup != null)
+        {
+            mainMenuCanvasGroup.interactable = false;
+            mainMenuCanvasGroup.blocksRaycasts = false;
+        }
+
+        // Guarantee Frame 0 is 100% pitch black with loading elements hidden
+        if (blackBackdropGroup != null)
+        {
+            blackBackdropGroup.gameObject.SetActive(true);
+            blackBackdropGroup.alpha = 1f;
+            blackBackdropGroup.blocksRaycasts = true;
+        }
+
+        if (loadingContentGroup != null)
+        {
+            loadingContentGroup.alpha = 0f;
+        }
+    }
+
+    private void Start()
+    {
+        if (onlyOnFirstLaunch && _hasBootedThisSession)
+            return;
+
+        StartCoroutine(BootSequenceRoutine());
+    }
+
+    private void Update()
+    {
+        if (!_animateLoadingElements) return;
+
+        float dt = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+
+        if (loadingText != null)
+        {
+            _dotTimer += dt;
+            if (_dotTimer >= dotStepInterval)
+            {
+                _dotTimer = 0f;
+                _dotCount = (_dotCount % 3) + 1;
+                loadingText.text = $"{loadingBaseWord}{new string('.', _dotCount)}";
+            }
+        }
+
+        if (spinnerIcon != null)
+        {
+            spinnerIcon.Rotate(0f, 0f, spinnerDegreesPerSecond * dt);
+        }
+    }
+
+    private IEnumerator BootSequenceRoutine()
+    {
+        // 1. Absorb initial frame-0 / frame-1 shader compilation & layout hitches behind pure black
+        for (int i = 0; i < warmupFrames; i++)
+            yield return null;
+
+        if (initialBlackHold > 0f)
+            yield return new WaitForSecondsRealtime(initialBlackHold);
+
+        // 2. Fade in the non-diegetic loading screen
+        _animateLoadingElements = true;
+        _dotTimer = 0f;
+        _dotCount = 1;
+        if (loadingText != null)
+            loadingText.text = $"{loadingBaseWord}.";
+
+        float loadStartTime = Time.unscaledTime;
+
+        if (loadingContentGroup != null && loadingFadeInDuration > 0f)
+        {
+            float elapsed = 0f;
+            while (elapsed < loadingFadeInDuration)
+            {
+                // Clamping deltaTime prevents a single background spike from skipping the fade
+                elapsed += Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+                float t = Mathf.Clamp01(elapsed / loadingFadeInDuration);
+                loadingContentGroup.alpha = EaseOutCubic(t);
+                yield return null;
+            }
+            loadingContentGroup.alpha = 1f;
+        }
+
+        // 3. Hold until the minimum loading duration has elapsed so everything settles smoothly
+        while ((Time.unscaledTime - loadStartTime) < minimumLoadingDuration)
+        {
+            yield return null;
+        }
+
+        // 4. Fade out the loading graphic back to clean black
+        if (loadingContentGroup != null && loadingFadeOutDuration > 0f)
+        {
+            float elapsed = 0f;
+            while (elapsed < loadingFadeOutDuration)
+            {
+                elapsed += Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+                float t = Mathf.Clamp01(elapsed / loadingFadeOutDuration);
+                loadingContentGroup.alpha = 1f - EaseInCubic(t);
+                yield return null;
+            }
+            loadingContentGroup.alpha = 0f;
+        }
+
+        _animateLoadingElements = false;
+
+        // 5. Start Main Menu music and smoothly fade out the black curtain to reveal the menu
+        if (menuMusicSource != null)
+        {
+            menuMusicSource.volume = musicFadeInDuration > 0f ? 0f : targetMusicVolume;
+            menuMusicSource.Play();
+        }
+
+        if (mainMenuCanvasGroup != null)
+        {
+            mainMenuCanvasGroup.alpha = 1f;
+            mainMenuCanvasGroup.interactable = true;
+            mainMenuCanvasGroup.blocksRaycasts = true;
+        }
+
+        float maxRevealTime = Mathf.Max(menuRevealDuration, musicFadeInDuration);
+        float revealElapsed = 0f;
+
+        while (revealElapsed < maxRevealTime)
+        {
+            revealElapsed += Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+
+            if (blackBackdropGroup != null)
+            {
+                float screenT = menuRevealDuration > 0f
+                    ? Mathf.Clamp01(revealElapsed / menuRevealDuration)
+                    : 1f;
+                blackBackdropGroup.alpha = 1f - EaseInOutCubic(screenT);
+            }
+
+            if (menuMusicSource != null && musicFadeInDuration > 0f)
+            {
+                float musicT = Mathf.Clamp01(revealElapsed / musicFadeInDuration);
+                menuMusicSource.volume = Mathf.Lerp(0f, targetMusicVolume, musicT);
+            }
+
+            yield return null;
+        }
+
+        if (blackBackdropGroup != null)
+        {
+            blackBackdropGroup.alpha = 0f;
+            blackBackdropGroup.blocksRaycasts = false;
+        }
+
+        if (menuMusicSource != null)
+            menuMusicSource.volume = targetMusicVolume;
+
+        _hasBootedThisSession = true;
+        gameObject.SetActive(false);
+    }
+
+    private static float EaseOutCubic(float t) => 1f - Mathf.Pow(1f - t, 3f);
+    private static float EaseInCubic(float t) => t * t * t;
+    private static float EaseInOutCubic(float t) => t < 0.5f ? 4f * t * t * t : 1f - Mathf.Pow(-2f * t + 2f, 3f) / 2f;
+}
+
+// === FILE: Assets\Scripts\CameraWallCollision.cs ===
+using UnityEngine;
+
+[DefaultExecutionOrder(100)] // Runs right after TargetingCamera sets CameraRig's desired position
+public class CameraWallCollision : MonoBehaviour
+{
+    [Header("Target Reference")]
+    [Tooltip("Leave empty to automatically read playerTarget from TargetingCamera on this GameObject.")]
+    public Transform target;
+    [Tooltip("Height offset from the character's feet to their chest/head (prevents the spherecast from hitting the floor).")]
+    public float pivotHeightOffset = 1.35f;
+
+    [Header("Wall Collision Geometry")]
+    [Tooltip("Layers treated as solid walls/obstacles (uncheck Player, Enemy, Hurtbox, and Ignore Raycast).")]
+    public LayerMask wallLayers = ~0;
+    [Tooltip("Thickness of the camera collision sphere (keep slightly larger than Camera Near Clip Plane).")]
+    public float collisionRadius = 0.25f;
+    [Tooltip("Closest the camera can get to the character when backed into a corner.")]
+    public float minDistanceFromPivot = 0.45f;
+    [Tooltip("Small buffer kept between the camera lens and the wall surface.")]
+    public float wallPadding = 0.08f;
+
+    [Header("Smoothing")]
+    [Tooltip("How fast the camera pulls inward when a wall gets behind you (high = zero clipping).")]
+    public float snapInSpeed = 50f;
+    [Tooltip("How smoothly the camera glides back out once the wall is no longer behind you.")]
+    public float pullOutSpeed = 8f;
+
+    private TargetingCamera _targetingCamera;
+    private readonly RaycastHit[] _hitBuffer = new RaycastHit[16];
+    private float _currentDistance = -1f;
+
+    private void Awake()
+    {
+        _targetingCamera = GetComponent<TargetingCamera>();
+    }
+
+    private void LateUpdate()
+    {
+        // Yield while browsing CCTV cameras or diving into the TV screen
+        if (_targetingCamera != null && !_targetingCamera.enabled)
+        {
+            _currentDistance = -1f;
+            return;
+        }
+
+        Transform activeTarget = target != null
+            ? target
+            : (_targetingCamera != null ? _targetingCamera.playerTarget : null);
+
+        if (activeTarget == null)
+        {
+            _currentDistance = -1f;
+            return;
+        }
+
+        Vector3 pivot = activeTarget.position + Vector3.up * pivotHeightOffset;
+        Vector3 desiredCameraPos = transform.position;
+        Vector3 toCamera = desiredCameraPos - pivot;
+        float desiredDistance = toCamera.magnitude;
+
+        if (desiredDistance <= 0.001f)
+            return;
+
+        Vector3 direction = toCamera / desiredDistance;
+
+        if (_currentDistance < 0f)
+            _currentDistance = desiredDistance;
+
+        // Cast a sphere from the fighter's chest/head out toward the desired camera position
+        int hitCount = Physics.SphereCastNonAlloc(
+            pivot,
+            collisionRadius,
+            direction,
+            _hitBuffer,
+            desiredDistance,
+            wallLayers,
+            QueryTriggerInteraction.Ignore
+        );
+
+        float closestSafeDistance = desiredDistance;
+        Transform targetRoot = activeTarget.root;
+
+        for (int i = 0; i < hitCount; i++)
+        {
+            RaycastHit hit = _hitBuffer[i];
+            if (hit.collider == null) continue;
+
+            // Ignore the fighter's own CharacterController and body colliders
+            if (hit.collider.transform.root == targetRoot) continue;
+
+            float safeDist = Mathf.Max(minDistanceFromPivot, hit.distance - wallPadding);
+            if (safeDist < closestSafeDistance)
+            {
+                closestSafeDistance = safeDist;
+            }
+        }
+
+        // Snap inward fast so the camera never clips into a wall; glide back out smoothly when clear
+        float blendSpeed = closestSafeDistance < _currentDistance ? snapInSpeed : pullOutSpeed;
+        _currentDistance = Mathf.Lerp(_currentDistance, closestSafeDistance, 1f - Mathf.Exp(-blendSpeed * Time.deltaTime));
+
+        transform.position = pivot + direction * _currentDistance;
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Transform activeTarget = target != null
+            ? target
+            : (_targetingCamera != null ? _targetingCamera.playerTarget : null);
+
+        if (activeTarget == null) return;
+
+        Vector3 pivot = activeTarget.position + Vector3.up * pivotHeightOffset;
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawWireSphere(pivot, 0.1f);
+        Gizmos.DrawLine(pivot, transform.position);
+        Gizmos.DrawWireSphere(transform.position, collisionRadius);
+    }
+}
+
 // === FILE: Assets\Scripts\CCTVCellSelectManager.cs ===
 using System.Collections;
 using System.Collections.Generic;
@@ -685,6 +1052,613 @@ public class CCTVCellSelectManager : MonoBehaviour
     {
         if (dummyModeText != null && cell != null)
             dummyModeText.text = $"DUMMY [T]: {cell.GetCurrentDummyMode().ToString().ToUpper()}";
+    }
+}
+
+// === FILE: Assets\Scripts\CellExitGateController.cs ===
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using Unity.Netcode;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+public class CellExitGateController : MonoBehaviour
+{
+    public static CellExitGateController Instance { get; private set; }
+
+    [Header("Ready / Auto-Start Trigger")]
+    [Tooltip("Automatically open the gate once players are ready (active for testing).")]
+    public bool autoStartWhenReady = true;
+    [Tooltip("Waits until the player finishes diving out of the CRT TV view into the cell before starting.")]
+    public bool waitUntilPlayerEntersCell = true;
+    [Tooltip("Delay in seconds after entering the cell before the alarm starts blinking and the gate lifts.")]
+    public float autoStartDelay = 1.0f;
+
+    [Header("Gate Movement")]
+    [Tooltip("The gate block transform that will lift upward.")]
+    public Transform gateTransform;
+    [Tooltip("Empty GameObject marking the exact open position for the gate.")]
+    public Transform gateOpenTarget;
+    [Tooltip("How many seconds it takes the gate to reach the empty GameObject.")]
+    public float gateLiftDuration = 4.5f;
+    [Tooltip("Controls the gate's acceleration/deceleration curve (linear by default for heavy mechanical movement).")]
+    public AnimationCurve gateLiftCurve = AnimationCurve.Linear(0f, 0f, 1f, 1f);
+
+    [Header("Alarm Light (HDR Material Emission)")]
+    [Tooltip("MeshRenderer of the alarm light above the door.")]
+    public Renderer alarmLightRenderer;
+    [Tooltip("Material slot index on the Renderer (usually 0).")]
+    public int alarmMaterialIndex = 0;
+    [Tooltip("Optional real Unity Light inside the alarm housing to sync color & intensity.")]
+    public Light alarmPointLight;
+    [ColorUsage(false, false)]
+    public Color redAlarmColor = new Color(1f, 0.04f, 0.04f, 1f);
+    [ColorUsage(false, false)]
+    public Color greenClearColor = new Color(0.05f, 1f, 0.18f, 1f);
+    [Tooltip("HDR Emission Intensity (EV stops, matching Unity's HDR Color Picker intensity slider).")]
+    public float maxEmissionIntensity = 4.5f;
+    [Tooltip("How many times per second the red alarm blinks while the gate is lifting.")]
+    public float redBlinkFrequency = 3.5f;
+    [Tooltip("True = sharp on/off blink between 0 and max; False = smooth pulse between 0 and max.")]
+    public bool sharpBlink = true;
+
+    [Header("Camera Shake During Gate Lift")]
+    public bool enableCameraShake = true;
+    [Tooltip("Strength of the camera shake while the gate is moving.")]
+    public float cameraShakeIntensity = 0.08f;
+    [Tooltip("Speed/rumble frequency of the camera shake.")]
+    public float cameraShakeFrequency = 26f;
+
+    [Header("Alarm & Gate Audio (Optional)")]
+    public AudioSource alarmSfxSource;
+    [Tooltip("Dedicated AudioSource for the looping gate motor/chain sound. Auto-created on the gate if left empty.")]
+    public AudioSource gateSfxSource;
+    public AudioClip alarmBuzzerLoopClip;
+    public AudioClip gateLiftLoopClip;
+    [Range(0f, 1.5f)]
+    public float gateLiftLoopVolume = 1.0f;
+    public AudioClip gateLockedOpenClip;
+
+    [Header("Training HUD Cleanup")]
+    [Tooltip("Drag your Training HUD Canvas or root GameObject(s) here so they disappear when entering BattleScene.")]
+    public GameObject[] trainingHudObjects;
+    [Tooltip("Also automatically finds and hides any active GameObject in BattleScene matching these names or tags.")]
+    public string[] autoHideHudNamesOrTags = new[]
+    {
+        "TrainingHUD",
+        "Training_HUD",
+        "Training HUD",
+        "TrainingCanvas",
+        "TrainingUI"
+    };
+
+    [Header("White Plane Exit -> BattleScene")]
+    [Tooltip("Name of the battle scene to load when a player touches the white plane.")]
+    public string battleSceneName = "BattleScene";
+    [Tooltip("Use NetworkManager.SceneManager when hosting/connected in Netcode.")]
+    public bool useNetcodeSceneLoad = true;
+    [Tooltip("Optional CanvasGroup for a full-screen pure white Image. Leave empty to auto-create a standalone overlay.")]
+    public CanvasGroup whiteScreenOverlay;
+    [Tooltip("How fast the screen flashes to pure white when touching the plane.")]
+    public float whiteFadeInDuration = 0.45f;
+    [Tooltip("Brief hold on pure white before loading BattleScene.")]
+    public float whiteHoldBeforeLoad = 0.25f;
+    [Tooltip("Smoothly fades out the white screen once BattleScene finishes loading.")]
+    public bool fadeOutWhiteAfterSceneLoads = true;
+    public float whiteFadeOutDuration = 0.65f;
+
+    private Material _alarmMaterialInstance;
+    private CellGateCameraShaker _activeCameraShaker;
+    private bool _sequenceStarted;
+    private bool _exitTriggered;
+
+    private static readonly int EmissionColorID = Shader.PropertyToID("_EmissionColor");
+
+    private void Awake()
+    {
+        Instance = this;
+
+        if (alarmLightRenderer != null)
+        {
+            Material[] mats = alarmLightRenderer.materials;
+            if (alarmMaterialIndex >= 0 && alarmMaterialIndex < mats.Length)
+            {
+                _alarmMaterialInstance = mats[alarmMaterialIndex];
+                _alarmMaterialInstance.EnableKeyword("_EMISSION");
+            }
+        }
+
+        EnsureGateAudioSource();
+        SetAlarmVisualState(redAlarmColor, maxEmissionIntensity);
+
+        if (whiteScreenOverlay != null)
+        {
+            whiteScreenOverlay.alpha = 0f;
+            whiteScreenOverlay.blocksRaycasts = false;
+            whiteScreenOverlay.gameObject.SetActive(false);
+        }
+    }
+
+    private void EnsureGateAudioSource()
+    {
+        if (gateSfxSource != null) return;
+
+        Transform parent = gateTransform != null ? gateTransform : transform;
+        GameObject gateAudioGo = new GameObject("GateLift_LoopAudioSource");
+        gateAudioGo.transform.SetParent(parent, false);
+        gateSfxSource = gateAudioGo.AddComponent<AudioSource>();
+        gateSfxSource.playOnAwake = false;
+
+        // Match 3D spatialization & mixer routing from alarmSfxSource if one is assigned
+        if (alarmSfxSource != null)
+        {
+            gateSfxSource.spatialBlend = alarmSfxSource.spatialBlend;
+            gateSfxSource.minDistance = alarmSfxSource.minDistance;
+            gateSfxSource.maxDistance = alarmSfxSource.maxDistance;
+            gateSfxSource.rolloffMode = alarmSfxSource.rolloffMode;
+            gateSfxSource.outputAudioMixerGroup = alarmSfxSource.outputAudioMixerGroup;
+        }
+    }
+
+    private void Start()
+    {
+        if (autoStartWhenReady)
+        {
+            StartCoroutine(AutoTriggerWhenReadyRoutine());
+        }
+    }
+
+    private IEnumerator AutoTriggerWhenReadyRoutine()
+    {
+        if (waitUntilPlayerEntersCell)
+        {
+            yield return null;
+            while (RetroTVController.Instance != null && RetroTVController.Instance.IsTVActive)
+            {
+                yield return null;
+            }
+        }
+
+        if (autoStartDelay > 0f)
+        {
+            yield return new WaitForSeconds(autoStartDelay);
+        }
+
+        TriggerCellExitSequence();
+    }
+
+    public void TriggerCellExitSequence()
+    {
+        if (_sequenceStarted) return;
+        _sequenceStarted = true;
+        StartCoroutine(OpenGateWithAlarmRoutine());
+    }
+
+    private IEnumerator OpenGateWithAlarmRoutine()
+    {
+        Vector3 startPos = gateTransform != null ? gateTransform.position : Vector3.zero;
+        Vector3 targetPos = gateOpenTarget != null ? gateOpenTarget.position : startPos + Vector3.up * 4f;
+        float duration = Mathf.Max(0.05f, gateLiftDuration);
+
+        // Start looping red alarm buzzer
+        if (alarmSfxSource != null && alarmBuzzerLoopClip != null)
+        {
+            alarmSfxSource.clip = alarmBuzzerLoopClip;
+            alarmSfxSource.loop = true;
+            alarmSfxSource.Play();
+        }
+
+        // Start looping gate lift motor/chain audio until the gate reaches gateOpenTarget
+        EnsureGateAudioSource();
+        if (gateSfxSource != null && gateLiftLoopClip != null)
+        {
+            gateSfxSource.clip = gateLiftLoopClip;
+            gateSfxSource.volume = gateLiftLoopVolume;
+            gateSfxSource.loop = true;
+            gateSfxSource.Play();
+        }
+
+        if (enableCameraShake)
+        {
+            AttachCameraShaker();
+            if (_activeCameraShaker != null)
+                _activeCameraShaker.SetShake(cameraShakeIntensity, cameraShakeFrequency);
+        }
+
+        float elapsed = 0f;
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float linearT = Mathf.Clamp01(elapsed / duration);
+            float curvedT = gateLiftCurve != null ? gateLiftCurve.Evaluate(linearT) : linearT;
+
+            if (gateTransform != null)
+            {
+                gateTransform.position = Vector3.LerpUnclamped(startPos, targetPos, curvedT);
+            }
+
+            float blinkFactor = sharpBlink
+                ? (Mathf.Sin(elapsed * redBlinkFrequency * Mathf.PI * 2f) >= 0f ? 1f : 0f)
+                : (0.5f + 0.5f * Mathf.Sin(elapsed * redBlinkFrequency * Mathf.PI * 2f));
+
+            SetAlarmVisualState(redAlarmColor, maxEmissionIntensity * blinkFactor);
+
+            yield return null;
+        }
+
+        // Snap gate cleanly to final open position
+        if (gateTransform != null)
+            gateTransform.position = targetPos;
+
+        // Stop camera shake
+        if (_activeCameraShaker != null)
+            _activeCameraShaker.SetShake(0f, 0f);
+
+        // Stop looping gate lift noise immediately upon arrival
+        if (gateSfxSource != null)
+        {
+            if (gateSfxSource.isPlaying && gateSfxSource.clip == gateLiftLoopClip)
+                gateSfxSource.Stop();
+
+            gateSfxSource.loop = false;
+
+            if (gateLockedOpenClip != null)
+                gateSfxSource.PlayOneShot(gateLockedOpenClip);
+        }
+        else if (alarmSfxSource != null && gateLockedOpenClip != null)
+        {
+            alarmSfxSource.PlayOneShot(gateLockedOpenClip);
+        }
+
+        // Stop looping alarm buzzer
+        if (alarmSfxSource != null && alarmSfxSource.isPlaying && alarmSfxSource.clip == alarmBuzzerLoopClip)
+        {
+            alarmSfxSource.Stop();
+            alarmSfxSource.loop = false;
+        }
+
+        // Set alarm light constantly GREEN at max HDR emission intensity
+        SetAlarmVisualState(greenClearColor, maxEmissionIntensity);
+    }
+
+    public void TriggerWhiteOutAndLoadBattleScene()
+    {
+        if (_exitTriggered) return;
+        _exitTriggered = true;
+
+        CanvasGroup standaloneWhiteOverlay = CreateStandaloneWhiteOverlay();
+        WhiteScreenTransitionRunner runner = standaloneWhiteOverlay.gameObject.AddComponent<WhiteScreenTransitionRunner>();
+        runner.BeginTransition(
+            standaloneWhiteOverlay,
+            battleSceneName,
+            useNetcodeSceneLoad,
+            whiteFadeInDuration,
+            whiteHoldBeforeLoad,
+            fadeOutWhiteAfterSceneLoads,
+            whiteFadeOutDuration,
+            trainingHudObjects,
+            autoHideHudNamesOrTags
+        );
+    }
+
+    private CanvasGroup CreateStandaloneWhiteOverlay()
+    {
+        if (whiteScreenOverlay != null)
+        {
+            whiteScreenOverlay.gameObject.SetActive(false);
+        }
+
+        GameObject canvasGo = new GameObject("CellExit_WhiteOutCanvas");
+        Canvas canvas = canvasGo.AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = 1000;
+        canvasGo.AddComponent<CanvasScaler>();
+
+        CanvasGroup group = canvasGo.AddComponent<CanvasGroup>();
+        group.alpha = 0f;
+        group.blocksRaycasts = true;
+
+        GameObject imgGo = new GameObject("FullWhiteImage");
+        imgGo.transform.SetParent(canvasGo.transform, false);
+        Image img = imgGo.AddComponent<Image>();
+        img.color = Color.white;
+        img.raycastTarget = false;
+
+        RectTransform rt = img.rectTransform;
+        rt.anchorMin = Vector2.zero;
+        rt.anchorMax = Vector2.one;
+        rt.offsetMin = Vector2.zero;
+        rt.offsetMax = Vector2.zero;
+
+        DontDestroyOnLoad(canvasGo);
+        return group;
+    }
+
+    private void SetAlarmVisualState(Color baseColor, float intensityEV)
+    {
+        if (_alarmMaterialInstance != null)
+        {
+            float linearMultiplier = intensityEV <= 0.001f ? 0f : Mathf.Pow(2f, intensityEV);
+            Color hdrEmission = baseColor.linear * linearMultiplier;
+            _alarmMaterialInstance.SetColor(EmissionColorID, hdrEmission);
+        }
+
+        if (alarmPointLight != null)
+        {
+            alarmPointLight.color = baseColor;
+            alarmPointLight.intensity = Mathf.Max(0f, intensityEV * 0.8f);
+            alarmPointLight.enabled = intensityEV > 0.01f;
+        }
+    }
+
+    private void AttachCameraShaker()
+    {
+        Camera targetCam = Camera.main;
+        if (targetCam == null) return;
+
+        _activeCameraShaker = targetCam.GetComponent<CellGateCameraShaker>();
+        if (_activeCameraShaker == null)
+            _activeCameraShaker = targetCam.gameObject.AddComponent<CellGateCameraShaker>();
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
+
+        if (_activeCameraShaker != null)
+            _activeCameraShaker.SetShake(0f, 0f);
+
+        if (_alarmMaterialInstance != null)
+            Destroy(_alarmMaterialInstance);
+    }
+}
+
+public class WhiteScreenTransitionRunner : MonoBehaviour
+{
+    public void BeginTransition(
+        CanvasGroup whiteOverlay,
+        string battleSceneName,
+        bool useNetcodeSceneLoad,
+        float fadeInDuration,
+        float holdBeforeLoad,
+        bool fadeOutAfterLoad,
+        float fadeOutDuration,
+        GameObject[] explicitTrainingHuds,
+        string[] autoHideNamesOrTags)
+    {
+        StartCoroutine(TransitionRoutine(
+            whiteOverlay,
+            battleSceneName,
+            useNetcodeSceneLoad,
+            fadeInDuration,
+            holdBeforeLoad,
+            fadeOutAfterLoad,
+            fadeOutDuration,
+            explicitTrainingHuds,
+            autoHideNamesOrTags
+        ));
+    }
+
+    private IEnumerator TransitionRoutine(
+        CanvasGroup whiteOverlay,
+        string battleSceneName,
+        bool useNetcodeSceneLoad,
+        float fadeInDuration,
+        float holdBeforeLoad,
+        bool fadeOutAfterLoad,
+        float fadeOutDuration,
+        GameObject[] explicitTrainingHuds,
+        string[] autoHideNamesOrTags)
+    {
+        float fadeInTime = Mathf.Max(0.05f, fadeInDuration);
+        float elapsed = 0f;
+        while (elapsed < fadeInTime)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / fadeInTime);
+            whiteOverlay.alpha = t * t;
+            yield return null;
+        }
+        whiteOverlay.alpha = 1f;
+
+        HideTrainingHuds(explicitTrainingHuds, autoHideNamesOrTags);
+
+        if (holdBeforeLoad > 0f)
+            yield return new WaitForSecondsRealtime(holdBeforeLoad);
+
+        if (RetroTVController.Instance != null && RetroTVController.Instance.IsTVActive)
+            RetroTVController.Instance.DeactivateTVMode();
+
+        if (useNetcodeSceneLoad && NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening)
+        {
+            if (NetworkManager.Singleton.IsServer)
+            {
+                bool loadDone = false;
+                void OnNetcodeLoaded(string sceneName, LoadSceneMode mode, List<ulong> completed, List<ulong> timedOut)
+                {
+                    if (sceneName == battleSceneName)
+                        loadDone = true;
+                }
+
+                NetworkManager.Singleton.SceneManager.OnLoadEventCompleted += OnNetcodeLoaded;
+                NetworkManager.Singleton.SceneManager.LoadScene(battleSceneName, LoadSceneMode.Single);
+
+                while (!loadDone)
+                    yield return null;
+
+                NetworkManager.Singleton.SceneManager.OnLoadEventCompleted -= OnNetcodeLoaded;
+            }
+            else
+            {
+                while (SceneManager.GetActiveScene().name != battleSceneName)
+                    yield return null;
+            }
+        }
+        else
+        {
+            AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(battleSceneName, LoadSceneMode.Single);
+            if (asyncLoad != null)
+            {
+                while (!asyncLoad.isDone)
+                    yield return null;
+            }
+        }
+
+        yield return null;
+        HideTrainingHuds(explicitTrainingHuds, autoHideNamesOrTags);
+
+        whiteOverlay.blocksRaycasts = false;
+        if (fadeOutAfterLoad)
+        {
+            float fadeOutTime = Mathf.Max(0.05f, fadeOutDuration);
+            float outElapsed = 0f;
+            while (outElapsed < fadeOutTime)
+            {
+                outElapsed += Time.unscaledDeltaTime;
+                float t = Mathf.Clamp01(outElapsed / fadeOutTime);
+                whiteOverlay.alpha = 1f - t;
+                yield return null;
+            }
+        }
+
+        whiteOverlay.alpha = 0f;
+        Destroy(gameObject);
+    }
+
+    private static void HideTrainingHuds(GameObject[] explicitHuds, string[] namesOrTags)
+    {
+        if (explicitHuds != null)
+        {
+            for (int i = 0; i < explicitHuds.Length; i++)
+            {
+                if (explicitHuds[i] != null)
+                    explicitHuds[i].SetActive(false);
+            }
+        }
+
+        if (namesOrTags == null || namesOrTags.Length == 0) return;
+
+        Transform[] allTransforms = FindObjectsByType<Transform>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+        for (int i = 0; i < allTransforms.Length; i++)
+        {
+            GameObject go = allTransforms[i].gameObject;
+            if (go == null || !go.activeInHierarchy) continue;
+
+            for (int j = 0; j < namesOrTags.Length; j++)
+            {
+                string key = namesOrTags[j];
+                if (string.IsNullOrWhiteSpace(key)) continue;
+
+                if (string.Equals(go.name, key, StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(go.tag, key, StringComparison.OrdinalIgnoreCase))
+                {
+                    go.SetActive(false);
+                    break;
+                }
+            }
+        }
+    }
+}
+
+[DefaultExecutionOrder(200)]
+public class CellGateCameraShaker : MonoBehaviour
+{
+    private float _intensity;
+    private float _frequency;
+    private float _seed;
+
+    private void Awake()
+    {
+        _seed = UnityEngine.Random.Range(0f, 100f);
+    }
+
+    public void SetShake(float intensity, float frequency)
+    {
+        _intensity = Mathf.Max(0f, intensity);
+        _frequency = Mathf.Max(0f, frequency);
+    }
+
+    private void LateUpdate()
+    {
+        if (_intensity <= 0.0001f) return;
+
+        float t = Time.time * _frequency;
+        float offsetX = (Mathf.PerlinNoise(_seed, t) * 2f - 1f) * _intensity;
+        float offsetY = (Mathf.PerlinNoise(_seed + 31.7f, t) * 2f - 1f) * _intensity;
+        float offsetZ = (Mathf.PerlinNoise(_seed + 73.1f, t) * 2f - 1f) * (_intensity * 0.5f);
+
+        transform.position += transform.TransformDirection(new Vector3(offsetX, offsetY, offsetZ));
+    }
+}
+
+// === FILE: Assets\Scripts\CellExitWhitePlaneTrigger.cs ===
+using Unity.Netcode;
+using UnityEngine;
+
+[RequireComponent(typeof(Collider))]
+public class CellExitWhitePlaneTrigger : MonoBehaviour
+{
+    [Tooltip("Optional reference; automatically finds CellExitGateController in the scene if left empty.")]
+    public CellExitGateController gateController;
+    [Tooltip("Automatically sets the attached Collider to Is Trigger on startup.")]
+    public bool forceColliderAsTrigger = true;
+    [Tooltip("Only trigger when the object has the 'Player' tag or a Player NetworkObject.")]
+    public bool requirePlayerTagOrNetworkPlayer = true;
+
+    private bool _triggered;
+
+    private void Awake()
+    {
+        if (forceColliderAsTrigger)
+        {
+            Collider col = GetComponent<Collider>();
+            if (col != null)
+                col.isTrigger = true;
+        }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        TryTriggerExit(other.gameObject);
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        TryTriggerExit(collision.gameObject);
+    }
+
+    private void TryTriggerExit(GameObject toucher)
+    {
+        if (_triggered || toucher == null) return;
+
+        Transform root = toucher.transform.root;
+        bool isPlayer = toucher.CompareTag("Player") || root.CompareTag("Player");
+
+        if (!isPlayer && root.TryGetComponent<NetworkObject>(out NetworkObject netObj))
+        {
+            isPlayer = netObj.IsPlayerObject;
+        }
+
+        if (requirePlayerTagOrNetworkPlayer && !isPlayer)
+            return;
+
+        _triggered = true;
+
+        CellExitGateController controller = gateController != null
+            ? gateController
+            : CellExitGateController.Instance;
+
+        if (controller != null)
+        {
+            controller.TriggerWhiteOutAndLoadBattleScene();
+        }
+        else
+        {
+            Debug.LogWarning("CellExitWhitePlaneTrigger: No CellExitGateController found in the scene.");
+        }
     }
 }
 
@@ -2847,6 +3821,61 @@ public class EndGameUI : MonoBehaviour
     }
 }
 
+// === FILE: Assets\Scripts\EyeGlowController.cs ===
+using UnityEngine;
+
+public class EyeGlowController : MonoBehaviour
+{
+    [Header("References")]
+    public AudioSource audioSource;
+    public Material leftEyeMaterial;
+    public Material rightEyeMaterial;
+
+    [Header("Color & Idle Breathing")]
+    public Color eyeColor = Color.white;
+    public float minIdleIntensity = 1.5f;
+    public float maxIdleIntensity = 2.8f;
+    public float breatheSpeed = 2f;
+
+    [Header("Sound Reactivity")]
+    public float audioMultiplier = 15f;
+    public float maxAudioBoost = 4f;
+    public float smoothSpeed = 12f;
+
+    private readonly float[] _samples = new float[256];
+    private float _currentAudioBoost;
+
+    void Update()
+    {
+        // 1. Smooth idle oscillation (sine wave between min and max)
+        float wave = (Mathf.Sin(Time.time * breatheSpeed) + 1f) * 0.5f;
+        float idleIntensity = Mathf.Lerp(minIdleIntensity, maxIdleIntensity, wave);
+
+        // 2. Measure overall audio volume (RMS)
+        float targetBoost = 0f;
+        if (audioSource != null && audioSource.isPlaying)
+        {
+            audioSource.GetOutputData(_samples, 0);
+            float sumSquares = 0f;
+            for (int i = 0; i < _samples.Length; i++)
+            {
+                sumSquares += _samples[i] * _samples[i];
+            }
+            float rms = Mathf.Sqrt(sumSquares / _samples.Length);
+            targetBoost = Mathf.Clamp(rms * audioMultiplier, 0f, maxAudioBoost);
+        }
+
+        _currentAudioBoost = Mathf.Lerp(_currentAudioBoost, targetBoost, Time.deltaTime * smoothSpeed);
+
+        // 3. Apply combined HDR intensity to both eyes
+        Color finalHdrColor = eyeColor * (idleIntensity + _currentAudioBoost);
+        finalHdrColor.a = 1f;
+
+        if (leftEyeMaterial != null) leftEyeMaterial.SetColor("_GlowColor", finalHdrColor);
+        if (rightEyeMaterial != null) rightEyeMaterial.SetColor("_GlowColor", finalHdrColor);
+    }
+}
+
 // === FILE: Assets\Scripts\FatalBlowManager.cs ===
 using System.Collections;
 using System.Collections.Generic;
@@ -3997,6 +5026,12 @@ public class HitboxLimb : MonoBehaviour
     private Collider hitboxCollider;
     private readonly HashSet<Health> hitVictimsThisSwing = new();
 
+    private Vector3 originalBoxSize;
+    private float originalSphereRadius;
+    private float originalCapsuleRadius;
+    private float originalCapsuleHeight;
+    private bool cachedBaseDimensions = false;
+
     private void Awake()
     {
         ownerCombat = GetComponentInParent<PlayerCombat>();
@@ -4004,7 +5039,39 @@ public class HitboxLimb : MonoBehaviour
         if (hitboxCollider != null)
         {
             hitboxCollider.isTrigger = true;
+            CacheBaseDimensions();
             hitboxCollider.enabled = false;
+        }
+    }
+
+    private void CacheBaseDimensions()
+    {
+        if (cachedBaseDimensions || hitboxCollider == null) return;
+
+        if (hitboxCollider is BoxCollider box)
+            originalBoxSize = box.size;
+        else if (hitboxCollider is SphereCollider sphere)
+            originalSphereRadius = sphere.radius;
+        else if (hitboxCollider is CapsuleCollider capsule)
+        {
+            originalCapsuleRadius = capsule.radius;
+            originalCapsuleHeight = capsule.height;
+        }
+
+        cachedBaseDimensions = true;
+    }
+
+    private void ApplyThicknessScale(float multiplier)
+    {
+        CacheBaseDimensions();
+        if (hitboxCollider is BoxCollider box)
+            box.size = originalBoxSize * multiplier;
+        else if (hitboxCollider is SphereCollider sphere)
+            sphere.radius = originalSphereRadius * multiplier;
+        else if (hitboxCollider is CapsuleCollider capsule)
+        {
+            capsule.radius = originalCapsuleRadius * multiplier;
+            capsule.height = originalCapsuleHeight * multiplier;
         }
     }
 
@@ -4013,23 +5080,22 @@ public class HitboxLimb : MonoBehaviour
         hitVictimsThisSwing.Clear();
         if (hitboxCollider != null)
         {
+            ApplyThicknessScale(thicknessMultiplier);
             hitboxCollider.enabled = true;
-            CheckOverlapImmediate(thicknessMultiplier);
+            CheckOverlapImmediate();
         }
     }
 
     public void DeactivateHitbox()
     {
-    // DO NOT clear hitVictimsThisSwing here — it gets cleared mid-swing by
-    // TriggerLocalHitstop → DisableAllLimbHitboxes → DeactivateHitbox, which
-    // happens while CheckOverlapImmediate's foreach is still iterating.
         if (hitboxCollider != null)
         {
             hitboxCollider.enabled = false;
+            ApplyThicknessScale(1f);
         }
     }
 
-    private void CheckOverlapImmediate(float thicknessMultiplier)
+    private void CheckOverlapImmediate()
     {
         if (hitboxCollider == null || ownerCombat == null || !ownerCombat.IsOwner) return;
 
@@ -4038,20 +5104,19 @@ public class HitboxLimb : MonoBehaviour
         if (hitboxCollider is BoxCollider box)
         {
             Vector3 center = transform.TransformPoint(box.center);
-            Vector3 halfExtents = Vector3.Scale(box.size * 0.5f, transform.lossyScale) * thicknessMultiplier;
+            Vector3 halfExtents = Vector3.Scale(box.size * 0.5f, transform.lossyScale);
             overlappingColliders = Physics.OverlapBox(center, halfExtents, transform.rotation, ~0, QueryTriggerInteraction.Collide);
         }
         else if (hitboxCollider is SphereCollider sphere)
         {
             Vector3 center = transform.TransformPoint(sphere.center);
             float maxScale = Mathf.Max(transform.lossyScale.x, Mathf.Max(transform.lossyScale.y, transform.lossyScale.z));
-            float radius = sphere.radius * maxScale * thicknessMultiplier;
+            float radius = sphere.radius * maxScale;
             overlappingColliders = Physics.OverlapSphere(center, radius, ~0, QueryTriggerInteraction.Collide);
         }
         else
         {
-            Vector3 center = transform.position;
-            overlappingColliders = Physics.OverlapSphere(center, 1.5f * thicknessMultiplier, ~0, QueryTriggerInteraction.Collide);
+            overlappingColliders = Physics.OverlapSphere(transform.position, 1.5f, ~0, QueryTriggerInteraction.Collide);
         }
 
         foreach (Collider col in overlappingColliders)
@@ -4059,7 +5124,7 @@ public class HitboxLimb : MonoBehaviour
             ProcessHit(col);
         }
     }
-
+    
     private void OnTriggerEnter(Collider other)
     {
         ProcessHit(other);
@@ -5175,6 +6240,48 @@ public class MenuCameraDirector : MonoBehaviour
         {
             currentFovOffset = Mathf.Lerp(currentFovOffset, 0f, Time.deltaTime * fovRecoverySpeed);
             cam.fieldOfView = baseFov + currentFovOffset;
+        }
+    }
+}
+
+// === FILE: Assets\Scripts\MouthAudioVisualizer.cs ===
+using UnityEngine;
+
+public class MouthAudioVisualizer : MonoBehaviour
+{
+    public AudioSource audioSource;
+    public Material mouthMaterial;
+    [Range(1f, 50f)] public float sensitivity = 18f;
+    [Range(1f, 30f)] public float smoothSpeed = 15f;
+
+    private readonly float[] _spectrum = new float[256];
+    private readonly float[] _currentBars = new float[6];
+
+    // Splits 256 audio frequency bins into 6 bands: Bass (Bar0) -> Treble (Bar5)
+    private static readonly int[] BandStart = { 0, 2, 6, 14, 32, 70 };
+    private static readonly int[] BandEnd   = { 2, 6, 14, 32, 70, 160 };
+
+    void Update()
+    {
+        if (audioSource == null || mouthMaterial == null) return;
+
+        audioSource.GetSpectrumData(_spectrum, 0, FFTWindow.BlackmanHarris);
+
+        for (int i = 0; i < 6; i++)
+        {
+            float sum = 0f;
+            int count = BandEnd[i] - BandStart[i];
+            for (int j = BandStart[i]; j < BandEnd[i]; j++)
+            {
+                sum += _spectrum[j];
+            }
+
+            // Boosts higher frequencies slightly so treble bars move as actively as bass
+            float freqBoost = 1f + (i * 0.6f);
+            float target = Mathf.Clamp01((sum / count) * sensitivity * freqBoost);
+
+            _currentBars[i] = Mathf.Lerp(_currentBars[i], target, Time.deltaTime * smoothSpeed);
+            mouthMaterial.SetFloat($"_Bar{i}", _currentBars[i]);
         }
     }
 }
@@ -9574,7 +10681,6 @@ using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
-using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using TMPro;
 
@@ -9598,7 +10704,7 @@ public class RetroTVController : MonoBehaviour
     [Header("Distorted TV UI Camera & Canvas")]
     [Tooltip("Dedicated UI Camera that renders TV_UI_Canvas into the CRT shader.")]
     public Camera tvUiCamera;
-    [Tooltip("Canvas holding all TV overlays, loading screen, and CCTV controls (Screen Space - Camera).")]
+    [Tooltip("Canvas holding all TV overlays, loading screen, and diegetic prompts (Screen Space - Camera).")]
     public Canvas tvUiCanvas;
     public int uiRenderWidth = 960;
     public int uiRenderHeight = 720;
@@ -9622,54 +10728,83 @@ public class RetroTVController : MonoBehaviour
     public float spinnerRotationSpeed = -220f;
 
     [Header("MainMenu Zoom-Out -> Static/Black -> Loading Timing")]
-    [Tooltip("How long the current scene (e.g. MainMenu) takes to smoothly zoom out into the 4:3 CRT TV.")]
     public float zoomOutFromSceneDuration = 0.90f;
-    [Tooltip("How long the TV bursts into static and fades to black after zooming out.")]
     public float staticToBlackDuration = 0.45f;
-    [Tooltip("Pause on pure black before relighting into the TV Loading Screen.")]
     public float blackHoldDuration = 0.20f;
-    [Tooltip("How long the CRT tube takes to relight onto the Loading Screen.")]
     public float relitDuration = 0.35f;
-    [Tooltip("Minimum time to show the TV loading screen so the loading dots & spinner are visible.")]
     public float minimumLoadingDuration = 1.6f;
-    [Tooltip("When diving into gameplay after a channel switch (e.g. BattleScene), hold the TV view briefly first.")]
     public float postSwitchHoldBeforeDive = 0.40f;
     public float defaultDiveDuration = 0.75f;
 
-    [Header("Persistent CCTV Controls (Optional - Auto-Wired by Lobby)")]
+    [Header("Diegetic CRT Prompts (Non-Clickable)")]
+    [Tooltip("Root object inside TV_UI_Canvas holding both the PRESS ENTER and bottom-right A/D prompts.")]
     public GameObject cctvControlsRoot;
-    public Button prevChannelButton;
-    public Button nextChannelButton;
-    public Button selectFighterButton;
+    [Tooltip("CanvasGroup holding the 'PRESS ENTER' text + Enter key icon.")]
+    public CanvasGroup enterPromptGroup;
+    public TextMeshProUGUI enterPromptText;
+    public Image enterKeyImage;
+    public string enterPromptLabel = "PRESS ENTER";
+    [Tooltip("Seconds per on/off blink phase for the PRESS ENTER prompt.")]
+    public float enterFlickerInterval = 0.55f;
+    [Tooltip("True = sharp 90s arcade on/off blink; False = smooth CRT phosphor pulse.")]
+    public bool crispArcadeBlink = true;
+
+    [Header("Bottom-Right Channel Switch Prompt (A / D)")]
+    [Tooltip("CanvasGroup anchored to the bottom-right corner of TV_UI_Canvas.")]
+    public CanvasGroup channelSwitchPromptGroup;
+    public Image prevKeyImage;
+    public Image nextKeyImage;
+    public TextMeshProUGUI channelSwitchLabelText;
+    public string channelSwitchLabel = "SWITCH CH";
+    public Color keyIdleColor = new Color(0.85f, 0.95f, 0.85f, 0.92f);
+    public Color keyPressedFlashColor = new Color(0.35f, 1.0f, 0.45f, 1.0f);
+
+    [HideInInspector] public Button prevChannelButton;
+    [HideInInspector] public Button nextChannelButton;
+    [HideInInspector] public Button selectFighterButton;
+
+    public event Action OnPrevChannelInput;
+    public event Action OnNextChannelInput;
+    public event Action OnSelectFighterInput;
 
     [Header("TV Audio")]
     public AudioSource tvStaticHumSource;
     [Range(0f, 1f)]
+    
     public float staticHumMaxVolume = 0.45f;
+    [Tooltip("Extra static hiss volume added when a character's vhsInterferenceLevel approaches 1.0.")]
+    [Range(0f, 0.5f)]
+    public float interferenceStaticBoost = 0.25f;
     public AudioSource tvSfxSource;
     public AudioClip tvPowerOnClip;
     public AudioClip tvPowerOffClip;
     public AudioClip channelSwitchStaticClip;
 
+    [Header("TV Button & Confirm SFX")]
+    [Tooltip("Sound played when pressing A / D (or Left / Right arrows) to switch channels. Auto-generates a TV click if left empty.")]
+    public AudioClip channelButtonPressClip;
+    [Range(0f, 1.5f)]
+    public float channelButtonVolume = 0.95f;
+    [Tooltip("Slight random pitch variation so rapid channel flipping sounds organic.")]
+    [Range(0f, 0.2f)]
+    public float channelButtonPitchJitter = 0.05f;
+    [Tooltip("Sound played when pressing Enter to select a fighter and dive into the TV. Auto-generates a retro confirm sound if left empty.")]
+    public AudioClip enterConfirmClip;
+    [Range(0f, 1.5f)]
+    public float enterConfirmVolume = 1.0f;
+
     [Header("Retro TV Speaker Audio Filter")]
-    [Tooltip("Automatically filters all scene audio through a boxy 90s CRT speaker EQ whenever TV View is active.")]
     public bool enableRetroTVSpeakerFilter = true;
-    [Tooltip("Cuts low sub-bass so audio sounds like a small TV cone (higher = tinnier/smaller speaker).")]
     [Range(100f, 600f)]
     public float tvSpeakerHighPassHz = 280f;
-    [Tooltip("Cuts crisp modern treble so audio sounds warm and muffled like a 90s TV (lower = more muffled).")]
     [Range(1800f, 6000f)]
     public float tvSpeakerLowPassHz = 3300f;
-    [Tooltip("Midrange nasal bump of a small paper speaker cone.")]
     [Range(1f, 3f)]
     public float tvSpeakerConeResonance = 1.25f;
-    [Tooltip("Subtle analog VHS / speaker saturation grit.")]
     [Range(0f, 0.4f)]
     public float tvSpeakerAnalogGrit = 0.10f;
-    [Tooltip("Subtle hollow plastic TV casing resonance.")]
     [Range(0f, 0.4f)]
     public float tvSpeakerCabinetEchoWet = 0.14f;
-    [Tooltip("Keeps physical TV power click/remote SFX crisp in the room while audio inside the TV sounds retro.")]
     public bool bypassFilterOnTVShellSounds = true;
 
     [Header("Top-Right Classic TV OSD (Green Phosphor)")]
@@ -9684,7 +10819,9 @@ public class RetroTVController : MonoBehaviour
     public TextMeshProUGUI vhsTapeCounterText;
     public TextMeshProUGUI vhsDateStampText;
     public GameObject vhsRecDot;
-    public string vhsDateLabel = "NOV 28 1998";
+    public bool useRealSystemDateTime = true;
+    public bool use24HourClock = true;
+    public string fallbackDateLabel = "NOV 28 1998";
 
     [Header("Bottom SkyTV / Cablevision EPG Banner (Auto-Hides)")]
     public CanvasGroup cableBannerGroup;
@@ -9706,21 +10843,28 @@ public class RetroTVController : MonoBehaviour
     private Material _runtimeMaterial;
     private AspectRatioFitter _aspectFitter;
     private Image _backdropImage;
+    private Camera _display1KeepAliveCamera;
+    private AudioClip _generatedButtonClickClip;
+    private AudioClip _generatedEnterConfirmClip;
     private Coroutine _glitchRoutine;
     private Coroutine _osdFadeRoutine;
     private Coroutine _bannerFadeRoutine;
     private Coroutine _transitionRoutine;
     private float _vhsTapeSeconds;
+    private int _lastDisplayedSecond = -1;
     private float _loadingDotTimer;
     private int _loadingDotCount = 1;
     private bool _isTVActive;
     private bool _isLoadingScreenActive;
     private bool _blockWorldFeedDuringLoading;
+    private bool _isDivingToGameplay;
     private float _currentFrameScale = 1f;
     private float _currentCrtBlend;
+    private float _currentChannelInterference;
+    private float _prevKeyFlashTimer;
+    private float _nextKeyFlashTimer;
     private CharacterData _pendingChannelData;
 
-    // Retro TV Speaker DSP filters bound to the active scene's AudioListener
     private GameObject _boundListenerObject;
     private AudioHighPassFilter _tvHighPass;
     private AudioLowPassFilter _tvLowPass;
@@ -9798,6 +10942,7 @@ public class RetroTVController : MonoBehaviour
             {
                 tvScreenRawImage.material = _runtimeMaterial;
                 tvScreenRawImage.texture = _crtRenderTexture;
+                tvScreenRawImage.raycastTarget = false;
             }
         }
 
@@ -9814,23 +10959,110 @@ public class RetroTVController : MonoBehaviour
         if (tvBlackCasingBackdrop != null)
             _backdropImage = tvBlackCasingBackdrop.GetComponent<Image>();
 
-        if (tvScreenRawImage != null && tvUiCanvas != null)
-        {
-            tvScreenRawImage.raycastTarget = true;
-            var forwarder = tvScreenRawImage.GetComponent<CRTScreenClickForwarder>();
-            if (forwarder == null)
-                forwarder = tvScreenRawImage.gameObject.AddComponent<CRTScreenClickForwarder>();
-
-            forwarder.Initialize(tvScreenRawImage.rectTransform, tvUiCanvas, uiRenderWidth, uiRenderHeight);
-        }
-
-        if (tvSfxSource != null)
-            tvSfxSource.bypassListenerEffects = bypassFilterOnTVShellSounds;
+        InitializeTVAudio();
+        SetupDiegeticPrompts();
 
         if (loadingScreenRoot != null)
             loadingScreenRoot.SetActive(false);
 
+        GameObject dummyCamGo = new GameObject("TV_Display1_OutputCamera");
+        dummyCamGo.transform.SetParent(transform, false);
+        _display1KeepAliveCamera = dummyCamGo.AddComponent<Camera>();
+        _display1KeepAliveCamera.cullingMask = 0;
+        _display1KeepAliveCamera.clearFlags = CameraClearFlags.SolidColor;
+        _display1KeepAliveCamera.backgroundColor = Color.black;
+        _display1KeepAliveCamera.depth = -100f;
+        _display1KeepAliveCamera.targetTexture = null;
+        _display1KeepAliveCamera.enabled = false;
+
         DeactivateTVMode();
+    }
+
+    private void InitializeTVAudio()
+    {
+        if (tvSfxSource == null)
+        {
+            GameObject sfxGo = new GameObject("TV_Shell_SFX_Source");
+            sfxGo.transform.SetParent(transform, false);
+            tvSfxSource = sfxGo.AddComponent<AudioSource>();
+            tvSfxSource.playOnAwake = false;
+            tvSfxSource.spatialBlend = 0f;
+        }
+
+        tvSfxSource.bypassListenerEffects = bypassFilterOnTVShellSounds;
+
+        if (channelButtonPressClip == null)
+        {
+            _generatedButtonClickClip = CreateProceduralTVButtonClickClip();
+            channelButtonPressClip = _generatedButtonClickClip;
+        }
+
+        if (enterConfirmClip == null)
+        {
+            _generatedEnterConfirmClip = CreateProceduralEnterConfirmClip();
+            enterConfirmClip = _generatedEnterConfirmClip;
+        }
+    }
+
+    private void PlayTVShellSfx(AudioClip clip, float volume = 1f, float pitchJitter = 0f)
+    {
+        if (tvSfxSource == null || clip == null) return;
+
+        tvSfxSource.pitch = pitchJitter > 0.0001f
+            ? 1f + UnityEngine.Random.Range(-pitchJitter, pitchJitter)
+            : 1f;
+
+        tvSfxSource.PlayOneShot(clip, Mathf.Max(0f, volume));
+    }
+
+    private void SetupDiegeticPrompts()
+    {
+        if (enterPromptText != null)
+        {
+            enterPromptText.text = enterPromptLabel;
+            enterPromptText.raycastTarget = false;
+        }
+
+        if (channelSwitchLabelText != null)
+        {
+            channelSwitchLabelText.text = channelSwitchLabel;
+            channelSwitchLabelText.raycastTarget = false;
+        }
+
+        if (enterKeyImage != null)
+        {
+            enterKeyImage.raycastTarget = false;
+            if (enterKeyImage.sprite == null)
+                enterKeyImage.sprite = CreateKeycapSprite("ENTER");
+        }
+
+        if (prevKeyImage != null)
+        {
+            prevKeyImage.raycastTarget = false;
+            prevKeyImage.color = keyIdleColor;
+            if (prevKeyImage.sprite == null)
+                prevKeyImage.sprite = CreateKeycapSprite("A");
+        }
+
+        if (nextKeyImage != null)
+        {
+            nextKeyImage.raycastTarget = false;
+            nextKeyImage.color = keyIdleColor;
+            if (nextKeyImage.sprite == null)
+                nextKeyImage.sprite = CreateKeycapSprite("D");
+        }
+
+        if (enterPromptGroup != null)
+        {
+            enterPromptGroup.interactable = false;
+            enterPromptGroup.blocksRaycasts = false;
+        }
+
+        if (channelSwitchPromptGroup != null)
+        {
+            channelSwitchPromptGroup.interactable = false;
+            channelSwitchPromptGroup.blocksRaycasts = false;
+        }
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -9853,11 +11085,11 @@ public class RetroTVController : MonoBehaviour
 
     public void BindSceneCamera(Camera explicitCamera = null)
     {
-        if (explicitCamera != null && explicitCamera != tvUiCamera)
+        if (explicitCamera != null && explicitCamera != tvUiCamera && explicitCamera != _display1KeepAliveCamera)
         {
             tvCamera = explicitCamera;
         }
-        else if (Camera.main != null && Camera.main != tvUiCamera)
+        else if (Camera.main != null && Camera.main != tvUiCamera && Camera.main != _display1KeepAliveCamera)
         {
             tvCamera = Camera.main;
         }
@@ -9866,7 +11098,7 @@ public class RetroTVController : MonoBehaviour
             Camera[] allCameras = FindObjectsByType<Camera>(FindObjectsSortMode.None);
             foreach (Camera cam in allCameras)
             {
-                if (cam != null && cam != tvUiCamera)
+                if (cam != null && cam != tvUiCamera && cam != _display1KeepAliveCamera)
                 {
                     tvCamera = cam;
                     break;
@@ -9877,9 +11109,6 @@ public class RetroTVController : MonoBehaviour
         BindSceneAudioListener();
     }
 
-    /// <summary>
-    /// Attaches/rebinds the CRT TV speaker DSP filters onto whichever AudioListener is active in the current scene.
-    /// </summary>
     private void BindSceneAudioListener()
     {
         AudioListener listener = null;
@@ -9894,7 +11123,6 @@ public class RetroTVController : MonoBehaviour
         GameObject listenerGo = listener.gameObject;
         if (_boundListenerObject != listenerGo)
         {
-            // Disable old filters if the previous listener object still exists
             if (_boundListenerObject != null)
             {
                 if (_tvHighPass != null) _tvHighPass.enabled = false;
@@ -9921,9 +11149,6 @@ public class RetroTVController : MonoBehaviour
         ApplyRetroAudioBlend(_currentCrtBlend);
     }
 
-    /// <summary>
-    /// Smoothly shapes all scene audio between full-range HD (0.0) and a small 90s CRT TV speaker (1.0).
-    /// </summary>
     public void ApplyRetroAudioBlend(float crtIntensity)
     {
         _currentCrtBlend = Mathf.Clamp01(crtIntensity);
@@ -9950,7 +11175,6 @@ public class RetroTVController : MonoBehaviour
             _tvLowPass.enabled = active;
             if (active)
             {
-                // Logarithmic sweep feels natural to human hearing as the speaker opens up
                 float logMin = Mathf.Log(Mathf.Max(500f, tvSpeakerLowPassHz));
                 float logMax = Mathf.Log(22000f);
                 _tvLowPass.cutoffFrequency = Mathf.Exp(Mathf.Lerp(logMax, logMin, _currentCrtBlend));
@@ -9986,6 +11210,7 @@ public class RetroTVController : MonoBehaviour
 
         _vhsTapeSeconds += Time.unscaledDeltaTime;
         UpdateVHSTapeCounter();
+        UpdateLiveDateAndTime();
 
         if (vhsRecDot != null)
             vhsRecDot.SetActive(Mathf.FloorToInt(Time.unscaledTime / 0.7f) % 2 == 0);
@@ -9993,10 +11218,85 @@ public class RetroTVController : MonoBehaviour
         if (_isLoadingScreenActive)
         {
             UpdateLoadingAnimation();
+            return;
         }
-        else if (Keyboard.current != null && Keyboard.current.iKey.wasPressedThisFrame)
+
+        UpdateDiegeticPrompts();
+        HandleDiegeticTVKeyboardInput();
+    }
+
+    private void UpdateDiegeticPrompts()
+    {
+        bool showPrompts = !_isDivingToGameplay && !IsTransitioningScene && _currentCrtBlend > 0.85f;
+
+        if (cctvControlsRoot != null && cctvControlsRoot.activeSelf != showPrompts)
+            cctvControlsRoot.SetActive(showPrompts);
+
+        if (!showPrompts) return;
+
+        if (enterPromptGroup != null)
+        {
+            float interval = Mathf.Max(0.12f, enterFlickerInterval);
+            if (crispArcadeBlink)
+            {
+                bool isOn = Mathf.FloorToInt(Time.unscaledTime / interval) % 2 == 0;
+                float crtJitter = isOn ? (0.90f + 0.10f * Mathf.PerlinNoise(Time.unscaledTime * 28f, 0f)) : 0f;
+                enterPromptGroup.alpha = crtJitter;
+            }
+            else
+            {
+                float wave = 0.5f + 0.5f * Mathf.Sin((Time.unscaledTime / interval) * Mathf.PI);
+                enterPromptGroup.alpha = Mathf.Lerp(0.08f, 1f, wave);
+            }
+        }
+
+        if (_prevKeyFlashTimer > 0f)
+            _prevKeyFlashTimer = Mathf.Max(0f, _prevKeyFlashTimer - Time.unscaledDeltaTime);
+
+        if (_nextKeyFlashTimer > 0f)
+            _nextKeyFlashTimer = Mathf.Max(0f, _nextKeyFlashTimer - Time.unscaledDeltaTime);
+
+        if (prevKeyImage != null)
+            prevKeyImage.color = Color.Lerp(keyIdleColor, keyPressedFlashColor, _prevKeyFlashTimer / 0.18f);
+
+        if (nextKeyImage != null)
+            nextKeyImage.color = Color.Lerp(keyIdleColor, keyPressedFlashColor, _nextKeyFlashTimer / 0.18f);
+    }
+
+    private void HandleDiegeticTVKeyboardInput()
+    {
+        if (Keyboard.current == null || _isDivingToGameplay || IsTransitioningScene) return;
+
+        if (Keyboard.current.iKey.wasPressedThisFrame)
         {
             ToggleInfoBanner();
+        }
+
+        if (Keyboard.current.aKey.wasPressedThisFrame || Keyboard.current.leftArrowKey.wasPressedThisFrame)
+        {
+            _prevKeyFlashTimer = 0.18f;
+            PlayTVShellSfx(channelButtonPressClip, channelButtonVolume, channelButtonPitchJitter);
+
+            if (prevChannelButton != null && prevChannelButton.onClick != null)
+                prevChannelButton.onClick.Invoke();
+            OnPrevChannelInput?.Invoke();
+        }
+        else if (Keyboard.current.dKey.wasPressedThisFrame || Keyboard.current.rightArrowKey.wasPressedThisFrame)
+        {
+            _nextKeyFlashTimer = 0.18f;
+            PlayTVShellSfx(channelButtonPressClip, channelButtonVolume, channelButtonPitchJitter);
+
+            if (nextChannelButton != null && nextChannelButton.onClick != null)
+                nextChannelButton.onClick.Invoke();
+            OnNextChannelInput?.Invoke();
+        }
+        else if (Keyboard.current.enterKey.wasPressedThisFrame || Keyboard.current.numpadEnterKey.wasPressedThisFrame)
+        {
+            PlayTVShellSfx(enterConfirmClip, enterConfirmVolume, 0f);
+
+            if (selectFighterButton != null && selectFighterButton.onClick != null)
+                selectFighterButton.onClick.Invoke();
+            OnSelectFighterInput?.Invoke();
         }
     }
 
@@ -10060,9 +11360,6 @@ public class RetroTVController : MonoBehaviour
         List<Canvas> capturedSceneCanvases = new List<Canvas>();
         int savedCameraCullingMask = tvCamera != null ? tvCamera.cullingMask : ~0;
 
-        // =========================================================================
-        // PHASE 1: Live zoom-out from Main Menu into the 4:3 CRT TV
-        // =========================================================================
         if (!wasAlreadyInTV)
         {
             capturedSceneCanvases = CaptureSceneOverlayCanvasesForCRT();
@@ -10123,12 +11420,8 @@ public class RetroTVController : MonoBehaviour
                 cctvControlsRoot.SetActive(false);
         }
 
-        // =========================================================================
-        // PHASE 2: TV goes static and fades completely to black
-        // =========================================================================
         AudioClip offClip = tvPowerOffClip != null ? tvPowerOffClip : channelSwitchStaticClip;
-        if (tvSfxSource != null && offClip != null)
-            tvSfxSource.PlayOneShot(offClip);
+        PlayTVShellSfx(offClip, 1f, 0f);
 
         float staticOffElapsed = 0f;
         while (staticOffElapsed < staticToBlackDuration)
@@ -10175,13 +11468,9 @@ public class RetroTVController : MonoBehaviour
 
         yield return new WaitForSecondsRealtime(blackHoldDuration);
 
-        // =========================================================================
-        // PHASE 3: Relit into the CRT Loading Screen & load destination scene
-        // =========================================================================
         SetLoadingScreenVisible(true, "CH --", "LOADING");
 
-        if (tvSfxSource != null && tvPowerOnClip != null)
-            tvSfxSource.PlayOneShot(tvPowerOnClip);
+        PlayTVShellSfx(tvPowerOnClip, 1f, 0f);
 
         float relitElapsed = 0f;
         while (relitElapsed < relitDuration)
@@ -10252,9 +11541,6 @@ public class RetroTVController : MonoBehaviour
 
         yield return null;
 
-        // =========================================================================
-        // PHASE 4: Channel-switch into the newly loaded scene (Lobby / Sò's cell)
-        // =========================================================================
         _blockWorldFeedDuringLoading = false;
         BindSceneCamera();
         if (tvCamera != null && _crtRenderTexture != null)
@@ -10262,8 +11548,7 @@ public class RetroTVController : MonoBehaviour
 
         SetLoadingScreenVisible(false);
 
-        if (tvSfxSource != null && channelSwitchStaticClip != null)
-            tvSfxSource.PlayOneShot(channelSwitchStaticClip);
+        PlayTVShellSfx(channelSwitchStaticClip, 1f, 0f);
 
         if (_pendingChannelData != null)
         {
@@ -10338,7 +11623,7 @@ public class RetroTVController : MonoBehaviour
             loadingScreenRoot.SetActive(visible);
 
         if (cctvControlsRoot != null)
-            cctvControlsRoot.SetActive(!visible);
+            cctvControlsRoot.SetActive(!visible && !_isDivingToGameplay);
 
         if (visible)
         {
@@ -10366,12 +11651,16 @@ public class RetroTVController : MonoBehaviour
 
     public void DiveIntoGameplay(float duration = 0.75f)
     {
-        if (!_isTVActive) return;
+        if (!_isTVActive || _isDivingToGameplay) return;
         StartCoroutine(DiveIntoGameplayRoutine(duration));
     }
 
     private IEnumerator DiveIntoGameplayRoutine(float duration)
     {
+        _isDivingToGameplay = true;
+        if (cctvControlsRoot != null)
+            cctvControlsRoot.SetActive(false);
+
         BindSceneCamera();
         float baseFov = tvCamera != null ? tvCamera.fieldOfView : 60f;
 
@@ -10399,6 +11688,7 @@ public class RetroTVController : MonoBehaviour
         if (tvCamera != null)
             tvCamera.fieldOfView = baseFov;
 
+        _isDivingToGameplay = false;
         DeactivateTVMode();
     }
 
@@ -10413,6 +11703,7 @@ public class RetroTVController : MonoBehaviour
     public void ActivateTVMode(CharacterData data, bool playChannelSwitchGlitch)
     {
         _blockWorldFeedDuringLoading = false;
+        _isDivingToGameplay = false;
         BindSceneCamera();
         EnableTVRendering(data);
         SetLoadingScreenVisible(false);
@@ -10432,6 +11723,7 @@ public class RetroTVController : MonoBehaviour
     public void BeginZoomOutToTV(CharacterData data)
     {
         _blockWorldFeedDuringLoading = false;
+        _isDivingToGameplay = false;
         BindSceneCamera();
         EnableTVRendering(data);
         SetLoadingScreenVisible(false);
@@ -10441,6 +11733,9 @@ public class RetroTVController : MonoBehaviour
             _runtimeMaterial.SetFloat(PowerOnBeamID, 1f);
 
         StartStaticHum(0f);
+
+        if (cctvControlsRoot != null)
+            cctvControlsRoot.SetActive(false);
 
         if (cableBannerGroup != null)
         {
@@ -10456,6 +11751,8 @@ public class RetroTVController : MonoBehaviour
     {
         SetTransitionBlend(1f);
         StartStaticHum(1f);
+        if (cctvControlsRoot != null)
+            cctvControlsRoot.SetActive(true);
         TriggerCableBanner();
         TriggerTopRightOSD();
     }
@@ -10463,6 +11760,9 @@ public class RetroTVController : MonoBehaviour
     private void EnableTVRendering(CharacterData data)
     {
         _isTVActive = true;
+
+        if (_display1KeepAliveCamera != null)
+            _display1KeepAliveCamera.enabled = true;
 
         if (tvCamera != null && !_blockWorldFeedDuringLoading)
             tvCamera.targetTexture = _crtRenderTexture;
@@ -10485,9 +11785,7 @@ public class RetroTVController : MonoBehaviour
         if (vhsPlayStateText != null)
             vhsPlayStateText.text = _isLoadingScreenActive ? "LOAD ►" : "PLAY ►";
 
-        if (vhsDateStampText != null)
-            vhsDateStampText.text = $"{vhsDateLabel}   SP";
-
+        UpdateLiveDateAndTime(force: true);
         PopulateChannelMetadata(data);
     }
 
@@ -10540,6 +11838,7 @@ public class RetroTVController : MonoBehaviour
         _isTVActive = false;
         _isLoadingScreenActive = false;
         _blockWorldFeedDuringLoading = false;
+        _isDivingToGameplay = false;
         _currentFrameScale = 1f;
 
         if (_bannerFadeRoutine != null) StopCoroutine(_bannerFadeRoutine);
@@ -10547,6 +11846,9 @@ public class RetroTVController : MonoBehaviour
 
         StopStaticHum();
         ApplyRetroAudioBlend(0f);
+
+        if (_display1KeepAliveCamera != null)
+            _display1KeepAliveCamera.enabled = false;
 
         if (tvCamera != null)
             tvCamera.targetTexture = null;
@@ -10566,6 +11868,9 @@ public class RetroTVController : MonoBehaviour
         if (tvBlackCasingBackdrop != null)
             tvBlackCasingBackdrop.SetActive(false);
 
+        if (cctvControlsRoot != null)
+            cctvControlsRoot.SetActive(false);
+
         if (loadingScreenRoot != null)
             loadingScreenRoot.SetActive(false);
 
@@ -10583,19 +11888,23 @@ public class RetroTVController : MonoBehaviour
     }
 
     public void StartStaticHum(float normalizedVolume)
-    {
-        if (tvStaticHumSource == null) return;
-        tvStaticHumSource.loop = true;
-        tvStaticHumSource.volume = staticHumMaxVolume * Mathf.Clamp01(normalizedVolume);
-        if (!tvStaticHumSource.isPlaying)
-            tvStaticHumSource.Play();
-    }
+{
+    if (tvStaticHumSource == null) return;
+    tvStaticHumSource.loop = true;
+    float maxVol = Mathf.Clamp01(staticHumMaxVolume + _currentChannelInterference * interferenceStaticBoost);
+    tvStaticHumSource.volume = maxVol * Mathf.Clamp01(normalizedVolume);
+    if (!tvStaticHumSource.isPlaying)
+        tvStaticHumSource.Play();
+}
 
     public void SetStaticHumVolume(float normalizedVolume)
+{
+    if (tvStaticHumSource != null && tvStaticHumSource.isPlaying)
     {
-        if (tvStaticHumSource != null && tvStaticHumSource.isPlaying)
-            tvStaticHumSource.volume = staticHumMaxVolume * Mathf.Clamp01(normalizedVolume);
+        float maxVol = Mathf.Clamp01(staticHumMaxVolume + _currentChannelInterference * interferenceStaticBoost);
+        tvStaticHumSource.volume = maxVol * Mathf.Clamp01(normalizedVolume);
     }
+}
 
     public void StopStaticHum()
     {
@@ -10650,9 +11959,11 @@ public class RetroTVController : MonoBehaviour
     {
         if (data == null) return;
 
+        _currentChannelInterference = Mathf.Clamp01(data.vhsInterferenceLevel);
         if (_runtimeMaterial != null)
-            _runtimeMaterial.SetFloat(TrackingIntensityID, Mathf.Lerp(0.15f, 0.75f, data.vhsInterferenceLevel));
+            _runtimeMaterial.SetFloat(TrackingIntensityID, _currentChannelInterference);
 
+        SetStaticHumVolume(_currentCrtBlend);
         if (osdChannelText != null)
             osdChannelText.text = data.channelCode;
 
@@ -10674,8 +11985,7 @@ public class RetroTVController : MonoBehaviour
         if (bannerNextUpText != null)
             bannerNextUpText.text = $"NEXT: {data.nextProgramLabel}";
 
-        if (bannerClockText != null)
-            bannerClockText.text = System.DateTime.Now.ToString("HH:mm");
+        UpdateLiveDateAndTime(force: true);
     }
 
     private void TriggerTopRightOSD()
@@ -10746,6 +12056,157 @@ public class RetroTVController : MonoBehaviour
         vhsTapeCounterText.text = $"{hours}:{minutes:00}:{seconds:00}:{frames:00}";
     }
 
+    private void UpdateLiveDateAndTime(bool force = false)
+    {
+        System.DateTime now = System.DateTime.Now;
+        if (!force && now.Second == _lastDisplayedSecond) return;
+        _lastDisplayedSecond = now.Second;
+
+        string timeFormat = use24HourClock ? "HH:mm" : "hh:mm tt";
+        string liveTime = now.ToString(timeFormat, System.Globalization.CultureInfo.InvariantCulture);
+
+        if (vhsDateStampText != null)
+        {
+            if (useRealSystemDateTime)
+            {
+                string liveDate = now.ToString("MMM dd yyyy", System.Globalization.CultureInfo.InvariantCulture).ToUpperInvariant();
+                vhsDateStampText.text = $"{liveDate}   {liveTime}   SP";
+            }
+            else
+            {
+                vhsDateStampText.text = $"{fallbackDateLabel}   SP";
+            }
+        }
+
+        if (bannerClockText != null)
+        {
+            bannerClockText.text = liveTime;
+        }
+    }
+
+    private static AudioClip CreateProceduralTVButtonClickClip()
+    {
+        int sampleRate = 44100;
+        int sampleCount = Mathf.RoundToInt(sampleRate * 0.048f);
+        float[] samples = new float[sampleCount];
+
+        for (int i = 0; i < sampleCount; i++)
+        {
+            float t = i / (float)sampleRate;
+            float env = Mathf.Exp(-t * 145f);
+            float plasticTransient = Mathf.Sin(2f * Mathf.PI * 1650f * t) * 0.45f
+                                   + Mathf.Sin(2f * Mathf.PI * 520f * t) * 0.55f;
+            float relaySnap = Mathf.Sin(2f * Mathf.PI * 190f * t) * Mathf.Exp(-t * 85f) * 0.65f;
+            samples[i] = Mathf.Clamp((plasticTransient * env + relaySnap) * 0.85f, -1f, 1f);
+        }
+
+        AudioClip clip = AudioClip.Create("TV_ProceduralButtonClick", sampleCount, 1, sampleRate, false);
+        clip.SetData(samples, 0);
+        return clip;
+    }
+
+    private static AudioClip CreateProceduralEnterConfirmClip()
+    {
+        int sampleRate = 44100;
+        int sampleCount = Mathf.RoundToInt(sampleRate * 0.19f);
+        float[] samples = new float[sampleCount];
+
+        for (int i = 0; i < sampleCount; i++)
+        {
+            float t = i / (float)sampleRate;
+            // Mechanical latch + two-step 90s CRT confirm tone
+            float latch = Mathf.Sin(2f * Mathf.PI * 240f * t) * Mathf.Exp(-t * 90f) * 0.55f;
+            float freq = t < 0.065f ? 587.33f : 880f; // D5 -> A5
+            float toneEnv = t < 0.065f
+                ? Mathf.Exp(-t * 18f)
+                : Mathf.Exp(-(t - 0.065f) * 20f);
+            float tone = (Mathf.Sin(2f * Mathf.PI * freq * t) * 0.65f
+                        + Mathf.Sin(2f * Mathf.PI * freq * 2f * t) * 0.18f) * toneEnv;
+
+            samples[i] = Mathf.Clamp((latch + tone) * 0.75f, -1f, 1f);
+        }
+
+        AudioClip clip = AudioClip.Create("TV_ProceduralEnterConfirm", sampleCount, 1, sampleRate, false);
+        clip.SetData(samples, 0);
+        return clip;
+    }
+
+    private static Sprite CreateKeycapSprite(string keyType)
+    {
+        int w = keyType == "ENTER" ? 48 : 32;
+        int h = 32;
+        Texture2D tex = new Texture2D(w, h, TextureFormat.RGBA32, false);
+        tex.filterMode = FilterMode.Point;
+        tex.wrapMode = TextureWrapMode.Clamp;
+
+        Color clear = new Color(0f, 0f, 0f, 0f);
+        Color fill = new Color(0.06f, 0.08f, 0.06f, 0.72f);
+        Color border = new Color(1f, 1f, 1f, 1f);
+        Color bottomLip = new Color(0.65f, 0.72f, 0.65f, 1f);
+
+        for (int y = 0; y < h; y++)
+        {
+            for (int x = 0; x < w; x++)
+            {
+                bool inCornerCut = (x < 2 || x >= w - 2) && (y < 2 || y >= h - 2);
+                if (inCornerCut)
+                {
+                    tex.SetPixel(x, y, clear);
+                    continue;
+                }
+
+                bool isOuterBorder = x == 1 || x == w - 2 || y == 1 || y == h - 2 ||
+                                     (x == 2 && (y == 2 || y == h - 3)) ||
+                                     (x == w - 3 && (y == 2 || y == h - 3));
+                bool isBottomDepth = (y == 2 || y == 3) && x >= 3 && x <= w - 4;
+
+                if (isOuterBorder)
+                    tex.SetPixel(x, y, border);
+                else if (isBottomDepth)
+                    tex.SetPixel(x, y, bottomLip);
+                else
+                    tex.SetPixel(x, y, fill);
+            }
+        }
+
+        for (int y = 0; y < h; y++)
+        {
+            for (int x = 0; x < w; x++)
+            {
+                bool drawPixel = false;
+
+                if (keyType == "A")
+                {
+                    bool topBar = y >= 22 && y <= 23 && x >= 13 && x <= 18;
+                    bool pillars = y >= 10 && y <= 21 && ((x >= 11 && x <= 12) || (x >= 19 && x <= 20));
+                    bool midBar = y >= 15 && y <= 16 && x >= 13 && x <= 18;
+                    drawPixel = topBar || pillars || midBar;
+                }
+                else if (keyType == "D")
+                {
+                    bool leftBar = y >= 10 && y <= 23 && x >= 11 && x <= 12;
+                    bool topBot = (y >= 22 && y <= 23 || y >= 10 && y <= 11) && x >= 13 && x <= 17;
+                    bool rightCurve = y >= 12 && y <= 21 && x >= 18 && x <= 19;
+                    drawPixel = leftBar || topBot || rightCurve;
+                }
+                else if (keyType == "ENTER")
+                {
+                    bool stem = x >= 32 && x <= 33 && y >= 15 && y <= 22;
+                    bool shaft = x >= 15 && x <= 33 && y >= 14 && y <= 15;
+                    int dx = x - 14;
+                    bool arrowHead = x >= 14 && x <= 18 && Mathf.Abs(y - 14.5f) <= (dx + 0.6f);
+                    drawPixel = stem || shaft || arrowHead;
+                }
+
+                if (drawPixel)
+                    tex.SetPixel(x, y, border);
+            }
+        }
+
+        tex.Apply();
+        return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 100f);
+    }
+
     private static float EaseInOutQuintic(float t)
     {
         return t < 0.5f
@@ -10781,54 +12242,12 @@ public class RetroTVController : MonoBehaviour
 
         if (_runtimeMaterial != null)
             Destroy(_runtimeMaterial);
-    }
-}
 
-public class CRTScreenClickForwarder : MonoBehaviour, IPointerClickHandler
-{
-    private RectTransform _screenRect;
-    private GraphicRaycaster _uiRaycaster;
-    private int _renderWidth;
-    private int _renderHeight;
+        if (_generatedButtonClickClip != null)
+            Destroy(_generatedButtonClickClip);
 
-    public void Initialize(RectTransform screenRect, Canvas uiCanvas, int renderWidth, int renderHeight)
-    {
-        _screenRect = screenRect;
-        _uiRaycaster = uiCanvas.GetComponent<GraphicRaycaster>();
-        _renderWidth = renderWidth;
-        _renderHeight = renderHeight;
-    }
-
-    public void OnPointerClick(PointerEventData eventData)
-    {
-        if (_screenRect == null || _uiRaycaster == null || EventSystem.current == null) return;
-
-        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                _screenRect, eventData.position, eventData.pressEventCamera, out Vector2 localPoint))
-            return;
-
-        Rect rect = _screenRect.rect;
-        float normX = Mathf.InverseLerp(rect.xMin, rect.xMax, localPoint.x);
-        float normY = Mathf.InverseLerp(rect.yMin, rect.yMax, localPoint.y);
-
-        var forwardedEvent = new PointerEventData(EventSystem.current)
-        {
-            button = eventData.button,
-            position = new Vector2(normX * _renderWidth, normY * _renderHeight)
-        };
-
-        var results = new List<RaycastResult>();
-        _uiRaycaster.Raycast(forwardedEvent, results);
-
-        foreach (var hit in results)
-        {
-            GameObject clickHandler = ExecuteEvents.GetEventHandler<IPointerClickHandler>(hit.gameObject);
-            if (clickHandler != null)
-            {
-                ExecuteEvents.Execute(clickHandler, forwardedEvent, ExecuteEvents.pointerClickHandler);
-                break;
-            }
-        }
+        if (_generatedEnterConfirmClip != null)
+            Destroy(_generatedEnterConfirmClip);
     }
 }
 

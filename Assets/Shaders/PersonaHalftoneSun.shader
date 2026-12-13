@@ -25,6 +25,11 @@ Shader "Custom/PersonaHalftoneSun"
         _RimColor ("Rim Highlight Color", Color) = (1.0, 0.98, 0.92, 1.0)
         _RimPower ("Rim Tightness", Range(1.0, 12.0)) = 4.5
         _RimThreshold ("Rim Cutoff", Range(0.1, 0.95)) = 0.60
+
+        [Header(Optional Metallic and Reflections)]
+        _ReflectionBlend ("Metallic Reflection Blend (0 = Flat Unlit)", Range(0.0, 1.0)) = 0.0
+        _Metallic ("Metallic", Range(0.0, 1.0)) = 0.85
+        _Smoothness ("Smoothness", Range(0.0, 1.0)) = 0.80
     }
 
     SubShader
@@ -86,6 +91,9 @@ Shader "Custom/PersonaHalftoneSun"
                 float4 _RimColor;
                 float _RimPower;
                 float _RimThreshold;
+                float _ReflectionBlend;
+                float _Metallic;
+                float _Smoothness;
             CBUFFER_END
 
             Varyings vert(Attributes input)
@@ -146,11 +154,36 @@ Shader "Custom/PersonaHalftoneSun"
 
                 float4 texColor = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv);
                 float3 unlitColor = texColor.rgb * _BaseTint.rgb;
+                float3 surfaceColor = unlitColor;
 
+                // Optional Metallic & Smoothness Reflections (skipped completely when 0)
+                if (_ReflectionBlend > 0.001)
+                {
+                    half alpha = 1.0;
+                    BRDFData brdfData;
+                    InitializeBRDFData(unlitColor, _Metallic, half3(0.0, 0.0, 0.0), _Smoothness, alpha, brdfData);
+
+                    half3 reflectVector = reflect(-viewDirWS, normalWS);
+                    half NoV = saturate(dot(normalWS, viewDirWS));
+                    half fresnelTerm = Pow4(1.0 - NoV);
+
+                    // Skybox / Reflection Probe bounce + Main Light specular shine
+                    half3 indirectSpecular = GlossyEnvironmentReflection(reflectVector, brdfData.perceptualRoughness, 1.0);
+                    half3 envReflection = indirectSpecular * EnvironmentBRDFSpecular(brdfData, fresnelTerm);
+                    half3 directSpecular = DirectBRDFSpecular(brdfData, normalWS, lightDir, viewDirWS)
+                                         * mainLight.color * mainLight.shadowAttenuation * saturate(NdotL) * brdfData.specular;
+
+                    // Keep base stylized color visible while tinting reflections like true metal
+                    float3 metallicSurface = brdfData.diffuse + envReflection + directSpecular;
+                    surfaceColor = lerp(unlitColor, metallicSurface, _ReflectionBlend);
+                }
+
+                // Layer Halftone Shadow Dots on top
                 float2 screenUV = input.screenPos.xy / max(input.screenPos.w, 0.0001);
                 float dotMask = ComputeHalftone(screenUV, totalShadowDepth) * _DotOpacity;
-                float3 finalColor = lerp(unlitColor, _DotColor.rgb, dotMask);
+                float3 finalColor = lerp(surfaceColor, _DotColor.rgb, dotMask);
 
+                // Optional Comic Rim Highlight
                 if (_RimStrength > 0.001)
                 {
                     float fresnel = pow(1.0 - saturate(dot(normalWS, viewDirWS)), _RimPower);

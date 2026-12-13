@@ -3045,6 +3045,7 @@ GameObject:
   - component: {fileID: 6903872917508412145}
   - component: {fileID: 5077310508742843607}
   - component: {fileID: 4191263904932081466}
+  - component: {fileID: 5526417271554458019}
   m_Layer: 8
   m_Name: PlayerPrefab
   m_TagString: Player
@@ -3361,6 +3362,8 @@ MonoBehaviour:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
     m_InternalValue: 0
+  comboDropGraceSeconds: 0.45
+  dropComboIfVictimActs: 1
 --- !u!82 &3372975926973270627
 AudioSource:
   m_ObjectHideFlags: 0
@@ -3471,6 +3474,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCombat
   ShowTopMostFoldoutHeaderGroup: 1
+  globalHitstunMultiplier: 1.15
+  bonusHitstunSeconds: 0.06
+  allowHitConfirmCancel: 1
+  hitCancelRecoveryThreshold: 0.45
+  comboInputBufferSeconds: 0.14
   grabTimelineDirector: {fileID: 1106508893507528694}
   grabCameraSocket: {fileID: 6502905278156650009}
   animTechRollLeft: Downed_TechRoll_Left
@@ -4888,21 +4896,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DummyAI
   ShowTopMostFoldoutHeaderGroup: 1
-  mode: 0
+  mode: 5
   useCustomPersonality: 0
   personality:
-    aggression: 0
-    blockChance: 0
-    comboChance: 0
-    punishChance: 0
-    antiAirChance: 0
-    techRollChance: 0
-    specialChance: 0
-    edgeKillChance: 0
-    jumpInChance: 0
-    reactionTime: 0
-    decisionInterval: 0
-    blockHoldTime: 0
+    aggression: 0.6
+    blockChance: 0.62
+    comboChance: 0.6
+    punishChance: 0.65
+    antiAirChance: 0.6
+    techRollChance: 0.6
+    specialChance: 0.3
+    edgeKillChance: 0.7
+    jumpInChance: 0.12
+    reactionTime: 0.16
+    decisionInterval: 0.22
+    blockHoldTime: 0.4
   cycleOrder: 0
   attackInterval: 1.2
   trainingInterval: 1
@@ -5293,6 +5301,31 @@ MonoBehaviour:
   footstepSource: {fileID: 9108771603662512330}
   footstepFadeOutTime: 0.08
   minInputHoldForFootstep: 0.08
+--- !u!114 &5526417271554458019
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4216618207374466893}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8178ca75c819e5f41a6262d1b21be1c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LimbTrailController
+  enableLimbTrails: 1
+  customTrailTexture: {fileID: 0}
+  trailDuration: 0.311
+  minVertexDistance: 0.04
+  lightTrailWidth: 0.22
+  mediumTrailWidth: 0.3
+  heavyTrailWidth: 0.42
+  specialTrailWidth: 0.48
+  lightTrailColor: {r: 1, g: 0.95, b: 0.8, a: 0.9}
+  mediumTrailColor: {r: 1, g: 0.6, b: 0.12, a: 0.95}
+  heavyTrailColor: {r: 1, g: 0.12, b: 0.18, a: 1}
+  specialTrailColor: {r: 0.75, g: 0.2, b: 1, a: 1}
+  heavyTrailEmission: 10
 --- !u!1 &4231665406579687693
 GameObject:
   m_ObjectHideFlags: 0
