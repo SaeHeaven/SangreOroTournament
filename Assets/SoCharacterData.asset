@@ -10,8 +10,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8bd95197d859b58419788628aeba8c88, type: 3}
-  m_Name: Normal
+  m_Name: SoCharacterData
   m_EditorClassIdentifier: Assembly-CSharp::CharacterData
+  channelCode: CH-01
+  characterName: "S\xD2"
+  archetypeTitle: MUAY THAI
+  cellBlockLabel: CELL BLOCK A - SOLITARY
+  nextProgramLabel: SOULKNOCKED ARENA BOUT
+  vhsInterferenceLevel: 0.052
+  fighterPrefab: {fileID: 4216618207374466893, guid: ec4ede3482fcee241be5899674042da1, type: 3}
+  cellIdleStateName: PushupsLoop
+  wakeUpTriggerName: WakeUp
+  wakeUpDuration: 2
   maxHealth: 100
   moveSpeed: 7
   bodyMass: 1

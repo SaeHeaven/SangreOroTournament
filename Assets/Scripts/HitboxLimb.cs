@@ -8,6 +8,12 @@ public class HitboxLimb : MonoBehaviour
     private Collider hitboxCollider;
     private readonly HashSet<Health> hitVictimsThisSwing = new();
 
+    private Vector3 originalBoxSize;
+    private float originalSphereRadius;
+    private float originalCapsuleRadius;
+    private float originalCapsuleHeight;
+    private bool cachedBaseDimensions = false;
+
     private void Awake()
     {
         ownerCombat = GetComponentInParent<PlayerCombat>();
@@ -15,7 +21,39 @@ public class HitboxLimb : MonoBehaviour
         if (hitboxCollider != null)
         {
             hitboxCollider.isTrigger = true;
+            CacheBaseDimensions();
             hitboxCollider.enabled = false;
+        }
+    }
+
+    private void CacheBaseDimensions()
+    {
+        if (cachedBaseDimensions || hitboxCollider == null) return;
+
+        if (hitboxCollider is BoxCollider box)
+            originalBoxSize = box.size;
+        else if (hitboxCollider is SphereCollider sphere)
+            originalSphereRadius = sphere.radius;
+        else if (hitboxCollider is CapsuleCollider capsule)
+        {
+            originalCapsuleRadius = capsule.radius;
+            originalCapsuleHeight = capsule.height;
+        }
+
+        cachedBaseDimensions = true;
+    }
+
+    private void ApplyThicknessScale(float multiplier)
+    {
+        CacheBaseDimensions();
+        if (hitboxCollider is BoxCollider box)
+            box.size = originalBoxSize * multiplier;
+        else if (hitboxCollider is SphereCollider sphere)
+            sphere.radius = originalSphereRadius * multiplier;
+        else if (hitboxCollider is CapsuleCollider capsule)
+        {
+            capsule.radius = originalCapsuleRadius * multiplier;
+            capsule.height = originalCapsuleHeight * multiplier;
         }
     }
 
@@ -24,23 +62,22 @@ public class HitboxLimb : MonoBehaviour
         hitVictimsThisSwing.Clear();
         if (hitboxCollider != null)
         {
+            ApplyThicknessScale(thicknessMultiplier);
             hitboxCollider.enabled = true;
-            CheckOverlapImmediate(thicknessMultiplier);
+            CheckOverlapImmediate();
         }
     }
 
     public void DeactivateHitbox()
     {
-    // DO NOT clear hitVictimsThisSwing here — it gets cleared mid-swing by
-    // TriggerLocalHitstop → DisableAllLimbHitboxes → DeactivateHitbox, which
-    // happens while CheckOverlapImmediate's foreach is still iterating.
         if (hitboxCollider != null)
         {
             hitboxCollider.enabled = false;
+            ApplyThicknessScale(1f);
         }
     }
 
-    private void CheckOverlapImmediate(float thicknessMultiplier)
+    private void CheckOverlapImmediate()
     {
         if (hitboxCollider == null || ownerCombat == null || !ownerCombat.IsOwner) return;
 
@@ -49,20 +86,19 @@ public class HitboxLimb : MonoBehaviour
         if (hitboxCollider is BoxCollider box)
         {
             Vector3 center = transform.TransformPoint(box.center);
-            Vector3 halfExtents = Vector3.Scale(box.size * 0.5f, transform.lossyScale) * thicknessMultiplier;
+            Vector3 halfExtents = Vector3.Scale(box.size * 0.5f, transform.lossyScale);
             overlappingColliders = Physics.OverlapBox(center, halfExtents, transform.rotation, ~0, QueryTriggerInteraction.Collide);
         }
         else if (hitboxCollider is SphereCollider sphere)
         {
             Vector3 center = transform.TransformPoint(sphere.center);
             float maxScale = Mathf.Max(transform.lossyScale.x, Mathf.Max(transform.lossyScale.y, transform.lossyScale.z));
-            float radius = sphere.radius * maxScale * thicknessMultiplier;
+            float radius = sphere.radius * maxScale;
             overlappingColliders = Physics.OverlapSphere(center, radius, ~0, QueryTriggerInteraction.Collide);
         }
         else
         {
-            Vector3 center = transform.position;
-            overlappingColliders = Physics.OverlapSphere(center, 1.5f * thicknessMultiplier, ~0, QueryTriggerInteraction.Collide);
+            overlappingColliders = Physics.OverlapSphere(transform.position, 1.5f, ~0, QueryTriggerInteraction.Collide);
         }
 
         foreach (Collider col in overlappingColliders)
@@ -70,7 +106,7 @@ public class HitboxLimb : MonoBehaviour
             ProcessHit(col);
         }
     }
-
+    
     private void OnTriggerEnter(Collider other)
     {
         ProcessHit(other);

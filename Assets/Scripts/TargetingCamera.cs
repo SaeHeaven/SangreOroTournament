@@ -348,4 +348,15 @@ private float socketLockDuration = 0f;
         shakeTrauma = 1.0f;
         shakeDirection = transform.forward * 2f;
     }
+    /// <summary>
+    /// Aligns internal pitch and yaw with the camera's current orientation after a scripted transition.
+    /// </summary>
+    public void SyncAnglesFromTransform(float targetPitch, float targetYaw)
+    {
+        pitch = Mathf.Clamp(targetPitch, minPitch, maxPitch);
+        yaw = targetYaw;
+        lockOnPitch = pitch;
+        lockOnOrbitAngle = 0f;
+        localPlayerCombat = playerTarget != null ? playerTarget.GetComponent<PlayerCombat>() : null;
+    }
 }

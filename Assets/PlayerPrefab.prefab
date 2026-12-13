@@ -3755,13 +3755,13 @@ MonoBehaviour:
     recoveryFrames: 7
     hitstopFrames: 7
     primaryActiveLimb: 8
-    useSecondaryLimb: 0
-    secondaryActiveLimb: 0
+    useSecondaryLimb: 1
+    secondaryActiveLimb: 6
     hitboxThicknessMultiplier: 1
     enableLollipopping: 1
     lollipoppingRadius: 2
-    enableLollipoppingDash: 0
-    lollipoppingDashDistance: 0
+    enableLollipoppingDash: 1
+    lollipoppingDashDistance: 0.5
     lollipoppingMaxAngle: 0
     enableVerticalLollipopping: 0
     lollipoppingVerticalRange: 0
@@ -3837,7 +3837,7 @@ MonoBehaviour:
     primaryActiveLimb: 14
     useSecondaryLimb: 0
     secondaryActiveLimb: 0
-    hitboxThicknessMultiplier: 1
+    hitboxThicknessMultiplier: 2
     enableLollipopping: 1
     lollipoppingRadius: 2
     enableLollipoppingDash: 0
@@ -3877,7 +3877,7 @@ MonoBehaviour:
     primaryActiveLimb: 14
     useSecondaryLimb: 0
     secondaryActiveLimb: 0
-    hitboxThicknessMultiplier: 1
+    hitboxThicknessMultiplier: 2
     enableLollipopping: 0
     lollipoppingRadius: 0
     enableLollipoppingDash: 0
@@ -3915,9 +3915,9 @@ MonoBehaviour:
     recoveryFrames: 9
     hitstopFrames: 4
     primaryActiveLimb: 8
-    useSecondaryLimb: 0
-    secondaryActiveLimb: 0
-    hitboxThicknessMultiplier: 1
+    useSecondaryLimb: 1
+    secondaryActiveLimb: 6
+    hitboxThicknessMultiplier: 2
     enableLollipopping: 1
     lollipoppingRadius: 2.5
     enableLollipoppingDash: 0
@@ -9866,6 +9866,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: -4587302668392987624, guid: 727fd6d917aa59846aab26d2ed7ec5f5, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 390843d9d9fcff3408c694dc395b32cd, type: 2}
     - target: {fileID: -3278615484307183667, guid: 727fd6d917aa59846aab26d2ed7ec5f5, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0
@@ -9882,6 +9886,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -2571118854743697038, guid: 727fd6d917aa59846aab26d2ed7ec5f5, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 390843d9d9fcff3408c694dc395b32cd, type: 2}
     - target: {fileID: 117214286460000749, guid: 727fd6d917aa59846aab26d2ed7ec5f5, type: 3}
       propertyPath: m_Name
       value: UpperLeftMask
@@ -9906,6 +9914,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5509654439515443377, guid: 727fd6d917aa59846aab26d2ed7ec5f5, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 390843d9d9fcff3408c694dc395b32cd, type: 2}
     - target: {fileID: 6443852219947562045, guid: 727fd6d917aa59846aab26d2ed7ec5f5, type: 3}
       propertyPath: m_Name
       value: UpperRightMask

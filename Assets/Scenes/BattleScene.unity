@@ -3025,6 +3025,87 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1151647889}
   m_CullTransparentMesh: 1
+--- !u!1001 &1166457303
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 9e4a5355c4b3a114bbe643ff0e600e07, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.27522
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9e4a5355c4b3a114bbe643ff0e600e07, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.27522
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9e4a5355c4b3a114bbe643ff0e600e07, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.27522
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9e4a5355c4b3a114bbe643ff0e600e07, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -7.2947006
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9e4a5355c4b3a114bbe643ff0e600e07, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.7
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9e4a5355c4b3a114bbe643ff0e600e07, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1.5637645
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9e4a5355c4b3a114bbe643ff0e600e07, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9e4a5355c4b3a114bbe643ff0e600e07, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9e4a5355c4b3a114bbe643ff0e600e07, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9e4a5355c4b3a114bbe643ff0e600e07, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9e4a5355c4b3a114bbe643ff0e600e07, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9e4a5355c4b3a114bbe643ff0e600e07, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 9e4a5355c4b3a114bbe643ff0e600e07, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7033276591943173770, guid: 9e4a5355c4b3a114bbe643ff0e600e07, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 5f9860f70f4a108458675e514460cead, type: 2}
+    - target: {fileID: 919132149155446097, guid: 9e4a5355c4b3a114bbe643ff0e600e07, type: 3}
+      propertyPath: m_Name
+      value: Announcer
+      objectReference: {fileID: 0}
+    - target: {fileID: 1317856762734433818, guid: 9e4a5355c4b3a114bbe643ff0e600e07, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 5f9860f70f4a108458675e514460cead, type: 2}
+    - target: {fileID: 1630794972795428178, guid: 9e4a5355c4b3a114bbe643ff0e600e07, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: fcde7490e6e5bfd48b7311168d72e849, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9e4a5355c4b3a114bbe643ff0e600e07, type: 3}
 --- !u!1 &1167684854
 GameObject:
   m_ObjectHideFlags: 0
@@ -3630,7 +3711,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArenaSpawner
   ShowTopMostFoldoutHeaderGroup: 1
-  playerPrefab: {fileID: 4216618207374466893, guid: ec4ede3482fcee241be5899674042da1, type: 3}
+  characterRoster:
+  - {fileID: 11400000, guid: 1c94366c4e6bb2b46a8a6fbe4a02c829, type: 2}
+  fallbackPlayerPrefab: {fileID: 0}
   spawnDummyInSoloPlay: 1
 --- !u!1 &1553476798
 GameObject:
@@ -5843,3 +5926,4 @@ SceneRoots:
   - {fileID: 1784710662}
   - {fileID: 821308644}
   - {fileID: 5676041164791312639}
+  - {fileID: 1166457303}

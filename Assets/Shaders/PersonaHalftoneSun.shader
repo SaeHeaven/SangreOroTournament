@@ -2,47 +2,51 @@ Shader "Custom/PersonaHalftoneSun"
 {
     Properties
     {
-        [Header(Base Colors)]
+        [Header(Unlit Albedo and Halftone Ink)]
         _BaseMap ("Albedo Texture", 2D) = "white" {}
-        _LitColor ("Lit Color (Highlight)", Color) = (1.0, 0.88, 0.25, 1.0)
-        _MidColor ("Midtone Color", Color) = (0.95, 0.45, 0.08, 1.0)
-        _ShadowColor ("Deep Shadow Ink Color", Color) = (0.06, 0.05, 0.08, 1.0)
-        _DotColor ("Halftone Dot Color", Color) = (0.04, 0.03, 0.06, 1.0)
+        _BaseTint ("Unlit Base Tint (White = Raw Texture)", Color) = (1.0, 1.0, 1.0, 1.0)
+        _DotColor ("Halftone Shadow Dot Color", Color) = (0.04, 0.035, 0.06, 1.0)
+        _DotOpacity ("Halftone Dot Opacity", Range(0.0, 1.0)) = 1.0
 
-        [Header(High Contrast Cel Bands)]
-        _LitThreshold ("Lit Band Threshold", Range(-1, 1)) = 0.25
-        _ShadowThreshold ("Shadow Band Threshold", Range(-1, 1)) = -0.15
-        _BandSmoothness ("Band Edge Sharpness", Range(0.001, 0.2)) = 0.015
+        [Header(Virtual Shadow Placement)]
+        _ShadowThreshold ("Shadow Start Threshold", Range(-1, 1)) = 0.12
+        _ShadowSoftness ("Shadow Gradient Width", Range(0.05, 1.5)) = 0.65
+        _CastShadowStrength ("Cast Shadow Dot Density", Range(0.0, 1.0)) = 0.85
 
-        [Header(Halftone Shadow Dots)]
-        _DotDensity ("Dot Grid Density", Range(20, 250)) = 95.0
-        _DotMaxSize ("Max Dot Radius in Deep Shadow", Range(0.1, 0.95)) = 0.72
+        [Header(Gradual Halftone Dot Pattern)]
+        _DotDensity ("Dot Grid Density", Range(20, 250)) = 110.0
+        _DotMaxSize ("Max Dot Size (Darkest Core)", Range(0.1, 0.95)) = 0.82
+        _DotFalloff ("Dot Size Gradient Curve", Range(0.4, 2.5)) = 1.1
         _DotRotation ("Dot Grid Angle (Degrees)", Range(0, 90)) = 45.0
-        _HalftoneStrength ("Halftone Contrast", Range(0.01, 0.3)) = 0.05
+        _HalftoneEdgeSharpness ("Dot Edge Crispness", Range(0.005, 0.15)) = 0.025
 
-        [Header(Persona Rim Highlight)]
-        _RimColor ("Rim Highlight Color", Color) = (1.0, 0.98, 0.85, 1.0)
+        [Header(Optional Comic Rim Highlight)]
+        _RimStrength ("Rim Highlight Opacity (0 = Off)", Range(0.0, 1.0)) = 0.0
+        _RimColor ("Rim Highlight Color", Color) = (1.0, 0.98, 0.92, 1.0)
         _RimPower ("Rim Tightness", Range(1.0, 12.0)) = 4.5
-        _RimThreshold ("Rim Cutoff", Range(0.1, 0.95)) = 0.55
+        _RimThreshold ("Rim Cutoff", Range(0.1, 0.95)) = 0.60
     }
 
     SubShader
     {
-        Tags 
-        { 
-            "RenderType" = "Opaque" 
-            "RenderPipeline" = "UniversalPipeline" 
+        Tags
+        {
+            "RenderType" = "Opaque"
+            "RenderPipeline" = "UniversalPipeline"
             "Queue" = "Geometry"
         }
 
         Pass
         {
-            Name "ForwardLit"
+            Name "ForwardUnlitHalftone"
             Tags { "LightMode" = "UniversalForward" }
 
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
+            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
+            #pragma multi_compile_fragment _ _SHADOWS_SOFT
+
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
 
@@ -67,17 +71,18 @@ Shader "Custom/PersonaHalftoneSun"
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _BaseMap_ST;
-                float4 _LitColor;
-                float4 _MidColor;
-                float4 _ShadowColor;
+                float4 _BaseTint;
                 float4 _DotColor;
-                float _LitThreshold;
+                float _DotOpacity;
                 float _ShadowThreshold;
-                float _BandSmoothness;
+                float _ShadowSoftness;
+                float _CastShadowStrength;
                 float _DotDensity;
                 float _DotMaxSize;
+                float _DotFalloff;
                 float _DotRotation;
-                float _HalftoneStrength;
+                float _HalftoneEdgeSharpness;
+                float _RimStrength;
                 float4 _RimColor;
                 float _RimPower;
                 float _RimThreshold;
@@ -97,26 +102,29 @@ Shader "Custom/PersonaHalftoneSun"
                 return output;
             }
 
-            // Generates screen-space manga/comic halftone pattern
-            float ComputeHalftone(float2 screenUV, float shadowFactor)
+            float ComputeHalftone(float2 screenUV, float shadowDepth)
             {
-                // Aspect-corrected screen coordinates so dots are always perfect circles
                 float aspect = _ScreenParams.x / _ScreenParams.y;
                 float2 uv = float2(screenUV.x * aspect, screenUV.y);
 
-                // Rotate grid (45 degrees is classic print halftone)
                 float rad = radians(_DotRotation);
                 float s = sin(rad);
                 float c = cos(rad);
                 float2 rotUV = float2(uv.x * c - uv.y * s, uv.x * s + uv.y * c);
 
-                // Tile into cells
                 float2 gridUV = frac(rotUV * _DotDensity) - 0.5;
-                float distFromCenter = length(gridUV) * 1.4142; // Normalize 0..1
+                float distFromCenter = length(gridUV) * 1.4142;
 
-                // Dot radius grows larger as shadowFactor increases (0 = no dot, 1 = dense dot)
-                float targetRadius = saturate(shadowFactor) * _DotMaxSize;
-                return smoothstep(targetRadius + _HalftoneStrength, targetRadius - _HalftoneStrength, distFromCenter);
+                float shapedDepth = pow(saturate(shadowDepth), _DotFalloff);
+                float targetRadius = shapedDepth * _DotMaxSize;
+
+                float dotShape = smoothstep(
+                    targetRadius + _HalftoneEdgeSharpness,
+                    targetRadius - _HalftoneEdgeSharpness,
+                    distFromCenter
+                );
+
+                return dotShape * smoothstep(0.015, 0.06, shadowDepth);
             }
 
             half4 frag(Varyings input) : SV_Target
@@ -124,40 +132,33 @@ Shader "Custom/PersonaHalftoneSun"
                 float3 normalWS = normalize(input.normalWS);
                 float3 viewDirWS = normalize(GetWorldSpaceViewDir(input.positionWS));
 
-                Light mainLight = GetMainLight();
+                float4 shadowCoord = TransformWorldToShadowCoord(input.positionWS);
+                Light mainLight = GetMainLight(shadowCoord);
                 float3 lightDir = normalize(mainLight.direction);
 
-                // Raw NdotL (-1 to +1)
                 float NdotL = dot(normalWS, lightDir);
+                float shadowStart = _ShadowThreshold;
+                float shadowDeepCore = _ShadowThreshold - _ShadowSoftness;
+                float formShadowDepth = saturate((shadowStart - NdotL) / max(0.001, shadowStart - shadowDeepCore));
 
-                // 1. High-Contrast Cel Bands
-                float litMask = smoothstep(_LitThreshold - _BandSmoothness, _LitThreshold + _BandSmoothness, NdotL);
-                float midMask = smoothstep(_ShadowThreshold - _BandSmoothness, _ShadowThreshold + _BandSmoothness, NdotL);
+                float castShadowDepth = (1.0 - mainLight.shadowAttenuation) * _CastShadowStrength;
+                float totalShadowDepth = max(formShadowDepth, castShadowDepth);
 
                 float4 texColor = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv);
-                float3 baseAlbedo = texColor.rgb * _LitColor.rgb;
-                float3 midAlbedo  = texColor.rgb * _MidColor.rgb;
+                float3 unlitColor = texColor.rgb * _BaseTint.rgb;
 
-                // Blend between Deep Shadow -> Midtone -> Bright Lit
-                float3 celColor = lerp(_ShadowColor.rgb, midAlbedo, midMask);
-                celColor = lerp(celColor, baseAlbedo, litMask);
+                float2 screenUV = input.screenPos.xy / max(input.screenPos.w, 0.0001);
+                float dotMask = ComputeHalftone(screenUV, totalShadowDepth) * _DotOpacity;
+                float3 finalColor = lerp(unlitColor, _DotColor.rgb, dotMask);
 
-                // 2. Progressive Halftone Dots in Shadow & Midtone Transitions
-                // Shadow intensity ramps smoothly from lit edge into deep shadow
-                float shadowDepth = saturate(1.0 - smoothstep(-0.85, _LitThreshold + 0.1, NdotL));
-                float2 screenUV = input.screenPos.xy / input.screenPos.w;
-                float dotMask = ComputeHalftone(screenUV, shadowDepth);
+                if (_RimStrength > 0.001)
+                {
+                    float fresnel = pow(1.0 - saturate(dot(normalWS, viewDirWS)), _RimPower);
+                    float rimMask = smoothstep(_RimThreshold - 0.03, _RimThreshold + 0.03, fresnel) * saturate(NdotL + 0.4);
+                    finalColor = lerp(finalColor, _RimColor.rgb, rimMask * _RimStrength);
+                }
 
-                // Apply halftone dots where shadowDepth > 0.05
-                float applyDots = step(0.05, shadowDepth) * dotMask;
-                celColor = lerp(celColor, _DotColor.rgb, applyDots);
-
-                // 3. Hard Persona Rim Light
-                float fresnel = pow(1.0 - saturate(dot(normalWS, viewDirWS)), _RimPower);
-                float rimMask = smoothstep(_RimThreshold - 0.03, _RimThreshold + 0.03, fresnel) * saturate(NdotL + 0.4);
-                celColor = lerp(celColor, _RimColor.rgb, rimMask);
-
-                return half4(celColor, 1.0);
+                return half4(finalColor, 1.0);
             }
             ENDHLSL
         }
